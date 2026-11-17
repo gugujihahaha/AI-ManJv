@@ -1,0 +1,128 @@
+{
+  "run_id": "20261117-092826-3520",
+  "created_at": "2026-11-17T09:28:26",
+  "sample_id": "E7-06",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "baseline",
+  "model": "rule-based",
+  "parameters": {},
+  "input": {
+    "chars": 334,
+    "art_style": "写实都市",
+    "target_duration": 90
+  },
+  "story_text": "凌晨一点，城南面馆只剩最后一碗面。老板老赵把火关小，准备收摊。门帘一掀，进来一个穿西装的年轻人，领带歪着，手里还攥着没挂断的电话。\n\n“还有面吗？”年轻人问。\n“最后一碗。”老赵指了指墙上的钟。\n“我赶时间，越简单越好。”\n老赵把面下进锅里，说：“再赶也要等面熟。”\n年轻人坐下来，电话又响了。他看了一眼屏幕，按掉，扣在桌上。\n“和女朋友吵架了？”老赵问。\n“不是。”年轻人盯着桌面，“我把明天要交的方案弄丢了，回去也交不了。”\n老赵把面端上来，汤面上卧着一个荷包蛋。“先吃。吃完再说。”\n年轻人吃了两口，忽然停下：“我小时候，我爸也开面馆。他总说，天大的事，吃完面再想。”\n老赵笑了笑：“那你爸说得对。”\n年轻人低头把面吃完，放下筷子，拨通电话：“妈，我今晚回家。”",
+  "story_preview": "",
+  "attempts": [],
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "凌晨一点，城南面馆只剩最后一碗面",
+        "dialogue": "凌晨一点，城南面馆只剩最后一碗面",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，凌晨一点，城南面馆只剩最后一碗面"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "老板老赵把火关小，准备收摊",
+        "dialogue": "老板老赵把火关小，准备收摊",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，老板老赵把火关小，准备收摊"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "门帘一掀，进来一个穿西装的年轻人，领带歪着，手里还攥着没挂断的电话",
+        "dialogue": "门帘一掀，进来一个穿西装的年轻人，领带歪着，手里还攥着没挂断的电话",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，门帘一掀，进来一个穿西装的年轻人，领带歪着，手里还攥着没挂断的电话"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "“还有面吗",
+        "dialogue": "“还有面吗",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，“还有面吗"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "”年轻人问",
+        "dialogue": "”年轻人问",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，”年轻人问"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "“最后一碗",
+        "dialogue": "“最后一碗",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，“最后一碗"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "”老赵指了指墙上的钟",
+        "dialogue": "”老赵指了指墙上的钟",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，”老赵指了指墙上的钟"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "“我赶时间，越简单越好",
+        "dialogue": "“我赶时间，越简单越好",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，“我赶时间，越简单越好"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "”老赵把面下进锅里，说：“再赶也要等面熟",
+        "dialogue": "”老赵把面下进锅里，说：“再赶也要等面熟",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，”老赵把面下进锅里，说：“再赶也要等面熟"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "”年轻人坐下来，电话又响了",
+        "dialogue": "”年轻人坐下来，电话又响了",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，”年轻人坐下来，电话又响了"
+      },
+      {
+        "sequence": 11,
+        "scene_description": "他看了一眼屏幕，按掉，扣在桌上",
+        "dialogue": "他看了一眼屏幕，按掉，扣在桌上",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，他看了一眼屏幕，按掉，扣在桌上"
+      },
+      {
+        "sequence": 12,
+        "scene_description": "“和女朋友吵架了",
+        "dialogue": "“和女朋友吵架了",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "写实都市，9:16竖屏构图，“和女朋友吵架了"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "calls": 0
+  },
+  "elapsed_ms": 0
+}

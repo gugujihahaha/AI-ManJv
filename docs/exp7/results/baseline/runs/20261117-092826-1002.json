@@ -1,0 +1,128 @@
+{
+  "run_id": "20261117-092826-1002",
+  "created_at": "2026-11-17T09:28:26",
+  "sample_id": "E7-11",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "baseline",
+  "model": "rule-based",
+  "parameters": {},
+  "input": {
+    "chars": 383,
+    "art_style": "日系赛璐璐",
+    "target_duration": 60
+  },
+  "story_text": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda item: item[0])\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        last_start, last_end = merged[-1]\n        if start <= last_end:\n            merged[-1] = (last_start, max(last_end, end))\n        else:\n            merged.append((start, end))\n    return merged",
+  "story_preview": "",
+  "attempts": [],
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "def merge_intervals(intervals):",
+        "dialogue": "def merge_intervals(intervals):",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，def merge_intervals(intervals):"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "if not intervals:",
+        "dialogue": "if not intervals:",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，if not intervals:"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "return []",
+        "dialogue": "return []",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，return []"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "intervals.sort(key=lambda item: item[0])",
+        "dialogue": "intervals.sort(key=lambda item: item[0])",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，intervals.sort(key=lambda item: item[0])"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "merged = [intervals[0]]",
+        "dialogue": "merged = [intervals[0]]",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，merged = [intervals[0]]"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "for start, end in intervals[1:]:",
+        "dialogue": "for start, end in intervals[1:]:",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，for start, end in intervals[1:]:"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "last_start, last_end = merged[-1]",
+        "dialogue": "last_start, last_end = merged[-1]",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，last_start, last_end = merged[-1]"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "if start <= last_end:",
+        "dialogue": "if start <= last_end:",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，if start <= last_end:"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "merged[-1] = (last_start, max(last_end, end))",
+        "dialogue": "merged[-1] = (last_start, max(last_end, end))",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，merged[-1] = (last_start, max(last_end, end))"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "else:",
+        "dialogue": "else:",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，else:"
+      },
+      {
+        "sequence": 11,
+        "scene_description": "merged.append((start, end))",
+        "dialogue": "merged.append((start, end))",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，merged.append((start, end))"
+      },
+      {
+        "sequence": 12,
+        "scene_description": "return merged",
+        "dialogue": "return merged",
+        "emotion": "待确认",
+        "duration": 5.0,
+        "image_prompt": "日系赛璐璐，9:16竖屏构图，return merged"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "calls": 0
+  },
+  "elapsed_ms": 0
+}

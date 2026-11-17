@@ -1,0 +1,101 @@
+{
+  "run_id": "20261117-155028-7018",
+  "created_at": "2026-11-17T15:50:33",
+  "sample_id": "E7-11",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v1",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.5,
+    "max_tokens": 2500,
+    "max_attempts": 2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 383,
+    "art_style": "日系赛璐璐",
+    "target_duration": 60
+  },
+  "story_text": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda item: item[0])\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        last_start, last_end = merged[-1]\n        if start <= last_end:\n            merged[-1] = (last_start, max(last_end, end))\n        else:\n            merged.append((start, end))\n    return merged",
+  "story_preview": "",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 4808,
+      "usage": {
+        "prompt_tokens": 369,
+        "completion_tokens": 782,
+        "total_tokens": 1151
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\": [{\"sequence\": 1, \"scene_description\": \"日系赛璐璐风格，竖屏9:16。明亮的编程教室里，一名少年坐在电脑前，屏幕上显示着一行行Python代码。他眉头微皱，手指停在键盘上，画面特写他的侧脸和屏幕上的函数定义。\", \"dialogue\": \"旁白：这是一段合并区间的代码。\", \"emotion\": \"专注\", \"duration\": 8, \"image_prompt\": \"日系赛璐璐风格，少年程序员坐在电脑前，屏幕显示Python代码，教室环境，竖屏9:16构图，特写侧脸，专注表情\"}, {\"sequence\": 2, \"scene_description\": \"竖屏9:16，屏幕特写，代码高亮显示 `if not intervals: return []` 和排序部分。镜头缓慢推近，代码行逐行高亮，仿佛在讲解。\", \"dialogue\": \"旁白：首先处理空列表，然后按区间起点排序。\", \"emotion\": \"讲解\", \"duration\": 10, \"image_prompt\": \"日系赛璐璐风格，电脑屏幕特写，Python代码高亮，竖屏9:16构图，代码行逐行发光，科技感\"}, {\"sequence\": 3, \"scene_description\": \"竖屏9:16，少年转头看向镜头，眼神认真，背景是教室的窗边。他用手比划着区间重叠的动作，画面出现两个重叠的彩色区间条动画。\", \"dialogue\": \"少年：如果下一个区间的起点小于等于当前区间的终点，就说明它们重叠了。\", \"emotion\": \"认真\", \"duration\": 12, \"image_prompt\": \"日系赛璐璐风格，少年转头看镜头，手比划重叠动作，背景教室窗边，竖屏9:16构图，彩色区间条动画叠加\"}, {\"sequence\": 4, \"scene_description\": \"竖屏9:16，屏幕特写，代码行 `merged[-1] = (last_start, max(last_end, end))` 高亮闪烁。镜头快速切到少年敲击回车键的手指特写。\", \"dialogue\": \"旁白：合并时保留较小的起点和较大的终点。\", \"emotion\": \"果断\", \"duration\": 10, \"image_prompt\": \"日系赛璐璐风格，屏幕代码高亮闪烁，手指敲击回车键特写，竖屏9:16构图，动感模糊，果断氛围\"}, {\"sequence\": 5, \"scene_description\": \"竖屏9:16，少年靠在椅背上，露出轻松的微笑，屏幕上显示运行结果 `[(1, 6), (8, 10), (15, 18)]`。镜头拉远，展现整个教室和窗外的阳光。\", \"dialogue\": \"少年：这样就能把所有重叠的区间合并好了。\", \"emotion\": \"满足\", \"duration\": 12, \"image_prompt\": \"日系赛璐璐风格，少年靠椅背微笑，屏幕显示运行结果，教室全景，窗外阳光，竖屏9:16构图，满足氛围\"}, {\"sequence\": 6, \"scene_description\": \"竖屏9:16，画面淡出到代码函数整体，最后定格在函数名 `merge_intervals` 上，出现日系风格的光晕特效。\", \"dialogue\": \"旁白：这就是合并区间的完整逻辑。\", \"emotion\": \"收尾\", \"duration\": 8, \"image_prompt\": \"日系赛璐璐风格，代码函数整体显示，函数名发光，光晕特效，竖屏9:16构图，收尾定格\"}]}"
+    }
+  ],
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "日系赛璐璐风格，竖屏9:16。明亮的编程教室里，一名少年坐在电脑前，屏幕上显示着一行行Python代码。他眉头微皱，手指停在键盘上，画面特写他的侧脸和屏幕上的函数定义。",
+        "dialogue": "旁白：这是一段合并区间的代码。",
+        "emotion": "专注",
+        "duration": 8.0,
+        "image_prompt": "日系赛璐璐风格，少年程序员坐在电脑前，屏幕显示Python代码，教室环境，竖屏9:16构图，特写侧脸，专注表情"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "竖屏9:16，屏幕特写，代码高亮显示 `if not intervals: return []` 和排序部分。镜头缓慢推近，代码行逐行高亮，仿佛在讲解。",
+        "dialogue": "旁白：首先处理空列表，然后按区间起点排序。",
+        "emotion": "讲解",
+        "duration": 10.0,
+        "image_prompt": "日系赛璐璐风格，电脑屏幕特写，Python代码高亮，竖屏9:16构图，代码行逐行发光，科技感"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "竖屏9:16，少年转头看向镜头，眼神认真，背景是教室的窗边。他用手比划着区间重叠的动作，画面出现两个重叠的彩色区间条动画。",
+        "dialogue": "少年：如果下一个区间的起点小于等于当前区间的终点，就说明它们重叠了。",
+        "emotion": "认真",
+        "duration": 12.0,
+        "image_prompt": "日系赛璐璐风格，少年转头看镜头，手比划重叠动作，背景教室窗边，竖屏9:16构图，彩色区间条动画叠加"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "竖屏9:16，屏幕特写，代码行 `merged[-1] = (last_start, max(last_end, end))` 高亮闪烁。镜头快速切到少年敲击回车键的手指特写。",
+        "dialogue": "旁白：合并时保留较小的起点和较大的终点。",
+        "emotion": "果断",
+        "duration": 10.0,
+        "image_prompt": "日系赛璐璐风格，屏幕代码高亮闪烁，手指敲击回车键特写，竖屏9:16构图，动感模糊，果断氛围"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "竖屏9:16，少年靠在椅背上，露出轻松的微笑，屏幕上显示运行结果 `[(1, 6), (8, 10), (15, 18)]`。镜头拉远，展现整个教室和窗外的阳光。",
+        "dialogue": "少年：这样就能把所有重叠的区间合并好了。",
+        "emotion": "满足",
+        "duration": 12.0,
+        "image_prompt": "日系赛璐璐风格，少年靠椅背微笑，屏幕显示运行结果，教室全景，窗外阳光，竖屏9:16构图，满足氛围"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "竖屏9:16，画面淡出到代码函数整体，最后定格在函数名 `merge_intervals` 上，出现日系风格的光晕特效。",
+        "dialogue": "旁白：这就是合并区间的完整逻辑。",
+        "emotion": "收尾",
+        "duration": 8.0,
+        "image_prompt": "日系赛璐璐风格，代码函数整体显示，函数名发光，光晕特效，竖屏9:16构图，收尾定格"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 369,
+    "completion_tokens": 782,
+    "total_tokens": 1151,
+    "calls": 1
+  },
+  "elapsed_ms": 4808
+}

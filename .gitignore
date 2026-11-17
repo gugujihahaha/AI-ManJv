@@ -26,5 +26,7 @@ generated/
 *.sqlite3
 docs/agent/runs/
 tests/_agent_runs/
+docs/exp7/runs/
+storage/exp7_runs/
 
 *.log

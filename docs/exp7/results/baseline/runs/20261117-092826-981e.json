@@ -1,0 +1,120 @@
+{
+  "run_id": "20261117-092826-981e",
+  "created_at": "2026-11-17T09:28:26",
+  "sample_id": "E7-05",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "baseline",
+  "model": "rule-based",
+  "parameters": {},
+  "input": {
+    "chars": 269,
+    "art_style": "手绘童话",
+    "target_duration": 60
+  },
+  "story_text": "山脚下的邮局只有一个邮差，姓白，头发也白。每天清晨，他骑着一辆吱呀作响的旧自行车，把信送到溪边的木屋、半山腰的蜂场和山顶的气象站。\n\n冬天第一场雪落下时，一只红狐狸拦住了他的车。狐狸嘴里叼着一片枫叶，叶子上用爪子划出歪歪扭扭的三个字：寄给春。\n\n白邮差把枫叶夹进邮册，说春天太远了，邮票不够。狐狸不走，每天清晨都在路口等他。白邮差只好在邮册上盖了一个红色的戳，把枫叶寄往“明年春天”。\n\n整个冬天，狐狸都来问信到了没有。白邮差每次都翻一翻空空的邮袋，说还在路上。\n\n立春那天，白邮差在路口种下一棵枫树。狐狸看着树苗，忽然明白信已经送到了。",
+  "story_preview": "",
+  "attempts": [],
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "山脚下的邮局只有一个邮差，姓白，头发也白",
+        "dialogue": "山脚下的邮局只有一个邮差，姓白，头发也白",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，山脚下的邮局只有一个邮差，姓白，头发也白"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "每天清晨，他骑着一辆吱呀作响的旧自行车，把信送到溪边的木屋、半山腰的蜂场和山顶的气象站",
+        "dialogue": "每天清晨，他骑着一辆吱呀作响的旧自行车，把信送到溪边的木屋、半山腰的蜂场和山顶的气象站",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，每天清晨，他骑着一辆吱呀作响的旧自行车，把信送到溪边的木屋、半山腰的蜂场和山顶的气象站"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "冬天第一场雪落下时，一只红狐狸拦住了他的车",
+        "dialogue": "冬天第一场雪落下时，一只红狐狸拦住了他的车",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，冬天第一场雪落下时，一只红狐狸拦住了他的车"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "狐狸嘴里叼着一片枫叶，叶子上用爪子划出歪歪扭扭的三个字：寄给春",
+        "dialogue": "狐狸嘴里叼着一片枫叶，叶子上用爪子划出歪歪扭扭的三个字：寄给春",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，狐狸嘴里叼着一片枫叶，叶子上用爪子划出歪歪扭扭的三个字：寄给春"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "白邮差把枫叶夹进邮册，说春天太远了，邮票不够",
+        "dialogue": "白邮差把枫叶夹进邮册，说春天太远了，邮票不够",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，白邮差把枫叶夹进邮册，说春天太远了，邮票不够"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "狐狸不走，每天清晨都在路口等他",
+        "dialogue": "狐狸不走，每天清晨都在路口等他",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，狐狸不走，每天清晨都在路口等他"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "白邮差只好在邮册上盖了一个红色的戳，把枫叶寄往“明年春天”",
+        "dialogue": "白邮差只好在邮册上盖了一个红色的戳，把枫叶寄往“明年春天”",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，白邮差只好在邮册上盖了一个红色的戳，把枫叶寄往“明年春天”"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "整个冬天，狐狸都来问信到了没有",
+        "dialogue": "整个冬天，狐狸都来问信到了没有",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，整个冬天，狐狸都来问信到了没有"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "白邮差每次都翻一翻空空的邮袋，说还在路上",
+        "dialogue": "白邮差每次都翻一翻空空的邮袋，说还在路上",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，白邮差每次都翻一翻空空的邮袋，说还在路上"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "立春那天，白邮差在路口种下一棵枫树",
+        "dialogue": "立春那天，白邮差在路口种下一棵枫树",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，立春那天，白邮差在路口种下一棵枫树"
+      },
+      {
+        "sequence": 11,
+        "scene_description": "狐狸看着树苗，忽然明白信已经送到了",
+        "dialogue": "狐狸看着树苗，忽然明白信已经送到了",
+        "emotion": "待确认",
+        "duration": 5.5,
+        "image_prompt": "手绘童话，9:16竖屏构图，狐狸看着树苗，忽然明白信已经送到了"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "calls": 0
+  },
+  "elapsed_ms": 0
+}

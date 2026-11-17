@@ -1,0 +1,101 @@
+{
+  "run_id": "20261117-155024-97d7",
+  "created_at": "2026-11-17T15:50:28",
+  "sample_id": "E7-10",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v1",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.5,
+    "max_tokens": 2500,
+    "max_attempts": 2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 106,
+    "art_style": "文艺片",
+    "target_duration": 60
+  },
+  "story_text": "一个年轻人最近总是做同一个梦。梦里有海，有风，还有一个人在远处喊他的名字。他每次都想看清那个人的脸，却总是在最后一刻醒来。他不知道这个人是谁，也不知道自己为什么一直做这个梦，于是去问身边的人，可没有人能给他答案。",
+  "story_preview": "",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 4089,
+      "usage": {
+        "prompt_tokens": 329,
+        "completion_tokens": 656,
+        "total_tokens": 985
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\n  \"storyboards\": [\n    {\n      \"sequence\": 1,\n      \"scene_description\": \"夜晚，年轻人躺在床上闭眼睡觉，镜头从窗外缓慢推入室内，特写他平静的脸。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"宁静\",\n      \"duration\": 5,\n      \"image_prompt\": \"文艺片风格，夜晚卧室，年轻人躺在床上闭眼睡觉，窗外月光洒入，特写脸部，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 2,\n      \"scene_description\": \"梦境中，海边，风吹动年轻人的头发和衣角，他站在沙滩上望向远方，远处有一个模糊的人影在喊他的名字。\",\n      \"dialogue\": \"（远处呼喊）[名字]！\",\n      \"emotion\": \"迷茫\",\n      \"duration\": 8,\n      \"image_prompt\": \"文艺片风格，海边沙滩，风吹动年轻人头发和衣角，他望向远方，远处模糊人影，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 3,\n      \"scene_description\": \"年轻人努力想看清远处的人脸，镜头快速推近，但画面突然模糊，他猛地睁开眼睛醒来，满头大汗。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"焦急\",\n      \"duration\": 6,\n      \"image_prompt\": \"文艺片风格，年轻人努力凝视远方，画面模糊，然后惊醒，满头大汗，床上特写，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 4,\n      \"scene_description\": \"白天，年轻人坐在桌前，对面是朋友，他一脸困惑地询问，朋友摇头表示不知道。\",\n      \"dialogue\": \"年轻人：我总做同一个梦，梦里有人喊我名字，可我看不清他的脸。你知道为什么吗？朋友：不知道啊。\",\n      \"emotion\": \"困惑\",\n      \"duration\": 10,\n      \"image_prompt\": \"文艺片风格，白天室内，年轻人坐在桌前困惑地问朋友，朋友摇头，中景，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 5,\n      \"scene_description\": \"年轻人走在街上，先后询问一位老人和一个小孩，他们都摆手表示不知道，年轻人神情失落。\",\n      \"dialogue\": \"年轻人：您知道我为什么总做同一个梦吗？老人：不知道。年轻人：小朋友，你知道吗？小孩：不知道。\",\n      \"emotion\": \"失落\",\n      \"duration\": 12,\n      \"image_prompt\": \"文艺片风格，街道上，年轻人询问老人和小孩，他们摆手，年轻人失落，全景，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 6,\n      \"scene_description\": \"夜晚，年轻人再次入睡，镜头缓缓拉远，窗外月光朦胧，画面渐暗。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"无奈\",\n      \"duration\": 5,\n      \"image_prompt\": \"文艺片风格，夜晚卧室，年轻人入睡，镜头拉远，窗外月光朦胧，9:16竖屏构图\"\n    }\n  ]\n}"
+    }
+  ],
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "夜晚，年轻人躺在床上闭眼睡觉，镜头从窗外缓慢推入室内，特写他平静的脸。",
+        "dialogue": "",
+        "emotion": "宁静",
+        "duration": 5.0,
+        "image_prompt": "文艺片风格，夜晚卧室，年轻人躺在床上闭眼睡觉，窗外月光洒入，特写脸部，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "梦境中，海边，风吹动年轻人的头发和衣角，他站在沙滩上望向远方，远处有一个模糊的人影在喊他的名字。",
+        "dialogue": "（远处呼喊）[名字]！",
+        "emotion": "迷茫",
+        "duration": 8.0,
+        "image_prompt": "文艺片风格，海边沙滩，风吹动年轻人头发和衣角，他望向远方，远处模糊人影，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "年轻人努力想看清远处的人脸，镜头快速推近，但画面突然模糊，他猛地睁开眼睛醒来，满头大汗。",
+        "dialogue": "",
+        "emotion": "焦急",
+        "duration": 6.0,
+        "image_prompt": "文艺片风格，年轻人努力凝视远方，画面模糊，然后惊醒，满头大汗，床上特写，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "白天，年轻人坐在桌前，对面是朋友，他一脸困惑地询问，朋友摇头表示不知道。",
+        "dialogue": "年轻人：我总做同一个梦，梦里有人喊我名字，可我看不清他的脸。你知道为什么吗？朋友：不知道啊。",
+        "emotion": "困惑",
+        "duration": 10.0,
+        "image_prompt": "文艺片风格，白天室内，年轻人坐在桌前困惑地问朋友，朋友摇头，中景，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "年轻人走在街上，先后询问一位老人和一个小孩，他们都摆手表示不知道，年轻人神情失落。",
+        "dialogue": "年轻人：您知道我为什么总做同一个梦吗？老人：不知道。年轻人：小朋友，你知道吗？小孩：不知道。",
+        "emotion": "失落",
+        "duration": 12.0,
+        "image_prompt": "文艺片风格，街道上，年轻人询问老人和小孩，他们摆手，年轻人失落，全景，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "夜晚，年轻人再次入睡，镜头缓缓拉远，窗外月光朦胧，画面渐暗。",
+        "dialogue": "",
+        "emotion": "无奈",
+        "duration": 5.0,
+        "image_prompt": "文艺片风格，夜晚卧室，年轻人入睡，镜头拉远，窗外月光朦胧，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 329,
+    "completion_tokens": 656,
+    "total_tokens": 985,
+    "calls": 1
+  },
+  "elapsed_ms": 4089
+}

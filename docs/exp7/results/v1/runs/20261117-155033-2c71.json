@@ -1,0 +1,133 @@
+{
+  "run_id": "20261117-155033-2c71",
+  "created_at": "2026-11-17T15:50:38",
+  "sample_id": "E7-12",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v1",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.5,
+    "max_tokens": 2500,
+    "max_attempts": 2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 199,
+    "art_style": "写实产品",
+    "target_duration": 60
+  },
+  "story_text": "便携式咖啡机使用说明\n一、产品参数：额定电压 220V，功率 800W，水箱容量 300ml，适用咖啡粉 8—12g。\n二、使用步骤：1. 旋开水箱盖，注入清水至刻度线；2. 装入咖啡粉并压平；3. 旋紧水箱，按下电源键；4. 等待指示灯熄灭后倒出咖啡。\n三、注意事项：请勿在无水状态下启动；清洗前必须断电；禁止将机身浸入水中。\n四、故障处理：若指示灯不亮，请检查电源连接；若出水缓慢，请清理滤网。",
+  "story_preview": "",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 5301,
+      "usage": {
+        "prompt_tokens": 408,
+        "completion_tokens": 1077,
+        "total_tokens": 1485
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\n  \"storyboards\": [\n    {\n      \"sequence\": 1,\n      \"scene_description\": \"特写镜头：一只手旋开便携式咖啡机的水箱盖，水箱上清晰可见刻度线。背景为简洁的厨房台面。\",\n      \"dialogue\": \"旋开水箱盖，注入清水至刻度线。\",\n      \"emotion\": \"专注\",\n      \"duration\": 8,\n      \"image_prompt\": \"写实产品风格，特写镜头，一只手旋开便携式咖啡机的水箱盖，水箱上有刻度线，厨房台面背景，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 2,\n      \"scene_description\": \"中景镜头：将咖啡粉倒入咖啡机的粉槽中，并用压粉器压平。画面展示咖啡粉的量。\",\n      \"dialogue\": \"装入咖啡粉并压平。\",\n      \"emotion\": \"细致\",\n      \"duration\": 8,\n      \"image_prompt\": \"写实产品风格，中景镜头，咖啡粉倒入便携式咖啡机粉槽，用压粉器压平，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 3,\n      \"scene_description\": \"特写镜头：手指按下电源键，指示灯亮起。\",\n      \"dialogue\": \"旋紧水箱，按下电源键。\",\n      \"emotion\": \"期待\",\n      \"duration\": 8,\n      \"image_prompt\": \"写实产品风格，特写镜头，手指按下便携式咖啡机的电源键，指示灯亮起，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 4,\n      \"scene_description\": \"中景镜头：咖啡机指示灯熄灭，一只手将咖啡倒入杯中，热气腾腾。\",\n      \"dialogue\": \"等待指示灯熄灭后倒出咖啡。\",\n      \"emotion\": \"满足\",\n      \"duration\": 8,\n      \"image_prompt\": \"写实产品风格，中景镜头，便携式咖啡机指示灯熄灭，倒出咖啡到杯中，热气腾腾，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 5,\n      \"scene_description\": \"特写镜头：产品参数标签，显示额定电压220V，功率800W，水箱容量300ml，适用咖啡粉8-12g。\",\n      \"dialogue\": \"产品参数：额定电压220V，功率800W，水箱容量300ml，适用咖啡粉8—12g。\",\n      \"emotion\": \"信息\",\n      \"duration\": 8,\n      \"image_prompt\": \"写实产品风格，特写镜头，便携式咖啡机参数标签，显示电压功率容量等信息，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 6,\n      \"scene_description\": \"中景镜头：一只手在无水状态下按下电源键，然后摇头摆手表示禁止，画面出现红色禁止符号。\",\n      \"dialogue\": \"请勿在无水状态下启动。\",\n      \"emotion\": \"警示\",\n      \"duration\": 8,\n      \"image_prompt\": \"写实产品风格，中景镜头，手按下电源键但水箱无水，红色禁止符号，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 7,\n      \"scene_description\": \"特写镜头：一只手拔掉电源插头，然后开始清洗咖啡机部件。\",\n      \"dialogue\": \"清洗前必须断电。\",\n      \"emotion\": \"谨慎\",\n      \"duration\": 6,\n      \"image_prompt\": \"写实产品风格，特写镜头，手拔掉电源插头，准备清洗咖啡机，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 8,\n      \"scene_description\": \"中景镜头：将咖啡机机身浸入水中，画面出现红色禁止符号。\",\n      \"dialogue\": \"禁止将机身浸入水中。\",\n      \"emotion\": \"警示\",\n      \"duration\": 6,\n      \"image_prompt\": \"写实产品风格，中景镜头，咖啡机机身浸入水中，红色禁止符号，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 9,\n      \"scene_description\": \"特写镜头：手指检查电源连接，插头插入插座。\",\n      \"dialogue\": \"若指示灯不亮，请检查电源连接。\",\n      \"emotion\": \"排查\",\n      \"duration\": 6,\n      \"image_prompt\": \"写实产品风格，特写镜头，手指检查电源插头并插入插座，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 10,\n      \"scene_description\": \"特写镜头：一只手拆卸滤网并清理，水流冲洗。\",\n      \"dialogue\": \"若出水缓慢，请清理滤网。\",\n      \"emotion\": \"维护\",\n      \"duration\": 6,\n      \"image_prompt\": \"写实产品风格，特写镜头，手拆卸滤网清理，水流冲洗，9:16竖屏构图\"\n    }\n  ]\n}"
+    }
+  ],
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "特写镜头：一只手旋开便携式咖啡机的水箱盖，水箱上清晰可见刻度线。背景为简洁的厨房台面。",
+        "dialogue": "旋开水箱盖，注入清水至刻度线。",
+        "emotion": "专注",
+        "duration": 8.0,
+        "image_prompt": "写实产品风格，特写镜头，一只手旋开便携式咖啡机的水箱盖，水箱上有刻度线，厨房台面背景，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "中景镜头：将咖啡粉倒入咖啡机的粉槽中，并用压粉器压平。画面展示咖啡粉的量。",
+        "dialogue": "装入咖啡粉并压平。",
+        "emotion": "细致",
+        "duration": 8.0,
+        "image_prompt": "写实产品风格，中景镜头，咖啡粉倒入便携式咖啡机粉槽，用压粉器压平，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "特写镜头：手指按下电源键，指示灯亮起。",
+        "dialogue": "旋紧水箱，按下电源键。",
+        "emotion": "期待",
+        "duration": 8.0,
+        "image_prompt": "写实产品风格，特写镜头，手指按下便携式咖啡机的电源键，指示灯亮起，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "中景镜头：咖啡机指示灯熄灭，一只手将咖啡倒入杯中，热气腾腾。",
+        "dialogue": "等待指示灯熄灭后倒出咖啡。",
+        "emotion": "满足",
+        "duration": 8.0,
+        "image_prompt": "写实产品风格，中景镜头，便携式咖啡机指示灯熄灭，倒出咖啡到杯中，热气腾腾，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "特写镜头：产品参数标签，显示额定电压220V，功率800W，水箱容量300ml，适用咖啡粉8-12g。",
+        "dialogue": "产品参数：额定电压220V，功率800W，水箱容量300ml，适用咖啡粉8—12g。",
+        "emotion": "信息",
+        "duration": 8.0,
+        "image_prompt": "写实产品风格，特写镜头，便携式咖啡机参数标签，显示电压功率容量等信息，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "中景镜头：一只手在无水状态下按下电源键，然后摇头摆手表示禁止，画面出现红色禁止符号。",
+        "dialogue": "请勿在无水状态下启动。",
+        "emotion": "警示",
+        "duration": 8.0,
+        "image_prompt": "写实产品风格，中景镜头，手按下电源键但水箱无水，红色禁止符号，9:16竖屏构图"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "特写镜头：一只手拔掉电源插头，然后开始清洗咖啡机部件。",
+        "dialogue": "清洗前必须断电。",
+        "emotion": "谨慎",
+        "duration": 6.0,
+        "image_prompt": "写实产品风格，特写镜头，手拔掉电源插头，准备清洗咖啡机，9:16竖屏构图"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "中景镜头：将咖啡机机身浸入水中，画面出现红色禁止符号。",
+        "dialogue": "禁止将机身浸入水中。",
+        "emotion": "警示",
+        "duration": 6.0,
+        "image_prompt": "写实产品风格，中景镜头，咖啡机机身浸入水中，红色禁止符号，9:16竖屏构图"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "特写镜头：手指检查电源连接，插头插入插座。",
+        "dialogue": "若指示灯不亮，请检查电源连接。",
+        "emotion": "排查",
+        "duration": 6.0,
+        "image_prompt": "写实产品风格，特写镜头，手指检查电源插头并插入插座，9:16竖屏构图"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "特写镜头：一只手拆卸滤网并清理，水流冲洗。",
+        "dialogue": "若出水缓慢，请清理滤网。",
+        "emotion": "维护",
+        "duration": 6.0,
+        "image_prompt": "写实产品风格，特写镜头，手拆卸滤网清理，水流冲洗，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 408,
+    "completion_tokens": 1077,
+    "total_tokens": 1485,
+    "calls": 1
+  },
+  "elapsed_ms": 5302
+}

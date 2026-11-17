@@ -1,0 +1,85 @@
+{
+  "run_id": "20261117-155021-033c",
+  "created_at": "2026-11-17T15:50:24",
+  "sample_id": "E7-08",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v1",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.5,
+    "max_tokens": 2500,
+    "max_attempts": 2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 165,
+    "art_style": "热血体育",
+    "target_duration": 15
+  },
+  "story_text": "拳台边的计时器跳到最后一分钟。汗水顺着陈野的下巴滴在帆布上，他听见自己的呼吸像一只破旧的风箱。对手从左侧逼近，拳头带着风声扫过来。陈野没有后退，他侧身、低头、发力，一记直拳打在对手的护具上。裁判的哨声响起，台下有人站起来鼓掌。陈野摘下护齿，抬头看向观众席最后一排——那里放着一束没有署名的白花。花上夹着一张卡片，只有两个字：回家。",
+  "story_preview": "",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 2960,
+      "usage": {
+        "prompt_tokens": 383,
+        "completion_tokens": 491,
+        "total_tokens": 874
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\n  \"storyboards\": [\n    {\n      \"sequence\": 1,\n      \"scene_description\": \"拳台边，计时器特写，数字跳到最后一分钟。陈野站在拳台中央，汗水顺着下巴滴在帆布上，他大口呼吸，胸膛起伏。背景是模糊的观众席。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"紧张\",\n      \"duration\": 3,\n      \"image_prompt\": \"热血体育风格，拳击台边计时器特写，数字显示最后一分钟，陈野站在拳台中央，汗水从下巴滴落，呼吸急促，背景模糊观众席，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 2,\n      \"scene_description\": \"对手从左侧逼近，拳头带着风声扫向陈野。陈野侧身、低头、发力，一记直拳打在对手的护具上。裁判的哨声响起。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"激烈\",\n      \"duration\": 4,\n      \"image_prompt\": \"热血体育风格，拳击比赛中，对手从左侧挥拳，陈野侧身低头躲闪并打出直拳击中对手护具，裁判吹哨，动态模糊效果，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 3,\n      \"scene_description\": \"台下观众席有人站起来鼓掌。陈野摘下护齿，抬头看向观众席最后一排，那里放着一束没有署名的白花，花上夹着一张卡片。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"疑惑\",\n      \"duration\": 4,\n      \"image_prompt\": \"热血体育风格，陈野摘下护齿抬头望向观众席最后一排，那里有一束白花和卡片，观众站起鼓掌，景深效果突出白花，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 4,\n      \"scene_description\": \"卡片特写，上面只有两个字：回家。\",\n      \"dialogue\": \"回家\",\n      \"emotion\": \"温情\",\n      \"duration\": 4,\n      \"image_prompt\": \"热血体育风格，卡片特写，上面手写‘回家’两个字，背景是模糊的拳台和观众，9:16竖屏构图\"\n    }\n  ]\n}"
+    }
+  ],
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "拳台边，计时器特写，数字跳到最后一分钟。陈野站在拳台中央，汗水顺着下巴滴在帆布上，他大口呼吸，胸膛起伏。背景是模糊的观众席。",
+        "dialogue": "",
+        "emotion": "紧张",
+        "duration": 3.0,
+        "image_prompt": "热血体育风格，拳击台边计时器特写，数字显示最后一分钟，陈野站在拳台中央，汗水从下巴滴落，呼吸急促，背景模糊观众席，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "对手从左侧逼近，拳头带着风声扫向陈野。陈野侧身、低头、发力，一记直拳打在对手的护具上。裁判的哨声响起。",
+        "dialogue": "",
+        "emotion": "激烈",
+        "duration": 4.0,
+        "image_prompt": "热血体育风格，拳击比赛中，对手从左侧挥拳，陈野侧身低头躲闪并打出直拳击中对手护具，裁判吹哨，动态模糊效果，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "台下观众席有人站起来鼓掌。陈野摘下护齿，抬头看向观众席最后一排，那里放着一束没有署名的白花，花上夹着一张卡片。",
+        "dialogue": "",
+        "emotion": "疑惑",
+        "duration": 4.0,
+        "image_prompt": "热血体育风格，陈野摘下护齿抬头望向观众席最后一排，那里有一束白花和卡片，观众站起鼓掌，景深效果突出白花，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "卡片特写，上面只有两个字：回家。",
+        "dialogue": "回家",
+        "emotion": "温情",
+        "duration": 4.0,
+        "image_prompt": "热血体育风格，卡片特写，上面手写‘回家’两个字，背景是模糊的拳台和观众，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 383,
+    "completion_tokens": 491,
+    "total_tokens": 874,
+    "calls": 1
+  },
+  "elapsed_ms": 2960
+}

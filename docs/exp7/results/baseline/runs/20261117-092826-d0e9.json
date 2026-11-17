@@ -1,0 +1,128 @@
+{
+  "run_id": "20261117-092826-d0e9",
+  "created_at": "2026-11-17T09:28:26",
+  "sample_id": "E7-02",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "baseline",
+  "model": "rule-based",
+  "parameters": {},
+  "input": {
+    "chars": 309,
+    "art_style": "青春校园",
+    "target_duration": 90
+  },
+  "story_text": "高三最后一个学期，周予被调到教室最后一排。新同桌是个总把校服外套罩在头上的男生，叫陈放。他很少说话，课桌上却永远摊着一本画满机械零件的速写本。\n\n第一次月考后，周予在抽屉里发现一张折成四方形的纸。纸上画着一只戴着耳机的猫，旁边写着一行小字：最后一排也能听见广播里的歌。\n\n从那以后，每周五下午的广播时间，周予都会在抽屉里收到一张新画。有时是猫，有时是操场边的梧桐，有时是食堂冒着热气的窗口。她开始留意广播里放的歌，也偷偷在速写本边缘画回一只猫。\n\n毕业典礼那天，广播里放起一首很旧的歌。陈放把速写本推到周予桌上，翻开最后一页：一架纸飞机从最后一排起飞，穿过整个教室，落在讲台上。\n\n他说：“这次不用回画了。你抬头看。”",
+  "story_preview": "",
+  "attempts": [],
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "高三最后一个学期，周予被调到教室最后一排",
+        "dialogue": "高三最后一个学期，周予被调到教室最后一排",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，高三最后一个学期，周予被调到教室最后一排"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "新同桌是个总把校服外套罩在头上的男生，叫陈放",
+        "dialogue": "新同桌是个总把校服外套罩在头上的男生，叫陈放",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，新同桌是个总把校服外套罩在头上的男生，叫陈放"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "他很少说话，课桌上却永远摊着一本画满机械零件的速写本",
+        "dialogue": "他很少说话，课桌上却永远摊着一本画满机械零件的速写本",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，他很少说话，课桌上却永远摊着一本画满机械零件的速写本"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "第一次月考后，周予在抽屉里发现一张折成四方形的纸",
+        "dialogue": "第一次月考后，周予在抽屉里发现一张折成四方形的纸",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，第一次月考后，周予在抽屉里发现一张折成四方形的纸"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "纸上画着一只戴着耳机的猫，旁边写着一行小字：最后一排也能听见广播里的歌",
+        "dialogue": "纸上画着一只戴着耳机的猫，旁边写着一行小字：最后一排也能听见广播里的歌",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，纸上画着一只戴着耳机的猫，旁边写着一行小字：最后一排也能听见广播里的歌"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "从那以后，每周五下午的广播时间，周予都会在抽屉里收到一张新画",
+        "dialogue": "从那以后，每周五下午的广播时间，周予都会在抽屉里收到一张新画",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，从那以后，每周五下午的广播时间，周予都会在抽屉里收到一张新画"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "有时是猫，有时是操场边的梧桐，有时是食堂冒着热气的窗口",
+        "dialogue": "有时是猫，有时是操场边的梧桐，有时是食堂冒着热气的窗口",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，有时是猫，有时是操场边的梧桐，有时是食堂冒着热气的窗口"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "她开始留意广播里放的歌，也偷偷在速写本边缘画回一只猫",
+        "dialogue": "她开始留意广播里放的歌，也偷偷在速写本边缘画回一只猫",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，她开始留意广播里放的歌，也偷偷在速写本边缘画回一只猫"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "毕业典礼那天，广播里放起一首很旧的歌",
+        "dialogue": "毕业典礼那天，广播里放起一首很旧的歌",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，毕业典礼那天，广播里放起一首很旧的歌"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "陈放把速写本推到周予桌上，翻开最后一页：一架纸飞机从最后一排起飞，穿过整个教室，落在讲台上",
+        "dialogue": "陈放把速写本推到周予桌上，翻开最后一页：一架纸飞机从最后一排起飞，穿过整个教室，落在讲台上",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，陈放把速写本推到周予桌上，翻开最后一页：一架纸飞机从最后一排起飞，穿过整个教室，落在讲台上"
+      },
+      {
+        "sequence": 11,
+        "scene_description": "他说：“这次不用回画了",
+        "dialogue": "他说：“这次不用回画了",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，他说：“这次不用回画了"
+      },
+      {
+        "sequence": 12,
+        "scene_description": "你抬头看”",
+        "dialogue": "你抬头看”",
+        "emotion": "待确认",
+        "duration": 7.5,
+        "image_prompt": "青春校园，9:16竖屏构图，你抬头看”"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "calls": 0
+  },
+  "elapsed_ms": 0
+}
