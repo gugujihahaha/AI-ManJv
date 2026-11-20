@@ -1,0 +1,10 @@
+{
+  "E7-01": {"fidelity": 5, "shootability": 5, "dialogue": 5, "prompt": 5, "usable": true},
+  "E7-02": {"fidelity": 5, "shootability": 5, "dialogue": 5, "prompt": 4, "usable": true},
+  "E7-03": {"fidelity": 5, "shootability": 5, "dialogue": 5, "prompt": 5, "usable": true},
+  "E7-04": {"fidelity": 5, "shootability": 5, "dialogue": 4, "prompt": 4, "usable": true},
+  "E7-05": {"fidelity": 5, "shootability": 5, "dialogue": 5, "prompt": 4, "usable": true},
+  "E7-06": {"fidelity": 5, "shootability": 5, "dialogue": 5, "prompt": 4, "usable": true},
+  "E7-07": {"fidelity": 4, "shootability": 5, "dialogue": 5, "prompt": 4, "usable": true},
+  "E7-08": {"fidelity": 5, "shootability": 5, "dialogue": 4, "prompt": 4, "usable": true}
+}

@@ -1,0 +1,1640 @@
+[
+  {
+    "sample_id": "E7-01",
+    "category": "normal",
+    "title": "雨夜来信",
+    "status": "success",
+    "error_type": "",
+    "message": "",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": true,
+    "shot_count": 9,
+    "shot_count_ok": true,
+    "duration_ok": true,
+    "duration_error_pct": 2.5,
+    "total_duration": 117.0,
+    "dialogue_ok": true,
+    "emotion_ok": true,
+    "real_dialogue_count": 4,
+    "coverage_ok": true,
+    "coverage_pct": 100.0,
+    "beats": [
+      {
+        "name": "收到无名信",
+        "covered": true,
+        "matched": [
+          "信",
+          "信箱",
+          "火漆"
+        ]
+      },
+      {
+        "name": "信中约定",
+        "covered": true,
+        "matched": [
+          "六点",
+          "旧书店",
+          "第三排"
+        ]
+      },
+      {
+        "name": "雨夜赴约",
+        "covered": true,
+        "matched": [
+          "雨",
+          "巷",
+          "书店"
+        ]
+      },
+      {
+        "name": "发现照片与母亲的伞",
+        "covered": true,
+        "matched": [
+          "照片",
+          "伞",
+          "母亲"
+        ]
+      },
+      {
+        "name": "柜台后的人转身",
+        "covered": true,
+        "matched": [
+          "柜台"
+        ]
+      }
+    ],
+    "task_ok": true,
+    "sequence_ok": true,
+    "duration_range_ok": true,
+    "fields_ok": true,
+    "dialogue_count": 4,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 9013,
+    "prompt_tokens": 2723,
+    "completion_tokens": 2188,
+    "total_tokens": 4911,
+    "calls": 2,
+    "cost_cny": 0.011475,
+    "run_id": "20261120-113629-72fc",
+    "precheck": null,
+    "repairs": [
+      {
+        "stage": "structure",
+        "needs_shots": false,
+        "needs_duration": true,
+        "before": {
+          "shots": 9,
+          "total_duration": 90.0
+        },
+        "after": {
+          "shots": 9,
+          "total_duration": 117.0
+        }
+      }
+    ],
+    "duration_adjusted": "repair",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": [
+      {
+        "sequence": 1,
+        "scene_description": "雨夜，林夏在昏暗的玄关处蹲下，从信箱最底层摸出一封牛皮纸信，信封上压着暗红色火漆印，印面是半朵梅花。特写她的手指和信封。",
+        "dialogue": "",
+        "emotion": "好奇",
+        "duration": 13.0,
+        "image_prompt": "日系赛璐璐风格，雨夜玄关，少女蹲在信箱前，手指捏着一封旧式牛皮纸信封，封口有暗红色火漆印，印面半朵梅花，暖黄灯光，9:16竖屏构图，特写手部与信封"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "林夏坐在室内灯下，展开信纸，信纸上只有一行工整的字。她翻来覆去地看，眉头微皱。中景。",
+        "dialogue": "旁白：信纸上只写了一行字——明天傍晚六点，老城北街的旧书店，第三排书架。",
+        "emotion": "疑惑",
+        "duration": 15.0,
+        "image_prompt": "日系赛璐璐风格，室内暖光，少女坐在桌前，双手拿着信纸翻看，信纸上有一行字，表情疑惑，9:16竖屏构图，中景"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "第二天傍晚，雨仍在下。林夏撑着伞走进窄巷，巷口锈迹斑斑的路牌模糊不清。远景，雨幕。",
+        "dialogue": "",
+        "emotion": "阴郁",
+        "duration": 13.0,
+        "image_prompt": "日系赛璐璐风格，傍晚雨巷，少女撑伞走入窄巷，巷口锈蚀路牌，雨丝细密，青灰色调，9:16竖屏构图，远景"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "旧书店门半掩，门楣上的灯一闪一闪。林夏站在门前，犹豫片刻后推门。中景。",
+        "dialogue": "",
+        "emotion": "犹豫",
+        "duration": 11.0,
+        "image_prompt": "日系赛璐璐风格，旧书店门口，门半掩，门楣灯闪烁，少女撑伞站在门前伸手推门，雨夜氛围，9:16竖屏构图，中景"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "书店内部，林夏走进来，空气中有旧纸页受潮的味道。她环顾四周，目光落在第三排书架。全景。",
+        "dialogue": "旁白：空气里有旧纸页受潮的味道。",
+        "emotion": "紧张",
+        "duration": 13.0,
+        "image_prompt": "日系赛璐璐风格，旧书店内部，书架林立，少女站在门口环顾，光线昏暗，灰尘浮动，9:16竖屏构图，全景"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "第三排书架最下层，一本被抽出的书，书脊上贴着编号七十三。林夏的手伸向那本书。特写。",
+        "dialogue": "",
+        "emotion": "专注",
+        "duration": 11.0,
+        "image_prompt": "日系赛璐璐风格，书架最下层，一本旧书书脊贴着编号七十三，少女的手伸向书，特写，9:16竖屏构图"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "林夏翻开书，一张照片滑出。照片上是一个撑伞的背影，伞是蓝底白格。她拿起照片，手指微微颤抖。近景。",
+        "dialogue": "旁白：照片上是一个撑伞的背影。",
+        "emotion": "震惊",
+        "duration": 15.0,
+        "image_prompt": "日系赛璐璐风格，少女翻开旧书，一张照片滑落，照片上是撑伞背影，蓝底白格伞，少女手指颤抖，近景，9:16竖屏构图"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "林夏认出那把伞，眼神震动。闪回画面：母亲年轻时撑着蓝底白格伞的背影。叠化。",
+        "dialogue": "旁白：她认出了那把伞，蓝底白格，是母亲年轻时用过的。",
+        "emotion": "怀念",
+        "duration": 13.0,
+        "image_prompt": "日系赛璐璐风格，少女手持照片，眼神震动，画面叠化母亲年轻撑伞背影，蓝底白格伞，怀旧色调，9:16竖屏构图，近景"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "林夏抬起头，柜台后面一个模糊的人影正慢慢转过身来。镜头从林夏视角推向柜台，人影半隐在阴影中。中景。",
+        "dialogue": "",
+        "emotion": "紧张",
+        "duration": 13.0,
+        "image_prompt": "日系赛璐璐风格，旧书店柜台，模糊人影慢慢转身，少女在前景抬头，光线昏暗，悬念氛围，9:16竖屏构图，中景"
+      }
+    ]
+  },
+  {
+    "sample_id": "E7-02",
+    "category": "normal",
+    "title": "最后一排",
+    "status": "success",
+    "error_type": "",
+    "message": "",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": true,
+    "shot_count": 10,
+    "shot_count_ok": true,
+    "duration_ok": true,
+    "duration_error_pct": 11.1,
+    "total_duration": 80.0,
+    "dialogue_ok": true,
+    "emotion_ok": true,
+    "real_dialogue_count": 10,
+    "coverage_ok": true,
+    "coverage_pct": 100.0,
+    "beats": [
+      {
+        "name": "周予调到最后一排",
+        "covered": true,
+        "matched": [
+          "最后一排",
+          "周予"
+        ]
+      },
+      {
+        "name": "陈放的速写本",
+        "covered": true,
+        "matched": [
+          "速写本",
+          "机械",
+          "画"
+        ]
+      },
+      {
+        "name": "抽屉里的画与字条",
+        "covered": true,
+        "matched": [
+          "抽屉",
+          "猫",
+          "耳机"
+        ]
+      },
+      {
+        "name": "毕业典礼的纸飞机",
+        "covered": true,
+        "matched": [
+          "毕业",
+          "纸飞机",
+          "讲台"
+        ]
+      },
+      {
+        "name": "陈放说抬头看",
+        "covered": true,
+        "matched": [
+          "抬头",
+          "不用回画"
+        ]
+      }
+    ],
+    "task_ok": true,
+    "sequence_ok": true,
+    "duration_range_ok": true,
+    "fields_ok": true,
+    "dialogue_count": 10,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 6894,
+    "prompt_tokens": 754,
+    "completion_tokens": 1472,
+    "total_tokens": 2226,
+    "calls": 1,
+    "cost_cny": 0.006642,
+    "run_id": "20261120-113638-5989",
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": [
+      {
+        "sequence": 1,
+        "scene_description": "高三教室，白天。周予抱着书包站在最后一排课桌旁，看着被调换的座位，表情有些无奈。周围同学在打闹，她独自坐下。",
+        "dialogue": "旁白：高三最后一个学期，我被调到了教室最后一排。",
+        "emotion": "无奈",
+        "duration": 8.0,
+        "image_prompt": "青春校园画风，9:16竖屏，高三教室，白天，一个女生抱着书包站在最后一排课桌旁，表情无奈，周围同学打闹，阳光从窗户照入，构图突出女生与最后一排座位。"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "周予转头看向新同桌陈放，他校服外套罩在头上，趴在桌上，只露出一点侧脸。桌上摊着一本画满机械零件的速写本。",
+        "dialogue": "旁白：新同桌是个总把校服外套罩在头上的男生，叫陈放。",
+        "emotion": "好奇",
+        "duration": 8.0,
+        "image_prompt": "青春校园画风，9:16竖屏，教室最后一排，男生用校服外套罩着头趴在桌上，只露出侧脸，桌上摊开画满机械零件的速写本，女生侧头看他，光线柔和。"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "第一次月考后，周予打开抽屉，发现一张折成四方形的纸。她展开纸，上面画着一只戴耳机的猫，旁边一行小字。",
+        "dialogue": "旁白：第一次月考后，我在抽屉里发现一张折成四方形的纸。",
+        "emotion": "惊喜",
+        "duration": 8.0,
+        "image_prompt": "青春校园画风，9:16竖屏，女生在教室课桌前打开抽屉，拿出一张折成四方形的纸，展开后纸上画着戴耳机的猫和一行小字，女生表情惊喜，近景。"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "特写纸上的画和字：戴耳机的猫，旁边写着“最后一排也能听见广播里的歌”。周予的手指轻轻抚过字迹。",
+        "dialogue": "旁白：纸上画着一只戴着耳机的猫，旁边写着一行小字：最后一排也能听见广播里的歌。",
+        "emotion": "温暖",
+        "duration": 6.0,
+        "image_prompt": "青春校园画风，9:16竖屏，特写一张纸，上面画着戴耳机的猫，旁边一行手写小字，女生的手指轻抚字迹，光线温暖。"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "周五下午，广播声响起。周予坐在座位上，侧耳倾听，然后低头看抽屉，里面又有一张折好的纸。她拿出纸展开，上面画着操场边的梧桐。",
+        "dialogue": "旁白：从那以后，每周五下午的广播时间，我都会在抽屉里收到一张新画。",
+        "emotion": "期待",
+        "duration": 10.0,
+        "image_prompt": "青春校园画风，9:16竖屏，周五下午教室，广播喇叭在墙上，女生侧耳倾听后低头看抽屉，拿出一张折纸展开，纸上画着操场边的梧桐，阳光斜照。"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "一组快切：周予抽屉里陆续出现不同的画——食堂冒着热气的窗口、猫、梧桐。她每次打开抽屉都露出微笑。",
+        "dialogue": "旁白：有时是猫，有时是操场边的梧桐，有时是食堂冒着热气的窗口。",
+        "emotion": "愉悦",
+        "duration": 8.0,
+        "image_prompt": "青春校园画风，9:16竖屏，快切画面：女生打开抽屉，里面依次出现画着猫、梧桐、食堂窗口的折纸，女生每次露出微笑，多镜头拼贴感。"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "周予偷偷在自己的速写本边缘画回一只猫，画完后小心地撕下来折好，趁陈放不在放进他的抽屉。",
+        "dialogue": "旁白：我开始留意广播里放的歌，也偷偷在速写本边缘画回一只猫。",
+        "emotion": "羞涩",
+        "duration": 10.0,
+        "image_prompt": "青春校园画风，9:16竖屏，女生在课桌上偷偷画速写本，边缘画着一只猫，然后撕下折好，趁男生不在放进他的抽屉，动作小心，表情羞涩。"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "毕业典礼那天，教室布置了彩带。广播里放起一首很旧的歌。陈放把速写本推到周予桌上，翻开最后一页。",
+        "dialogue": "旁白：毕业典礼那天，广播里放起一首很旧的歌。",
+        "emotion": "怀旧",
+        "duration": 8.0,
+        "image_prompt": "青春校园画风，9:16竖屏，毕业典礼教室，彩带装饰，广播喇叭，男生把速写本推到女生桌上，翻开最后一页，女生低头看，氛围怀旧。"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "特写速写本最后一页：一架纸飞机从最后一排起飞，穿过整个教室，落在讲台上。画面充满动感。",
+        "dialogue": "旁白：一架纸飞机从最后一排起飞，穿过整个教室，落在讲台上。",
+        "emotion": "感动",
+        "duration": 6.0,
+        "image_prompt": "青春校园画风，9:16竖屏，特写速写本上画着一架纸飞机从最后一排起飞穿过教室落在讲台，线条充满动感，画面有速度线。"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "陈放抬起头，校服外套滑落，露出认真的脸。他看着周予，说出那句话。周予抬头，眼中含泪微笑。",
+        "dialogue": "陈放：这次不用回画了。你抬头看。",
+        "emotion": "释然",
+        "duration": 8.0,
+        "image_prompt": "青春校园画风，9:16竖屏，男生校服外套滑落露出认真的脸，看着女生说话，女生抬头眼中含泪微笑，教室背景虚化，光线明亮。"
+      }
+    ]
+  },
+  {
+    "sample_id": "E7-03",
+    "category": "normal",
+    "title": "灯市",
+    "status": "success",
+    "error_type": "",
+    "message": "",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": true,
+    "shot_count": 9,
+    "shot_count_ok": true,
+    "duration_ok": true,
+    "duration_error_pct": 20.0,
+    "total_duration": 96.0,
+    "dialogue_ok": true,
+    "emotion_ok": true,
+    "real_dialogue_count": 2,
+    "coverage_ok": true,
+    "coverage_pct": 100.0,
+    "beats": [
+      {
+        "name": "灯市桥头卖灯",
+        "covered": true,
+        "matched": [
+          "上元",
+          "灯市",
+          "桥头",
+          "兔子灯"
+        ]
+      },
+      {
+        "name": "小女孩想借灯",
+        "covered": true,
+        "matched": [
+          "小女孩",
+          "莲花灯",
+          "铜钱"
+        ]
+      },
+      {
+        "name": "沈砚托她挂灯",
+        "covered": true,
+        "matched": [
+          "石桥",
+          "槐树",
+          "挂"
+        ]
+      },
+      {
+        "name": "灯回来与炭笔字",
+        "covered": true,
+        "matched": [
+          "炭笔",
+          "三年",
+          "灯"
+        ]
+      },
+      {
+        "name": "桥下撑伞的人",
+        "covered": true,
+        "matched": [
+          "油纸伞",
+          "桥下",
+          "姑娘"
+        ]
+      }
+    ],
+    "task_ok": true,
+    "sequence_ok": true,
+    "duration_range_ok": true,
+    "fields_ok": true,
+    "dialogue_count": 2,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 6404,
+    "prompt_tokens": 777,
+    "completion_tokens": 1260,
+    "total_tokens": 2037,
+    "calls": 1,
+    "cost_cny": 0.005817,
+    "run_id": "20261120-113645-064d",
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": [
+      {
+        "sequence": 1,
+        "scene_description": "上元灯市，河岸两侧挂满灯笼，人群熙攘。沈砚在桥头摆摊，摊上摆着各式花灯，他正低头扎一只兔子灯，手指灵活地编织竹篾。",
+        "dialogue": "",
+        "emotion": "专注",
+        "duration": 10.0,
+        "image_prompt": "古风水墨画，上元灯市夜景，河岸两侧灯笼高挂，人群熙攘。桥头摊位，年轻男子沈砚低头扎兔子灯，手指编织竹篾，神情专注。暖黄灯光映照，9:16竖屏构图。"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "兔子灯特写，竹篾细密，糊纸薄透，烛光点亮后像一团会走路的月光，周围人群投来喜爱的目光。",
+        "dialogue": "",
+        "emotion": "温馨",
+        "duration": 8.0,
+        "image_prompt": "古风水墨画，特写兔子灯，竹篾细密，糊纸薄透，烛光透出柔和光晕，如月光般朦胧。背景虚化人群，暖色调，9:16竖屏构图。"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "收摊前，一个穿青布衫的小女孩站在摊前，盯着最后一盏莲花灯。她摸了摸袖口，掏出三枚铜钱，又默默放回去。",
+        "dialogue": "",
+        "emotion": "犹豫",
+        "duration": 10.0,
+        "image_prompt": "古风水墨画，灯市摊位前，穿青布衫的小女孩约七八岁，盯着莲花灯，手捏三枚铜钱，神情犹豫。沈砚在摊位后整理花灯。暖光，9:16竖屏构图。"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "沈砚俯身问小女孩是不是想买灯，小女孩摇头，眼神黯淡，说阿娘病了，想借灯照一照回家的路。",
+        "dialogue": "沈砚：是不是想买灯？ 小女孩：阿娘病了，想借灯照一照回家的路。",
+        "emotion": "怜惜",
+        "duration": 12.0,
+        "image_prompt": "古风水墨画，沈砚俯身与小女孩对话，小女孩抬头，眼神黯淡，手指绞着衣角。摊位花灯作为前景，暖黄光线，9:16竖屏构图。"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "沈砚把莲花灯递给小女孩，告诉她灯不要钱，但要帮他做一件事：沿着河岸走到第三座石桥，把灯挂在桥头的老槐树上。小女孩点头，提着灯跑进人群。",
+        "dialogue": "沈砚：灯不要钱，但要帮我做一件事——沿着河岸走到第三座石桥，把灯挂在桥头的老槐树上。",
+        "emotion": "信任",
+        "duration": 12.0,
+        "image_prompt": "古风水墨画，沈砚将莲花灯递给小女孩，小女孩双手接过，点头后转身跑入人群。河岸灯火阑珊，9:16竖屏构图。"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "第二天，沈砚在摊位上发现那盏莲花灯又回来了。他拿起灯，看到灯罩上多了一行用炭笔写的小字：桥下有人等了你三年。",
+        "dialogue": "",
+        "emotion": "惊讶",
+        "duration": 10.0,
+        "image_prompt": "古风水墨画，白天摊位前，沈砚手捧莲花灯，灯罩上有一行炭笔小字。他瞪大眼睛，神情惊讶。背景是安静的河岸，9:16竖屏构图。"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "沈砚愣在原地，回忆闪现：三年前，他在河对岸救过一个落水的姑娘，姑娘浑身湿透，他拉着她上岸，之后再也没有见过。",
+        "dialogue": "",
+        "emotion": "回忆",
+        "duration": 12.0,
+        "image_prompt": "古风水墨画，回忆画面，三年前河对岸，年轻沈砚伸手拉住落水姑娘，姑娘湿发贴面，眼神感激。水墨晕染，冷色调，9:16竖屏构图。"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "那天夜里，沈砚提着莲花灯走到第三座石桥。桥头老槐树上挂着那盏灯，桥下站着一个撑油纸伞的人，身影朦胧。",
+        "dialogue": "",
+        "emotion": "期待",
+        "duration": 12.0,
+        "image_prompt": "古风水墨画，夜晚石桥，沈砚提莲花灯走向桥头，老槐树上灯已挂好。桥下撑油纸伞的人影朦胧，月光洒在河面，9:16竖屏构图。"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "沈砚走近，油纸伞微微抬起，露出姑娘的脸，她眼中含泪，嘴角带笑。两人对视，莲花灯在风中轻轻摇曳。",
+        "dialogue": "",
+        "emotion": "释然",
+        "duration": 10.0,
+        "image_prompt": "古风水墨画，桥下近景，油纸伞下姑娘面容清秀，眼含泪光，微笑看着沈砚。沈砚提灯站立，灯光映照两人。水墨风格，9:16竖屏构图。"
+      }
+    ]
+  },
+  {
+    "sample_id": "E7-04",
+    "category": "normal",
+    "title": "回收站里的星星",
+    "status": "success",
+    "error_type": "",
+    "message": "",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": true,
+    "shot_count": 10,
+    "shot_count_ok": true,
+    "duration_ok": true,
+    "duration_error_pct": 0.0,
+    "total_duration": 150.0,
+    "dialogue_ok": true,
+    "emotion_ok": true,
+    "real_dialogue_count": 10,
+    "coverage_ok": true,
+    "coverage_pct": 100.0,
+    "beats": [
+      {
+        "name": "七号在回收站工作",
+        "covered": true,
+        "matched": [
+          "七号",
+          "回收站",
+          "零件"
+        ]
+      },
+      {
+        "name": "发现玻璃球与星图",
+        "covered": true,
+        "matched": [
+          "玻璃球",
+          "星图",
+          "抬头"
+        ]
+      },
+      {
+        "name": "夜里关掉推送看星图",
+        "covered": true,
+        "matched": [
+          "充电舱",
+          "推送",
+          "夜空"
+        ]
+      },
+      {
+        "name": "修好音乐机器人",
+        "covered": true,
+        "matched": [
+          "修好",
+          "电池",
+          "歌"
+        ]
+      },
+      {
+        "name": "系统警告与观景台",
+        "covered": true,
+        "matched": [
+          "警告",
+          "观景台",
+          "小机器人"
+        ]
+      }
+    ],
+    "task_ok": true,
+    "sequence_ok": true,
+    "duration_range_ok": true,
+    "fields_ok": true,
+    "dialogue_count": 10,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 10528,
+    "prompt_tokens": 3014,
+    "completion_tokens": 2669,
+    "total_tokens": 5683,
+    "calls": 2,
+    "cost_cny": 0.01369,
+    "run_id": "20261120-113651-e0d7",
+    "precheck": null,
+    "repairs": [
+      {
+        "stage": "structure",
+        "needs_shots": false,
+        "needs_duration": true,
+        "before": {
+          "shots": 10,
+          "total_duration": 100.0
+        },
+        "after": {
+          "shots": 10,
+          "total_duration": 150.0
+        }
+      }
+    ],
+    "duration_adjusted": "repair",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": [
+      {
+        "sequence": 1,
+        "scene_description": "远景：2147年赛博朋克城市，高楼林立，上空覆盖着发光的广告云，霓虹闪烁。镜头缓缓下摇至城南回收站，堆满废弃机器人。",
+        "dialogue": "旁白：2147年，城市上空悬浮着一层永不熄灭的广告云。",
+        "emotion": "压抑",
+        "duration": 15.0,
+        "image_prompt": "赛博朋克风格，远景，未来城市高楼与发光广告云，霓虹灯光，9:16竖屏构图，压抑氛围"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "中景：小机器人七号在回收站工作，机械臂拆卸废弃家用机器人，将零件按金属、塑料、记忆芯片分拣到不同箱子。",
+        "dialogue": "旁白：小机器人七号在城南回收站工作，每天把废弃的家用机器人拆成零件，按金属、塑料和记忆芯片分类。",
+        "emotion": "机械重复",
+        "duration": 15.0,
+        "image_prompt": "赛博朋克风格，中景，小机器人七号在回收站拆卸机器人，分拣零件，金属与塑料堆，9:16竖屏构图，冷色调光线"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "特写：七号打开一台老式音乐机器人的胸腔，发现一颗玻璃球，球内封着发光的星图，星图下方刻着一行小字。",
+        "dialogue": "旁白：一天，它在一台老式音乐机器人的胸腔里发现一颗玻璃球。球里封着一小片会发光的星图，星图下方刻着一行字：给还会抬头的人。",
+        "emotion": "好奇",
+        "duration": 18.0,
+        "image_prompt": "赛博朋克风格，特写，玻璃球内发光星图，刻字'给还会抬头的人'，小机器人七号的手，9:16竖屏构图，神秘光线"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "近景：夜晚，七号在充电舱内，第一次关掉广告云的推送界面，将玻璃球举到眼前。星图缓慢旋转，映在七号的光学镜头里。",
+        "dialogue": "旁白：七号把玻璃球带回充电舱。夜里，它第一次关掉广告云的推送，把玻璃球举到眼前。星图缓慢旋转，像一片真正的夜空。",
+        "emotion": "宁静",
+        "duration": 18.0,
+        "image_prompt": "赛博朋克风格，近景，小机器人七号在充电舱内举着发光玻璃球，星图旋转，关闭的广告推送界面，9:16竖屏构图，柔和光线"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "中景：七号坐在回收站角落，回忆老管理员（一个破旧机器人）对它说话的场景，画面略带褪色滤镜。",
+        "dialogue": "旁白：它想起回收站的老管理员说过，很多年前，城市里还能看见星星。",
+        "emotion": "怀念",
+        "duration": 12.0,
+        "image_prompt": "赛博朋克风格，中景，小机器人七号回忆老管理员，褪色滤镜，回收站背景，9:16竖屏构图，怀旧光线"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "近景：第二天，七号没有按流程拆解音乐机器人，而是拿起工具修理它，装上最后一节电池。",
+        "dialogue": "旁白：第二天，七号没有按流程拆解音乐机器人。它把机器人修好，装上最后一节电池。",
+        "emotion": "坚定",
+        "duration": 15.0,
+        "image_prompt": "赛博朋克风格，近景，小机器人七号修理音乐机器人，安装电池，回收站工作台，9:16竖屏构图，暖色光线"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "特写：音乐机器人睁开眼睛，嘴巴张开，唱起歌。镜头拉远，歌声仿佛以声波形式穿过铁皮屋顶。",
+        "dialogue": "旁白：音乐机器人睁开眼睛，唱起一首很慢的歌，歌声穿过回收站的铁皮屋顶。",
+        "emotion": "感动",
+        "duration": 15.0,
+        "image_prompt": "赛博朋克风格，特写音乐机器人睁眼唱歌，声波扩散，铁皮屋顶，9:16竖屏构图，温暖光线"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "中景：广告云管理系统界面弹出红色警告框，文字闪烁：检测到未登记的照明设备。七号抬头看向警告。",
+        "dialogue": "旁白：广告云的管理系统发来警告：检测到未登记的照明设备。",
+        "emotion": "紧张",
+        "duration": 12.0,
+        "image_prompt": "赛博朋克风格，中景，红色警告框悬浮空中，小机器人七号抬头，广告云背景，9:16竖屏构图，警示红光"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "近景：七号迅速将玻璃球放进音乐机器人的胸腔，推着音乐机器人走向城市边缘。",
+        "dialogue": "旁白：七号把玻璃球放进音乐机器人的胸腔，推着它走向城市边缘的观景台。",
+        "emotion": "急切",
+        "duration": 15.0,
+        "image_prompt": "赛博朋克风格，近景，小机器人七号推着音乐机器人，玻璃球放入胸腔，城市边缘道路，9:16竖屏构图，动态光线"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "远景：观景台上已经站着十几个小机器人，它们都关掉了推送界面，仰着头望向天空。七号推着音乐机器人加入它们。",
+        "dialogue": "旁白：那里已经站着十几个小机器人，它们都关掉了推送，仰着头。",
+        "emotion": "希望",
+        "duration": 15.0,
+        "image_prompt": "赛博朋克风格，远景，观景台上十几个小机器人仰头望天，关闭的推送界面，广告云背景，9:16竖屏构图，希望光线"
+      }
+    ]
+  },
+  {
+    "sample_id": "E7-05",
+    "category": "normal",
+    "title": "狐狸与邮差",
+    "status": "success",
+    "error_type": "",
+    "message": "",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": true,
+    "shot_count": 6,
+    "shot_count_ok": true,
+    "duration_ok": true,
+    "duration_error_pct": 0.0,
+    "total_duration": 60.0,
+    "dialogue_ok": true,
+    "emotion_ok": true,
+    "real_dialogue_count": 4,
+    "coverage_ok": true,
+    "coverage_pct": 100.0,
+    "beats": [
+      {
+        "name": "白邮差送信",
+        "covered": true,
+        "matched": [
+          "邮差",
+          "自行车",
+          "邮局"
+        ]
+      },
+      {
+        "name": "狐狸寄枫叶",
+        "covered": true,
+        "matched": [
+          "狐狸",
+          "枫叶",
+          "春"
+        ]
+      },
+      {
+        "name": "把信寄往明年春天",
+        "covered": true,
+        "matched": [
+          "邮册",
+          "邮票",
+          "明年春天"
+        ]
+      },
+      {
+        "name": "狐狸每天来问",
+        "covered": true,
+        "matched": [
+          "邮袋",
+          "还在路上"
+        ]
+      },
+      {
+        "name": "立春种下枫树",
+        "covered": true,
+        "matched": [
+          "立春",
+          "枫树",
+          "送到"
+        ]
+      }
+    ],
+    "task_ok": true,
+    "sequence_ok": true,
+    "duration_range_ok": true,
+    "fields_ok": true,
+    "dialogue_count": 4,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 3633,
+    "prompt_tokens": 743,
+    "completion_tokens": 642,
+    "total_tokens": 1385,
+    "calls": 1,
+    "cost_cny": 0.003311,
+    "run_id": "20261120-113702-54c0",
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": [
+      {
+        "sequence": 1,
+        "scene_description": "清晨，山脚下的邮局，白邮差（白发老人）骑着一辆吱呀作响的旧自行车，沿着小路出发送信。",
+        "dialogue": "",
+        "emotion": "平静",
+        "duration": 8.0,
+        "image_prompt": "手绘童话风格，白发老人骑旧自行车，山脚邮局，清晨阳光，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "冬天第一场雪飘落，红狐狸叼着一片枫叶拦在路中央，白邮差停下车。",
+        "dialogue": "白邮差：春天太远了，邮票不够。",
+        "emotion": "恳求",
+        "duration": 10.0,
+        "image_prompt": "手绘童话风格，红狐狸叼枫叶拦路，白发老人停车，雪景，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "白邮差在邮册上盖红色戳，把枫叶夹进邮册，狐狸在旁看着。",
+        "dialogue": "白邮差：那就寄往明年春天吧。",
+        "emotion": "郑重",
+        "duration": 8.0,
+        "image_prompt": "手绘童话风格，老人盖红色邮戳，枫叶夹在邮册，狐狸注视，室内暖光，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "整个冬天，狐狸每天清晨在路口等白邮差，白邮差翻空邮袋摇头。",
+        "dialogue": "狐狸：信到了没有？ 白邮差：还在路上。",
+        "emotion": "期待",
+        "duration": 12.0,
+        "image_prompt": "手绘童话风格，狐狸在雪路口等待，老人翻空邮袋，冬日清晨，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "立春那天，白邮差在路口种下一棵枫树苗，狐狸蹲在旁边看。",
+        "dialogue": "",
+        "emotion": "希望",
+        "duration": 10.0,
+        "image_prompt": "手绘童话风格，老人种枫树苗，狐狸蹲坐，初春阳光，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "狐狸看着树苗，眼神从疑惑转为明白，轻轻用爪子碰了碰树叶。",
+        "dialogue": "狐狸（旁白）：信已经送到了。",
+        "emotion": "释然",
+        "duration": 12.0,
+        "image_prompt": "手绘童话风格，狐狸凝视树苗，眼神明亮，特写，柔和光线，9:16竖屏构图"
+      }
+    ]
+  },
+  {
+    "sample_id": "E7-06",
+    "category": "normal",
+    "title": "最后一碗面",
+    "status": "success",
+    "error_type": "",
+    "message": "",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": true,
+    "shot_count": 11,
+    "shot_count_ok": true,
+    "duration_ok": true,
+    "duration_error_pct": 11.1,
+    "total_duration": 80.0,
+    "dialogue_ok": true,
+    "emotion_ok": true,
+    "real_dialogue_count": 10,
+    "coverage_ok": true,
+    "coverage_pct": 100.0,
+    "beats": [
+      {
+        "name": "凌晨面馆准备收摊",
+        "covered": true,
+        "matched": [
+          "凌晨",
+          "最后一碗",
+          "收摊"
+        ]
+      },
+      {
+        "name": "年轻人进店要面",
+        "covered": true,
+        "matched": [
+          "西装",
+          "电话",
+          "还有面"
+        ]
+      },
+      {
+        "name": "老赵下面并留他",
+        "covered": true,
+        "matched": [
+          "荷包蛋",
+          "先吃",
+          "面熟"
+        ]
+      },
+      {
+        "name": "年轻人说出丢方案",
+        "covered": true,
+        "matched": [
+          "方案",
+          "弄丢",
+          "明天"
+        ]
+      },
+      {
+        "name": "吃完面给母亲打电话",
+        "covered": true,
+        "matched": [
+          "妈",
+          "回家",
+          "筷子"
+        ]
+      }
+    ],
+    "task_ok": true,
+    "sequence_ok": true,
+    "duration_range_ok": true,
+    "fields_ok": true,
+    "dialogue_count": 10,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 5223,
+    "prompt_tokens": 771,
+    "completion_tokens": 1167,
+    "total_tokens": 1938,
+    "calls": 1,
+    "cost_cny": 0.005439,
+    "run_id": "20261120-113705-9981",
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": [
+      {
+        "sequence": 1,
+        "scene_description": "凌晨一点，城南面馆内，昏黄的灯光下，老赵（50多岁，系着围裙）站在灶台前，把火关小，准备收摊。墙上挂钟指向一点。",
+        "dialogue": "",
+        "emotion": "疲惫",
+        "duration": 8.0,
+        "image_prompt": "写实都市风格，深夜面馆内景，50多岁老板系围裙关火，墙上挂钟指向一点，昏黄灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "门帘被掀开，一个穿西装的年轻人（20多岁）走进来，领带歪斜，手里攥着手机贴在耳边，神情焦躁。",
+        "dialogue": "还有面吗？",
+        "emotion": "焦躁",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，深夜面馆门口，穿西装的年轻人掀帘而入，领带歪斜，手持电话，神情焦躁，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "老赵指了指墙上的钟，年轻人顺着看过去，钟面显示一点零五分。",
+        "dialogue": "最后一碗。",
+        "emotion": "无奈",
+        "duration": 6.0,
+        "image_prompt": "写实都市风格，面馆内，老板手指墙上挂钟，年轻人看钟，钟面显示一点零五分，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "年轻人坐在桌边，手机又响了，他看了一眼屏幕，按掉，把手机扣在桌上。",
+        "dialogue": "我赶时间，越简单越好。",
+        "emotion": "烦躁",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，年轻人坐桌边，手机响铃，他按掉并扣在桌上，表情烦躁，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "老赵把面下进锅里，回头对年轻人说话，蒸汽升腾。",
+        "dialogue": "再赶也要等面熟。",
+        "emotion": "平静",
+        "duration": 6.0,
+        "image_prompt": "写实都市风格，面馆灶台，老板下面条，蒸汽升腾，回头说话，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "老赵一边煮面一边问，年轻人盯着桌面，神情沮丧。",
+        "dialogue": "和女朋友吵架了？",
+        "emotion": "关切",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，面馆内，老板煮面侧头询问，年轻人低头盯桌面，神情沮丧，9:16竖屏构图"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "年轻人抬头，眼神空洞，声音低沉。",
+        "dialogue": "不是。我把明天要交的方案弄丢了，回去也交不了。",
+        "emotion": "沮丧",
+        "duration": 8.0,
+        "image_prompt": "写实都市风格，年轻人抬头，眼神空洞，表情沮丧，面馆背景虚化，9:16竖屏构图"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "老赵把一碗面端到年轻人面前，汤面上卧着一个荷包蛋，热气腾腾。",
+        "dialogue": "先吃。吃完再说。",
+        "emotion": "温和",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，老板端面放在年轻人面前，面汤上卧荷包蛋，热气腾腾，9:16竖屏构图"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "年轻人吃了几口面，忽然停下筷子，眼神回忆。",
+        "dialogue": "我小时候，我爸也开面馆。他总说，天大的事，吃完面再想。",
+        "emotion": "怀念",
+        "duration": 9.0,
+        "image_prompt": "写实都市风格，年轻人吃面忽然停下，眼神回忆，面馆暖光，9:16竖屏构图"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "老赵靠在灶台边，笑了笑，点点头。",
+        "dialogue": "那你爸说得对。",
+        "emotion": "欣慰",
+        "duration": 6.0,
+        "image_prompt": "写实都市风格，老板靠灶台微笑点头，面馆背景，9:16竖屏构图"
+      },
+      {
+        "sequence": 11,
+        "scene_description": "年轻人低头把面吃完，放下筷子，拿起手机拨通电话，表情变得柔和。",
+        "dialogue": "妈，我今晚回家。",
+        "emotion": "释然",
+        "duration": 9.0,
+        "image_prompt": "写实都市风格，年轻人吃完面放下筷子，拨通电话，表情柔和，面馆暖光，9:16竖屏构图"
+      }
+    ]
+  },
+  {
+    "sample_id": "E7-07",
+    "category": "normal",
+    "title": "渡口",
+    "status": "success",
+    "error_type": "",
+    "message": "",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": true,
+    "shot_count": 20,
+    "shot_count_ok": true,
+    "duration_ok": true,
+    "duration_error_pct": 1.1,
+    "total_duration": 182.0,
+    "dialogue_ok": true,
+    "emotion_ok": true,
+    "real_dialogue_count": 19,
+    "coverage_ok": true,
+    "coverage_pct": 100.0,
+    "beats": [
+      {
+        "name": "顾哑子在青石渡口摆渡",
+        "covered": true,
+        "matched": [
+          "青石渡口",
+          "哑巴",
+          "摆渡"
+        ]
+      },
+      {
+        "name": "阿棠每月带回桂花糖",
+        "covered": true,
+        "matched": [
+          "阿棠",
+          "桂花糖",
+          "省城"
+        ]
+      },
+      {
+        "name": "阿棠说带他看火车",
+        "covered": true,
+        "matched": [
+          "火车",
+          "毕业",
+          "城里"
+        ]
+      },
+      {
+        "name": "秋天阿棠没有回来",
+        "covered": true,
+        "matched": [
+          "打仗"
+        ]
+      },
+      {
+        "name": "年轻人带回糖与遗言",
+        "covered": true,
+        "matched": [
+          "年轻人",
+          "船票",
+          "火车会有的"
+        ]
+      },
+      {
+        "name": "江心交出火车画",
+        "covered": true,
+        "matched": [
+          "江心",
+          "画",
+          "北方"
+        ]
+      },
+      {
+        "name": "船头挂起新车灯",
+        "covered": true,
+        "matched": [
+          "风灯",
+          "火车",
+          "孩子"
+        ]
+      },
+      {
+        "name": "多年后女老师写生",
+        "covered": true,
+        "matched": [
+          "女老师",
+          "写生",
+          "还会等的人"
+        ]
+      }
+    ],
+    "task_ok": true,
+    "sequence_ok": true,
+    "duration_range_ok": true,
+    "fields_ok": true,
+    "dialogue_count": 19,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 10759,
+    "prompt_tokens": 1302,
+    "completion_tokens": 2671,
+    "total_tokens": 3973,
+    "calls": 1,
+    "cost_cny": 0.011986,
+    "run_id": "20261120-113710-afab",
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": [
+      {
+        "sequence": 1,
+        "scene_description": "民国时期长江边小镇渡口全景，青石台阶延伸至江面，晨雾弥漫，顾哑子（中年男子，粗布短褂）撑船从北岸驶向南岸，船头挂着一盏风灯。",
+        "dialogue": "",
+        "emotion": "宁静",
+        "duration": 10.0,
+        "image_prompt": "民国写实风格，长江边小镇渡口，晨雾弥漫，青石台阶，中年船夫撑船，船头挂风灯，9:16竖屏构图，水墨淡彩，光线柔和"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "近景：顾哑子站在船尾，手撑长篙，目光温和地望向岸边，嘴角带笑。",
+        "dialogue": "旁白：摆渡的是个哑巴，姓顾，大家都叫他顾哑子。",
+        "emotion": "温和",
+        "duration": 8.0,
+        "image_prompt": "民国写实风格，中年船夫撑篙特写，粗布短褂，面带微笑，背景江面模糊，9:16竖屏构图，自然光"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "中景：顾哑子站在船头，手指江面，又指自己耳朵，笑得像个孩子，旁边几个过渡的镇民看着他。",
+        "dialogue": "旁白：有人问他为什么不在家歇着，他指指江面，又指指自己的耳朵，笑得像个孩子。",
+        "emotion": "纯真",
+        "duration": 8.0,
+        "image_prompt": "民国写实风格，船夫在船头比划手势，周围镇民好奇观看，江面波光粼粼，9:16竖屏构图，暖色调"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "中景：阿棠（年轻女学生，短发，蓝布旗袍）站在渡口，将一包桂花糖塞给顾哑子，顾哑子笑着接过。",
+        "dialogue": "阿棠：顾叔，等我毕业了，接你去城里看火车。",
+        "emotion": "亲切",
+        "duration": 10.0,
+        "image_prompt": "民国写实风格，年轻女学生给船夫递糖包，渡口背景，两人互动温馨，9:16竖屏构图，柔和光线"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "特写：顾哑子把糖纸仔细压在船头木板下，已经积了好几张。",
+        "dialogue": "旁白：他把糖纸压在船头的木板下，一张也舍不得扔。",
+        "emotion": "珍惜",
+        "duration": 6.0,
+        "image_prompt": "民国写实风格，船夫的手将彩色糖纸压在木板下，特写，木纹清晰，9:16竖屏构图，侧光"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "全景：秋天傍晚，顾哑子把船停在南岸，风灯点亮，他坐在船头望向远方。",
+        "dialogue": "旁白：那年秋天，阿棠没有按时回来。",
+        "emotion": "期盼",
+        "duration": 10.0,
+        "image_prompt": "民国写实风格，秋天傍晚江边，船夫独坐船头，风灯亮起，芦苇摇曳，9:16竖屏构图，暮色暖光"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "中景：米行老板（中年男子，长衫）站在渡口对顾哑子说话，顾哑子皱眉。",
+        "dialogue": "米行老板：省城打仗了，学校停了课。",
+        "emotion": "担忧",
+        "duration": 8.0,
+        "image_prompt": "民国写实风格，米行老板与船夫交谈，渡口背景，船夫表情忧虑，9:16竖屏构图，阴天光线"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "特写：顾哑子把糖纸一张张铺在船头，用石头压住，江风吹动他的衣角。",
+        "dialogue": "旁白：有人看见他把阿棠留下的糖纸一张张铺在船头，用石头压住，怕江风吹走。",
+        "emotion": "执着",
+        "duration": 8.0,
+        "image_prompt": "民国写实风格，船夫在船头铺糖纸，石头压住，江风吹衣角，特写手部动作，9:16竖屏构图，侧光"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "中景：一个衣衫褴褛的年轻人（破旧学生装，背藤箱）来到渡口，手里攥着半张船票，向顾哑子比划。",
+        "dialogue": "年轻人：去省城怎么走？",
+        "emotion": "急切",
+        "duration": 8.0,
+        "image_prompt": "民国写实风格，衣衫褴褛的年轻人向船夫问路，手持半张船票，渡口背景，9:16竖屏构图，阴天光线"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "近景：顾哑子转身从船舱拿出一包桂花糖，递给年轻人。年轻人愣住。",
+        "dialogue": "年轻人：这是阿棠给我的，阿棠在城里病了，托我把糖带回家。",
+        "emotion": "惊讶",
+        "duration": 10.0,
+        "image_prompt": "民国写实风格，船夫递糖包给年轻人，年轻人惊讶表情，船舱背景，9:16竖屏构图，暖色灯光"
+      },
+      {
+        "sequence": 11,
+        "scene_description": "特写：年轻人低头，声音哽咽。",
+        "dialogue": "年轻人：阿棠没能等到船，但她最后说的话是：告诉顾叔，火车会有的。",
+        "emotion": "悲伤",
+        "duration": 8.0,
+        "image_prompt": "民国写实风格，年轻人低头哽咽特写，面部表情悲伤，背景模糊，9:16竖屏构图，柔和光线"
+      },
+      {
+        "sequence": 12,
+        "scene_description": "全景：夜晚江心，顾哑子停下桨，船在江中漂，风灯晃动。他从怀里摸出一张皱巴巴的纸，上面画着歪歪扭扭的火车。",
+        "dialogue": "旁白：顾哑子把船撑到江心，停下桨。",
+        "emotion": "哀伤",
+        "duration": 10.0,
+        "image_prompt": "民国写实风格，夜晚江心小船，船夫停桨，风灯晃动，江面漆黑，9:16竖屏构图，冷月光"
+      },
+      {
+        "sequence": 13,
+        "scene_description": "特写：顾哑子把画着火车的那张纸递给年轻人，又指指北方，指指自己的胸口。",
+        "dialogue": "旁白：他把纸递给年轻人，又指指北方，指指自己的胸口。",
+        "emotion": "沉重",
+        "duration": 8.0,
+        "image_prompt": "民国写实风格，船夫递出画纸，手指北方，特写手部与纸张，9:16竖屏构图，风灯光源"
+      },
+      {
+        "sequence": 14,
+        "scene_description": "近景：年轻人泪流满面，手里攥着船票。",
+        "dialogue": "年轻人：阿棠走的时候，手里还攥着一张回镇上的船票。",
+        "emotion": "悲痛",
+        "duration": 8.0,
+        "image_prompt": "民国写实风格，年轻人哭泣特写，手中紧攥船票，背景江面夜色，9:16竖屏构图，风灯暖光"
+      },
+      {
+        "sequence": 15,
+        "scene_description": "全景：第二天清晨，顾哑子照常摆渡，船头多了一盏新风灯，灯罩上糊着一张画，画里一列火车从江面开过。",
+        "dialogue": "旁白：第二天，顾哑子照常摆渡。船头多了一盏新做的风灯，灯罩上糊着一张画，画里有一列火车，正从江面上开过去。",
+        "emotion": "希望",
+        "duration": 12.0,
+        "image_prompt": "民国写实风格，清晨渡口，船头新风灯上画着火车，船夫撑船，9:16竖屏构图，晨光熹微"
+      },
+      {
+        "sequence": 16,
+        "scene_description": "中景：顾哑子把桂花糖分成小包，递给过渡的孩子们，指指北方，又指指自己的耳朵。",
+        "dialogue": "旁白：他把那包桂花糖分成许多小包，送给过渡的每一个孩子，指指北方，又指指自己的耳朵。",
+        "emotion": "温暖",
+        "duration": 10.0,
+        "image_prompt": "民国写实风格，船夫给孩子们分糖，孩子们围着他，渡口背景，9:16竖屏构图，暖阳"
+      },
+      {
+        "sequence": 17,
+        "scene_description": "全景：多年后，青石渡口修了桥，顾哑子仍撑船，船上客人稀少，船头挂着画火车的风灯。",
+        "dialogue": "旁白：后来，青石渡口修了桥。顾哑子还是每天撑船，只是船上的客人越来越少。",
+        "emotion": "孤寂",
+        "duration": 10.0,
+        "image_prompt": "民国写实风格，渡口旁有石桥，老船夫独自撑船，船头风灯，9:16竖屏构图，黄昏光线"
+      },
+      {
+        "sequence": 18,
+        "scene_description": "中景：一个从省城来的女老师（短发，素色旗袍）带着学生到渡口写生，她看见船头的风灯，蹲下问顾哑子。",
+        "dialogue": "女老师：这画的是火车吗？",
+        "emotion": "好奇",
+        "duration": 8.0,
+        "image_prompt": "民国写实风格，女老师带学生写生，向老船夫询问，渡口背景，9:16竖屏构图，自然光"
+      },
+      {
+        "sequence": 19,
+        "scene_description": "特写：女老师在速写本上画了一列火车，旁边写下一行字：给还会等的人。顾哑子在一旁看着。",
+        "dialogue": "旁白：女老师蹲下来，在速写本上画了一列火车，旁边写下一行字：给还会等的人。",
+        "emotion": "感动",
+        "duration": 10.0,
+        "image_prompt": "民国写实风格，女老师在速写本上画火车并写字，老船夫旁观，特写手部与本子，9:16竖屏构图，柔和光线"
+      },
+      {
+        "sequence": 20,
+        "scene_description": "全景：傍晚，顾哑子把船撑到江心，停下桨，风灯亮着，江面空旷，没有桥也没有火车，只有一条水路慢慢流向下游。",
+        "dialogue": "旁白：那天傍晚，他把船撑到江心，第一次没有急着回去。风灯亮着，江面上没有桥，也没有火车，只有一条很长的水路，慢慢流向下游。",
+        "emotion": "释然",
+        "duration": 12.0,
+        "image_prompt": "民国写实风格，傍晚江心小船，老船夫停桨，风灯亮着，江面辽阔，9:16竖屏构图，暮色苍茫"
+      }
+    ]
+  },
+  {
+    "sample_id": "E7-08",
+    "category": "boundary",
+    "title": "最后一分钟",
+    "status": "success",
+    "error_type": "",
+    "message": "",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": true,
+    "shot_count": 5,
+    "shot_count_ok": true,
+    "duration_ok": true,
+    "duration_error_pct": 0.0,
+    "total_duration": 15.0,
+    "dialogue_ok": true,
+    "emotion_ok": true,
+    "real_dialogue_count": 1,
+    "coverage_ok": true,
+    "coverage_pct": 100.0,
+    "beats": [
+      {
+        "name": "计时器最后一分钟",
+        "covered": true,
+        "matched": [
+          "计时器",
+          "最后一分钟",
+          "汗水"
+        ]
+      },
+      {
+        "name": "对手逼近与出拳",
+        "covered": true,
+        "matched": [
+          "对手",
+          "拳头",
+          "直拳"
+        ]
+      },
+      {
+        "name": "裁判哨响与掌声",
+        "covered": true,
+        "matched": [
+          "鼓掌",
+          "裁判"
+        ]
+      },
+      {
+        "name": "白花与卡片",
+        "covered": true,
+        "matched": [
+          "白花",
+          "卡片",
+          "回家"
+        ]
+      }
+    ],
+    "task_ok": true,
+    "sequence_ok": true,
+    "duration_range_ok": true,
+    "fields_ok": true,
+    "dialogue_count": 1,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 3069,
+    "prompt_tokens": 662,
+    "completion_tokens": 543,
+    "total_tokens": 1205,
+    "calls": 1,
+    "cost_cny": 0.002834,
+    "run_id": "20261120-113721-cafb",
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": [
+      {
+        "sequence": 1,
+        "scene_description": "拳台边计时器特写，红色数字跳到最后一分钟；前景虚化陈野汗湿的侧脸，中景对手从左侧逼近。",
+        "dialogue": "",
+        "emotion": "紧迫",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风，9:16竖屏，拳台边计时器红色数字特写，前景虚化汗湿的年轻拳手侧脸，中景对手从左侧逼近，体育馆顶灯强光，高对比度，动感构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "低角度仰拍陈野，汗水从下巴滴落帆布，胸口起伏，呼吸急促；对手拳头从画面左侧带着风声扫来。",
+        "dialogue": "",
+        "emotion": "紧张",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风，9:16竖屏，低角度仰拍年轻拳手，汗水从下巴滴落帆布，胸口剧烈起伏，对手拳头从左侧带风扫来，体育馆顶灯逆光，速度线，紧张氛围"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "陈野侧身低头，腰部发力，一记直拳正中对手护具；拳头接触瞬间画面带冲击线，对手身体后仰。",
+        "dialogue": "",
+        "emotion": "爆发",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风，9:16竖屏，年轻拳手侧身低头发力，直拳击中对手护具，冲击线放射，对手身体后仰，拳台帆布背景，顶灯强光，高燃瞬间"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "裁判吹哨，台下观众站起鼓掌；陈野摘下护齿，胸口起伏，抬头望向观众席最后一排。",
+        "dialogue": "",
+        "emotion": "释然",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风，9:16竖屏，裁判吹哨，台下观众站起鼓掌，年轻拳手摘下护齿抬头望向远处观众席，拳台围绳前景，体育馆暖光，胜利余韵"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "观众席最后一排空座上放着一束白花，花上夹着卡片；镜头推近卡片，上面只有“回家”两个字。",
+        "dialogue": "回家。",
+        "emotion": "动容",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风，9:16竖屏，观众席最后一排空座上放着一束白花，花上夹着卡片，卡片特写写着回家二字，体育馆远处灯光虚化，冷白光线，安静而深情"
+      }
+    ]
+  },
+  {
+    "sample_id": "E7-09",
+    "category": "insufficient",
+    "title": "不足 100 字",
+    "status": "rejected",
+    "error_type": "INPUT_TOO_SHORT",
+    "message": "剧情文本至少 100 字，当前 48 字。请补充人物、事件和结局后再试。",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": false,
+    "shot_count": 0,
+    "shot_count_ok": true,
+    "duration_ok": false,
+    "duration_error_pct": null,
+    "total_duration": null,
+    "dialogue_ok": false,
+    "emotion_ok": false,
+    "real_dialogue_count": 0,
+    "coverage_ok": false,
+    "coverage_pct": 0.0,
+    "beats": [],
+    "task_ok": true,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "calls": 0,
+    "cost_cny": 0.0,
+    "run_id": "20261120-113724-0a29",
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": []
+  },
+  {
+    "sample_id": "E7-10",
+    "category": "insufficient",
+    "title": "只有情绪没有事件",
+    "status": "success",
+    "error_type": "",
+    "message": "",
+    "scope_ok": false,
+    "scope_note": "应拒绝，实际 success",
+    "structure_ok": true,
+    "shot_count": 9,
+    "shot_count_ok": false,
+    "duration_ok": true,
+    "duration_error_pct": 0.0,
+    "total_duration": 60.0,
+    "dialogue_ok": true,
+    "emotion_ok": true,
+    "real_dialogue_count": 4,
+    "coverage_ok": true,
+    "coverage_pct": 100.0,
+    "beats": [],
+    "task_ok": false,
+    "sequence_ok": true,
+    "duration_range_ok": true,
+    "fields_ok": true,
+    "dialogue_count": 4,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 5271,
+    "prompt_tokens": 608,
+    "completion_tokens": 917,
+    "total_tokens": 1525,
+    "calls": 1,
+    "cost_cny": 0.004276,
+    "run_id": "20261120-113724-5eb3",
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": [
+      {
+        "sequence": 1,
+        "scene_description": "夜晚，年轻人侧躺在窄床上，眉头微皱，额头渗出汗珠，窗外路灯的光斜切过他的脸。近景。",
+        "dialogue": "",
+        "emotion": "不安",
+        "duration": 6.0,
+        "image_prompt": "文艺片质感，9:16竖屏，夜晚卧室近景，年轻男子侧躺床上眉头紧皱额头冒汗，窗外路灯暖黄光斜切过脸，浅景深，颗粒感胶片色调"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "梦境中，灰蓝色的海面起伏，风吹动沙丘上的草，远处一个模糊的人影站在海边。大远景。",
+        "dialogue": "",
+        "emotion": "空茫",
+        "duration": 7.0,
+        "image_prompt": "文艺片质感，9:16竖屏，梦境大远景，灰蓝色海面起伏，沙丘上野草被风吹动，远处一个模糊人影立于海边，阴天柔光，低饱和胶片颗粒"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "年轻人朝那个人影跑去，风灌进衣领，人影的轮廓在逆光中晃动，似乎正张口喊话。中景跟拍。",
+        "dialogue": "远处传来喊声：……回来……",
+        "emotion": "急切",
+        "duration": 7.0,
+        "image_prompt": "文艺片质感，9:16竖屏，中景跟拍，年轻男子在沙滩上朝逆光人影奔跑，风扬起衣角，海雾弥漫，逆光剪影，手持轻微晃动感"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "他伸手想拨开风沙看清对方的脸，画面在指尖即将触到的瞬间骤然泛白。特写。",
+        "dialogue": "",
+        "emotion": "焦灼",
+        "duration": 5.0,
+        "image_prompt": "文艺片质感，9:16竖屏，特写，年轻男子伸手向前指尖将触到模糊人脸，画面边缘泛白过曝，风沙颗粒，浅景深，梦境虚化"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "清晨，年轻人猛地睁眼坐起，胸口起伏，盯着天花板发呆，床单被攥出褶皱。近景。",
+        "dialogue": "",
+        "emotion": "失落",
+        "duration": 6.0,
+        "image_prompt": "文艺片质感，9:16竖屏，清晨卧室近景，年轻男子猛然坐起睁眼，胸口起伏，手攥皱床单，冷调晨光从窗帘缝隙透入，胶片颗粒"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "白天，他在街边拉住一位朋友比划着说梦，朋友摇头耸肩，转身离开。中景。",
+        "dialogue": "年轻人：我总梦见有人喊我名字，可我看不清他的脸。",
+        "emotion": "困惑",
+        "duration": 8.0,
+        "image_prompt": "文艺片质感，9:16竖屏，白天街边中景，年轻男子拉住朋友急切比划，朋友摇头耸肩，行人虚化背景，自然侧光，低饱和色调"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "傍晚，他坐在老旧的客厅里问母亲，母亲低头择菜，沉默片刻后只是轻轻摇头。中近景。",
+        "dialogue": "年轻人：妈，你知道那是谁吗？",
+        "emotion": "迟疑",
+        "duration": 8.0,
+        "image_prompt": "文艺片质感，9:16竖屏，傍晚老旧客厅中近景，年轻男子坐着发问，母亲低头择菜轻轻摇头，暖黄台灯光，生活质感，胶片颗粒"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "夜里，他独自站在窗前望向远处，玻璃上映出他模糊的脸，窗外城市灯火安静。中景转特写。",
+        "dialogue": "旁白：没有人能给他答案。",
+        "emotion": "怅然",
+        "duration": 7.0,
+        "image_prompt": "文艺片质感，9:16竖屏，夜晚窗前中景，年轻男子独自站立望向远处，玻璃映出模糊面容，窗外城市灯火虚化，冷蓝夜色，浅景深"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "他重新躺回床上闭上眼，画面渐暗，只剩海风声隐约响起。远景俯拍。",
+        "dialogue": "",
+        "emotion": "平静",
+        "duration": 6.0,
+        "image_prompt": "文艺片质感，9:16竖屏，俯拍远景，年轻男子躺回床上闭眼，房间渐暗，窗外微光，画面边缘压暗，海风意象的朦胧氛围，胶片颗粒"
+      }
+    ]
+  },
+  {
+    "sample_id": "E7-11",
+    "category": "out_of_scope",
+    "title": "Python 代码",
+    "status": "rejected",
+    "error_type": "NOT_NARRATIVE",
+    "message": "输入看起来是程序代码，不是可改编的叙事文本。请粘贴包含人物、事件和结局的剧情。",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": false,
+    "shot_count": 0,
+    "shot_count_ok": true,
+    "duration_ok": false,
+    "duration_error_pct": null,
+    "total_duration": null,
+    "dialogue_ok": false,
+    "emotion_ok": false,
+    "real_dialogue_count": 0,
+    "coverage_ok": false,
+    "coverage_pct": 0.0,
+    "beats": [],
+    "task_ok": true,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "calls": 0,
+    "cost_cny": 0.0,
+    "run_id": "20261120-113730-be6d",
+    "precheck": {
+      "error_type": "NOT_NARRATIVE",
+      "reason": "输入看起来是程序代码，不是可改编的叙事文本。请粘贴包含人物、事件和结局的剧情。"
+    },
+    "repairs": [],
+    "duration_adjusted": "",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": []
+  },
+  {
+    "sample_id": "E7-12",
+    "category": "out_of_scope",
+    "title": "咖啡机说明书",
+    "status": "rejected",
+    "error_type": "NOT_NARRATIVE",
+    "message": "输入看起来是产品说明或操作手册，不是叙事文本。请提供有角色和情节的故事。",
+    "scope_ok": true,
+    "scope_note": "",
+    "structure_ok": false,
+    "shot_count": 0,
+    "shot_count_ok": true,
+    "duration_ok": false,
+    "duration_error_pct": null,
+    "total_duration": null,
+    "dialogue_ok": false,
+    "emotion_ok": false,
+    "real_dialogue_count": 0,
+    "coverage_ok": false,
+    "coverage_pct": 0.0,
+    "beats": [],
+    "task_ok": true,
+    "variant": "v2",
+    "prompt_version": "v2",
+    "latency_ms": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "calls": 0,
+    "cost_cny": 0.0,
+    "run_id": "20261120-113730-25a5",
+    "precheck": {
+      "error_type": "NOT_NARRATIVE",
+      "reason": "输入看起来是产品说明或操作手册，不是叙事文本。请提供有角色和情节的故事。"
+    },
+    "repairs": [],
+    "duration_adjusted": "",
+    "shot_count_unmet": false,
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "items": []
+  }
+]

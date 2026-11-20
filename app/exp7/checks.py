@@ -143,11 +143,14 @@ def summarize(rows: list[dict], *, variant: str, testset_version: str,
     normal = [row for row in rows if row["category"] in {"normal", "boundary"}]
     rejects = [row for row in rows if row["category"] in {"insufficient", "out_of_scope"}]
     model_rows = [row for row in rows if row.get("calls", 0) > 0]
+    default_version = "baseline" if variant == "baseline" else (
+        "v1" if variant == "v1" else config.PROMPT_VERSION)
     summary = {
         "variant": variant,
         "testset_version": testset_version,
         "model": "rule-based" if variant == "baseline" else config.MODEL,
-        "prompt_version": "baseline" if variant == "baseline" else config.PROMPT_VERSION,
+        "prompt_version": next(
+            (row.get("prompt_version") for row in rows if row.get("prompt_version")), default_version),
         "total": len(rows),
         "normal_count": len(normal),
         "reject_count": len(rejects),
@@ -173,6 +176,10 @@ def summarize(rows: list[dict], *, variant: str, testset_version: str,
         "avg_tokens_model": _avg(model_rows, "total_tokens"),
         "avg_calls_model": _avg(model_rows, "calls"),
         "total_cost_cny": round(sum(row.get("cost_cny", 0.0) for row in rows), 6),
+        "samples_with_repair": sum(1 for row in rows if row.get("repairs")),
+        "duration_repaired": sum(1 for row in rows if row.get("duration_adjusted") == "repair"),
+        "duration_rescaled": sum(1 for row in rows if row.get("duration_adjusted") == "rescale"),
+        "precheck_rejected": sum(1 for row in rows if row.get("precheck")),
     }
     if human_scores:
         scored = [human_scores[row["sample_id"]] for row in rows if row["sample_id"] in human_scores]

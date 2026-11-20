@@ -24,6 +24,7 @@ class Settings:
     )
     agent_runs_dir: Path = Path(os.getenv("AGENT_RUNS_DIR", BASE_DIR / "docs" / "agent" / "runs"))
     agent_log_path: Path = Path(os.getenv("AGENT_LOG_PATH", BASE_DIR / "storage" / "agent.log"))
+    exp7_runs_dir: Path = Path(os.getenv("EXP7_RUNS_DIR", BASE_DIR / "storage" / "exp7_runs"))
 
 
 settings = Settings()

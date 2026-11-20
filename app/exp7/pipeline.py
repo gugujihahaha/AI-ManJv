@@ -1,8 +1,15 @@
-"""End-to-end storyboard generation prototype (v1).
+"""End-to-end storyboard generation prototype (v1 and v2).
 
-Flow: input validation -> prompt -> DeepSeek -> JSON parsing -> schema checks
--> result/log.  v1 deliberately keeps the checks small; the evaluation set
-records where it fails, and v2 revises the weak points.
+Both variants share the same input/output contract and the same log format.
+v1 is the initial prompt-only version.  v2 adds:
+
+* a deterministic pre-check for source code and product manuals;
+* a prompt that states the shot/duration budget and the ``error`` contract;
+* one bounded JSON repair and one bounded duration/shot repair;
+* a deterministic duration re-scale as the last resort.
+
+The model may still reject a request with ``{"error": "INSUFFICIENT"}``; that is
+a normal result, not an exception.
 """
 
 from __future__ import annotations
@@ -15,10 +22,15 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from app.exp7 import config
+from app.exp7 import config, precheck
 from app.exp7.client import ChatClient, ModelCallError
 from app.exp7.result import GenerationResult, new_run_id, write_log
 from app.schemas import StoryboardCreate
+
+PLACEHOLDER_EMOTIONS = {"", "待确认", "未知", "无", "N/A", "n/a", "复杂", "多种情绪"}
+
+# Same budget as the v2 prompt, used by the repair step and the final check.
+SHOT_BUDGET = ((15, 3, 6), (60, 4, 10), (90, 5, 12), (120, 6, 14), (150, 8, 16), (180, 14, 24))
 
 
 class PipelineError(RuntimeError):
@@ -69,9 +81,25 @@ def validate_items(value) -> list[StoryboardCreate]:
     return items
 
 
-def _messages(story_text: str, art_style: str, target_duration: int) -> list[dict]:
+def shot_budget(target_duration: int) -> tuple[int, int]:
+    """Shot range used by the v2 prompt and the structural repair."""
+    for limit, low, high in SHOT_BUDGET:
+        if target_duration <= limit:
+            return low, high
+    low = max(14, round(target_duration / 12))
+    high = min(config.MAX_SHOTS, max(24, round(target_duration / 8)))
+    return min(low, high), high
+
+
+def _params(variant: str) -> dict:
+    if variant not in config.VARIANTS:
+        raise ValueError(f"未知的实验7变体：{variant}")
+    return config.VARIANTS[variant]
+
+
+def _messages(story_text: str, art_style: str, target_duration: int, system_prompt: str) -> list[dict]:
     return [
-        {"role": "system", "content": config.SYSTEM_PROMPT},
+        {"role": "system", "content": system_prompt},
         {"role": "user", "content": config.USER_TEMPLATE.format(
             art_style=art_style, target_duration=target_duration, story_text=story_text)},
     ]
@@ -88,27 +116,36 @@ def _usage(attempt_logs: list[dict]) -> dict:
     }
 
 
-def _finish(status: str, *, run_id: str, story_text: str, art_style: str, target_duration: int,
-            sample_id: str, attempt_logs: list[dict], started: float, log_dir,
-            store_story: bool, items: list[StoryboardCreate] | None = None,
-            error_type: str = "", message: str = "", raw_content: str = "") -> GenerationResult:
+def _finish(status: str, *, variant: str, params: dict, run_id: str, story_text: str,
+            art_style: str, target_duration: int, sample_id: str, attempt_logs: list[dict],
+            started: float, log_dir, store_story: bool,
+            items: list[StoryboardCreate] | None = None, error_type: str = "",
+            message: str = "", raw_content: str = "", extra: dict | None = None) -> GenerationResult:
     elapsed_ms = int((time.perf_counter() - started) * 1000)
     usage = _usage(attempt_logs)
+    extra = extra or {}
     meta = {
         "run_id": run_id,
         "sample_id": sample_id,
-        "prompt_version": config.PROMPT_VERSION,
+        "variant": variant,
+        "prompt_version": params["prompt_version"],
         "model": config.MODEL,
-        "temperature": config.TEMPERATURE,
-        "max_tokens": config.MAX_TOKENS,
-        "max_attempts": config.MAX_ATTEMPTS,
+        "temperature": params["temperature"],
+        "max_tokens": params["max_tokens"],
+        "max_attempts": params["max_attempts"],
         "input_chars": len(story_text),
         "art_style": art_style,
         "target_duration": target_duration,
         "elapsed_ms": elapsed_ms,
         **usage,
     }
-    checks: dict = {"structure_ok": status == "success"}
+    for key, value in extra.items():
+        meta.setdefault(key, value)
+    checks: dict = {
+        "structure_ok": status == "success",
+        "repair_count": len(extra.get("repairs", [])),
+        "duration_adjusted": extra.get("duration_adjusted", ""),
+    }
     if items:
         checks.update({
             "shot_count": len(items),
@@ -122,15 +159,18 @@ def _finish(status: str, *, run_id: str, story_text: str, art_style: str, target
         "run_id": run_id,
         "created_at": datetime.now().isoformat(timespec="seconds"),
         "sample_id": sample_id,
+        "variant": variant,
         "status": status,
         "error_type": error_type,
         "message": message,
-        "prompt_version": config.PROMPT_VERSION,
+        "prompt_version": params["prompt_version"],
         "model": config.MODEL,
         "parameters": {
-            "temperature": config.TEMPERATURE,
-            "max_tokens": config.MAX_TOKENS,
-            "max_attempts": config.MAX_ATTEMPTS,
+            "temperature": params["temperature"],
+            "max_tokens": params["max_tokens"],
+            "max_attempts": params["max_attempts"],
+            "max_repair_calls": params.get("max_repair_calls", 0),
+            "duration_tolerance": config.DURATION_TOLERANCE,
             "response_format": config.RESPONSE_FORMAT,
         },
         "input": {
@@ -141,6 +181,7 @@ def _finish(status: str, *, run_id: str, story_text: str, art_style: str, target
         "story_text": story_text if store_story else "",
         "story_preview": story_text[:60] if not store_story else "",
         "attempts": attempt_logs,
+        "trace": extra,
         "result": {
             "shots": [item.model_dump() for item in (items or [])],
             "error_type": error_type,
@@ -153,9 +194,137 @@ def _finish(status: str, *, run_id: str, story_text: str, art_style: str, target
     return result
 
 
-def generate(story_text: str, art_style: str, target_duration: int, *, sample_id: str = "",
-             log_dir: str | Path | None = None, store_story: bool = True) -> GenerationResult:
-    """Run the full v1 chain and return a structured result instead of raising."""
+def _call_model(client: ChatClient, messages: list[dict], params: dict, stage: str,
+                attempt_logs: list[dict]) -> dict:
+    attempt_no = len(attempt_logs) + 1
+    try:
+        response = client.chat(
+            messages, temperature=params["temperature"], max_tokens=params["max_tokens"],
+            timeout=config.REQUEST_TIMEOUT, response_format=config.RESPONSE_FORMAT,
+        )
+    except ModelCallError as exc:
+        attempt_logs.append({
+            "attempt": attempt_no, "stage": stage, "elapsed_ms": 0, "usage": {},
+            "error": {"type": exc.error_type, "message": str(exc)},
+        })
+        raise
+    attempt_logs.append({
+        "attempt": attempt_no, "stage": stage,
+        "elapsed_ms": response["elapsed_ms"], "usage": response["usage"],
+        "model": response["model"], "finish_reason": response["finish_reason"],
+        "content": response["content"],
+    })
+    return response
+
+
+def _repair_count(attempt_logs: list[dict]) -> int:
+    return sum(1 for item in attempt_logs if str(item.get("stage", "")).startswith("repair"))
+
+
+def _can_repair(params: dict, attempt_logs: list[dict]) -> bool:
+    return bool(params.get("repair")) and _repair_count(attempt_logs) < params.get("max_repair_calls", 0)
+
+
+def _repair_parse(client: ChatClient, params: dict, story_text: str, art_style: str,
+                  target_duration: int, bad_content: str, error: PipelineError,
+                  attempt_logs: list[dict]) -> str | None:
+    user = config.USER_TEMPLATE.format(
+        art_style=art_style, target_duration=target_duration, story_text=story_text)
+    user += (
+        "\n\n你上一次的输出如下：\n" + bad_content[:6000]
+        + f"\n\n校验错误：{error.error_type}：{error}\n"
+        "请只输出修正后的 JSON 对象 {\"storyboards\": [...]}，不要解释，不要 Markdown。"
+    )
+    messages = [
+        {"role": "system", "content": params["system_prompt"]},
+        {"role": "user", "content": user},
+    ]
+    try:
+        return _call_model(client, messages, params, "repair_parse", attempt_logs)["content"]
+    except ModelCallError:
+        return None
+
+
+def _structural_repair(client: ChatClient, params: dict, story_text: str, art_style: str,
+                       target_duration: int, items: list[StoryboardCreate], *,
+                       needs_shots: bool, needs_duration: bool,
+                       attempt_logs: list[dict]) -> str | None:
+    low, high = shot_budget(target_duration)
+    total = round(sum(float(item.duration) for item in items), 2)
+    tolerance = params.get("duration_prompt_tolerance", 0.15)
+    lower = round(target_duration * (1 - tolerance), 1)
+    upper = round(target_duration * (1 + tolerance), 1)
+    instructions: list[str] = []
+    if needs_shots:
+        instructions.append(
+            f"当前只有 {len(items)} 个镜头，请补充到 {low}—{high} 个镜头；"
+            "新镜头要有新的画面信息，不要重复已有画面。")
+    if needs_duration:
+        instructions.append(
+            f"当前总时长 {total} 秒，目标 {target_duration} 秒；"
+            f"请调整每个镜头的 duration，使总时长落在 {lower}—{upper} 秒。")
+    current_json = json.dumps(
+        {"storyboards": [item.model_dump() for item in items]}, ensure_ascii=False)
+    user = (
+        f"画风：{art_style}\n目标时长：{target_duration}秒\n原始剧情：\n{story_text}\n\n"
+        f"当前分镜 JSON：\n{current_json}\n\n修改要求：\n- " + "\n- ".join(instructions)
+        + "\n- 不要改变已经有的事实、台词和情绪；只做上述镜头数/时长调整。\n"
+        "只输出完整的 JSON 对象 {\"storyboards\": [...]}，不要解释，不要 Markdown。"
+    )
+    messages = [
+        {"role": "system", "content": params["system_prompt"]},
+        {"role": "user", "content": user},
+    ]
+    try:
+        return _call_model(client, messages, params, "repair_structure", attempt_logs)["content"]
+    except ModelCallError:
+        return None
+
+
+def rescale_durations(items: list[StoryboardCreate], target_duration: float) -> list[StoryboardCreate]:
+    """Last-resort proportional re-scale; content is untouched."""
+    if not items:
+        return items
+    total = sum(float(item.duration) for item in items)
+    if total <= 0:
+        return items
+    factor = target_duration / total
+    durations = [min(30.0, max(1.0, round(float(item.duration) * factor, 1))) for item in items]
+    residual = round(target_duration - sum(durations), 1)
+    for _ in range(1000):
+        if abs(residual) < 0.05:
+            break
+        step = 0.1 if residual > 0 else -0.1
+        candidates = [index for index, value in enumerate(durations) if 1.0 <= value + step <= 30.0]
+        if not candidates:
+            break
+        index = max(candidates, key=lambda i: durations[i]) if residual > 0 else min(
+            candidates, key=lambda i: durations[i])
+        durations[index] = round(durations[index] + step, 1)
+        residual = round(residual - step, 1)
+    return [item.model_copy(update={"duration": value}) for item, value in zip(items, durations)]
+
+
+def _fill_fields(items: list[StoryboardCreate], art_style: str) -> tuple[list[StoryboardCreate], int, int]:
+    filled_emotion = 0
+    filled_prompt = 0
+    result: list[StoryboardCreate] = []
+    for item in items:
+        update: dict = {}
+        if item.emotion.strip() in PLACEHOLDER_EMOTIONS:
+            update["emotion"] = "平静"
+            filled_emotion += 1
+        if not item.image_prompt.strip():
+            update["image_prompt"] = f"{art_style}，9:16竖屏构图，{item.scene_description}"[:3000]
+            filled_prompt += 1
+        result.append(item.model_copy(update=update) if update else item)
+    return result, filled_emotion, filled_prompt
+
+
+def _generate_v1(story_text: str, art_style: str, target_duration: int, *, sample_id: str,
+                 log_dir, store_story: bool) -> GenerationResult:
+    """The frozen v1 chain: prompt -> model -> parse/validate, retry once."""
+    params = _params("v1")
     started = time.perf_counter()
     run_id = new_run_id()
     text = (story_text or "").strip()
@@ -163,74 +332,260 @@ def generate(story_text: str, art_style: str, target_duration: int, *, sample_id
 
     if len(text) < config.MIN_INPUT_CHARS:
         return _finish(
-            "rejected", run_id=run_id, story_text=text, art_style=art_style,
-            target_duration=target_duration, sample_id=sample_id, attempt_logs=attempt_logs,
-            started=started, log_dir=log_dir, store_story=store_story,
+            "rejected", variant="v1", params=params, run_id=run_id, story_text=text,
+            art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+            attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
             error_type="INPUT_TOO_SHORT",
             message=f"剧情文本至少 {config.MIN_INPUT_CHARS} 字，当前 {len(text)} 字。请补充人物、事件和结局后再试。",
         )
     if len(text) > config.MAX_INPUT_CHARS:
         return _finish(
-            "rejected", run_id=run_id, story_text=text, art_style=art_style,
-            target_duration=target_duration, sample_id=sample_id, attempt_logs=attempt_logs,
-            started=started, log_dir=log_dir, store_story=store_story,
+            "rejected", variant="v1", params=params, run_id=run_id, story_text=text,
+            art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+            attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
             error_type="INPUT_TOO_LONG",
             message=f"剧情文本最多 {config.MAX_INPUT_CHARS} 字，当前 {len(text)} 字。请分段提交。",
         )
 
-    messages = _messages(text, art_style, target_duration)
+    messages = _messages(text, art_style, target_duration, params["system_prompt"])
     client = ChatClient()
-    last_error = ("PIPELINE_ERROR", "生成失败", "pipeline")
+    last_error = ("PIPELINE_ERROR", "生成失败")
     raw_content = ""
 
-    for attempt in range(1, config.MAX_ATTEMPTS + 1):
+    for _ in range(params["max_attempts"]):
         try:
-            response = client.chat(
-                messages, temperature=config.TEMPERATURE, max_tokens=config.MAX_TOKENS,
-                timeout=config.REQUEST_TIMEOUT, response_format=config.RESPONSE_FORMAT,
-            )
+            response = _call_model(client, messages, params, "model_call", attempt_logs)
         except ModelCallError as exc:
-            attempt_logs.append({
-                "attempt": attempt, "stage": "model_call",
-                "elapsed_ms": 0, "usage": {}, "error": {"type": exc.error_type, "message": str(exc)},
-            })
-            last_error = (exc.error_type, str(exc), "model_call")
+            last_error = (exc.error_type, str(exc))
             continue
-
         content = response["content"]
         raw_content = content
-        attempt_logs.append({
-            "attempt": attempt, "stage": "model_call",
-            "elapsed_ms": response["elapsed_ms"], "usage": response["usage"],
-            "model": response["model"], "finish_reason": response["finish_reason"],
-            "content": content,
-        })
         try:
             value = extract_json(content)
             if isinstance(value, dict) and value.get("error"):
                 error_type = str(value.get("error", "MODEL_REJECTED")).upper()
                 reason = value.get("reason") or value.get("message") or "模型判断输入不适合生成分镜。"
                 return _finish(
-                    "rejected", run_id=run_id, story_text=text, art_style=art_style,
-                    target_duration=target_duration, sample_id=sample_id, attempt_logs=attempt_logs,
-                    started=started, log_dir=log_dir, store_story=store_story,
-                    error_type=error_type, message=str(reason), raw_content=raw_content,
+                    "rejected", variant="v1", params=params, run_id=run_id, story_text=text,
+                    art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+                    attempt_logs=attempt_logs, started=started, log_dir=log_dir,
+                    store_story=store_story, error_type=error_type, message=str(reason),
+                    raw_content=raw_content,
                 )
             items = validate_items(value)
             return _finish(
-                "success", run_id=run_id, story_text=text, art_style=art_style,
-                target_duration=target_duration, sample_id=sample_id, attempt_logs=attempt_logs,
-                started=started, log_dir=log_dir, store_story=store_story,
-                items=items, raw_content=raw_content,
+                "success", variant="v1", params=params, run_id=run_id, story_text=text,
+                art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+                attempt_logs=attempt_logs, started=started, log_dir=log_dir,
+                store_story=store_story, items=items, raw_content=raw_content,
             )
         except PipelineError as exc:
             attempt_logs[-1]["stage"] = exc.step
             attempt_logs[-1]["error"] = {"type": exc.error_type, "message": str(exc), "step": exc.step}
-            last_error = (exc.error_type, str(exc), exc.step)
+            last_error = (exc.error_type, str(exc))
 
     return _finish(
-        "failed", run_id=run_id, story_text=text, art_style=art_style,
-        target_duration=target_duration, sample_id=sample_id, attempt_logs=attempt_logs,
-        started=started, log_dir=log_dir, store_story=store_story,
+        "failed", variant="v1", params=params, run_id=run_id, story_text=text,
+        art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+        attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
         error_type=last_error[0], message=last_error[1], raw_content=raw_content,
     )
+
+
+def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sample_id: str,
+                 log_dir, store_story: bool) -> GenerationResult:
+    params = _params("v2")
+    started = time.perf_counter()
+    run_id = new_run_id()
+    text = (story_text or "").strip()
+    attempt_logs: list[dict] = []
+    extra: dict = {
+        "precheck": None,
+        "repairs": [],
+        "duration_adjusted": "",
+        "emotion_filled": 0,
+        "image_prompt_filled": 0,
+        "shot_count_unmet": False,
+    }
+
+    if len(text) < config.MIN_INPUT_CHARS:
+        return _finish(
+            "rejected", variant="v2", params=params, run_id=run_id, story_text=text,
+            art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+            attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
+            error_type="INPUT_TOO_SHORT",
+            message=f"剧情文本至少 {config.MIN_INPUT_CHARS} 字，当前 {len(text)} 字。请补充人物、事件和结局后再试。",
+            extra=extra,
+        )
+    if len(text) > config.MAX_INPUT_CHARS:
+        return _finish(
+            "rejected", variant="v2", params=params, run_id=run_id, story_text=text,
+            art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+            attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
+            error_type="INPUT_TOO_LONG",
+            message=f"剧情文本最多 {config.MAX_INPUT_CHARS} 字，当前 {len(text)} 字。请分段提交。",
+            extra=extra,
+        )
+
+    verdict = precheck.classify(text)
+    if verdict:
+        error_type, reason = verdict
+        extra["precheck"] = {"error_type": error_type, "reason": reason}
+        return _finish(
+            "rejected", variant="v2", params=params, run_id=run_id, story_text=text,
+            art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+            attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
+            error_type=error_type, message=reason, extra=extra,
+        )
+
+    messages = _messages(text, art_style, target_duration, params["system_prompt"])
+    client = ChatClient()
+    response = None
+    last_error = ("PIPELINE_ERROR", "生成失败")
+    for _ in range(params["max_attempts"]):
+        try:
+            response = _call_model(client, messages, params, "model_call", attempt_logs)
+            break
+        except ModelCallError as exc:
+            last_error = (exc.error_type, str(exc))
+    if response is None:
+        return _finish(
+            "failed", variant="v2", params=params, run_id=run_id, story_text=text,
+            art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+            attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
+            error_type=last_error[0], message=last_error[1], extra=extra,
+        )
+
+    content = response["content"]
+    raw_content = content
+    items: list[StoryboardCreate] | None = None
+
+    for round_no in (1, 2):
+        try:
+            value = extract_json(content)
+        except PipelineError as exc:
+            repaired = None
+            if round_no == 1 and _can_repair(params, attempt_logs):
+                repaired = _repair_parse(
+                    client, params, text, art_style, target_duration, content, exc, attempt_logs)
+            if repaired is None:
+                return _finish(
+                    "failed", variant="v2", params=params, run_id=run_id, story_text=text,
+                    art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+                    attempt_logs=attempt_logs, started=started, log_dir=log_dir,
+                    store_story=store_story, error_type=exc.error_type, message=str(exc),
+                    raw_content=raw_content, extra=extra,
+                )
+            extra["repairs"].append({
+                "stage": "parse", "error_type": exc.error_type, "message": str(exc)})
+            content = repaired
+            raw_content += "\n---repair---\n" + repaired
+            continue
+
+        if isinstance(value, dict) and value.get("error"):
+            error_type = str(value.get("error", "MODEL_REJECTED")).upper()
+            reason = str(value.get("reason") or value.get("message") or "模型判断输入不适合生成分镜。")
+            return _finish(
+                "rejected", variant="v2", params=params, run_id=run_id, story_text=text,
+                art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+                attempt_logs=attempt_logs, started=started, log_dir=log_dir,
+                store_story=store_story, error_type=error_type, message=reason,
+                raw_content=raw_content, extra=extra,
+            )
+
+        try:
+            items = validate_items(value)
+            break
+        except PipelineError as exc:
+            repaired = None
+            if round_no == 1 and _can_repair(params, attempt_logs):
+                repaired = _repair_parse(
+                    client, params, text, art_style, target_duration, content, exc, attempt_logs)
+            if repaired is None:
+                return _finish(
+                    "failed", variant="v2", params=params, run_id=run_id, story_text=text,
+                    art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+                    attempt_logs=attempt_logs, started=started, log_dir=log_dir,
+                    store_story=store_story, error_type=exc.error_type, message=str(exc),
+                    raw_content=raw_content, extra=extra,
+                )
+            extra["repairs"].append({
+                "stage": "parse", "error_type": exc.error_type, "message": str(exc)})
+            content = repaired
+            raw_content += "\n---repair---\n" + repaired
+
+    if items is None:
+        return _finish(
+            "failed", variant="v2", params=params, run_id=run_id, story_text=text,
+            art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+            attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
+            error_type="PARSE_ERROR", message="未能得到有效分镜", raw_content=raw_content, extra=extra,
+        )
+
+    total = round(sum(float(item.duration) for item in items), 2)
+    low, high = shot_budget(target_duration)
+    needs_shots = len(items) < low
+    needs_duration = abs(total - target_duration) / target_duration > config.DURATION_TOLERANCE
+
+    if (needs_shots or needs_duration) and _can_repair(params, attempt_logs):
+        repaired_content = _structural_repair(
+            client, params, text, art_style, target_duration, items,
+            needs_shots=needs_shots, needs_duration=needs_duration, attempt_logs=attempt_logs)
+        trace = {
+            "stage": "structure", "needs_shots": needs_shots, "needs_duration": needs_duration,
+            "before": {"shots": len(items), "total_duration": total},
+        }
+        if repaired_content:
+            raw_content += "\n---repair---\n" + repaired_content
+            try:
+                value = extract_json(repaired_content)
+                if isinstance(value, dict) and value.get("error"):
+                    trace["error"] = f"模型在修正时拒绝：{value.get('error')}"
+                else:
+                    items = validate_items(value)
+                    trace["after"] = {
+                        "shots": len(items),
+                        "total_duration": round(sum(float(item.duration) for item in items), 2),
+                    }
+            except PipelineError as exc:
+                trace["error"] = f"{exc.error_type}: {exc}"
+        else:
+            trace["error"] = "修正调用失败"
+        extra["repairs"].append(trace)
+
+    total = round(sum(float(item.duration) for item in items), 2)
+    if abs(total - target_duration) / target_duration > config.DURATION_TOLERANCE:
+        items = rescale_durations(items, target_duration)
+        extra["duration_adjusted"] = "rescale"
+    elif any(item.get("stage") == "structure" and item.get("after") for item in extra["repairs"]):
+        extra["duration_adjusted"] = "repair"
+
+    low, high = shot_budget(target_duration)
+    if not (low <= len(items) <= high):
+        extra["shot_count_unmet"] = True
+
+    items, filled_emotion, filled_prompt = _fill_fields(items, art_style)
+    extra["emotion_filled"] = filled_emotion
+    extra["image_prompt_filled"] = filled_prompt
+
+    return _finish(
+        "success", variant="v2", params=params, run_id=run_id, story_text=text,
+        art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+        attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
+        items=items, raw_content=raw_content, extra=extra,
+    )
+
+
+def generate(story_text: str, art_style: str, target_duration: int, *, sample_id: str = "",
+             log_dir: str | Path | None = None, store_story: bool = True,
+             variant: str = "v2") -> GenerationResult:
+    """Run the requested chain and return a structured result instead of raising."""
+    if variant == "v1":
+        return _generate_v1(
+            story_text, art_style, target_duration, sample_id=sample_id,
+            log_dir=log_dir, store_story=store_story)
+    if variant == "v2":
+        return _generate_v2(
+            story_text, art_style, target_duration, sample_id=sample_id,
+            log_dir=log_dir, store_story=store_story)
+    raise ValueError(f"未知的实验7变体：{variant}")

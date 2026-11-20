@@ -26,6 +26,18 @@
   "avg_tokens_model": 0.0,
   "avg_calls_model": 0.0,
   "total_cost_cny": 0.0,
+  "samples_with_repair": 0,
+  "duration_repaired": 0,
+  "duration_rescaled": 0,
+  "precheck_rejected": 0,
+  "human_scored": 8,
+  "human_avg_fidelity": 3.88,
+  "human_avg_shootability": 2.0,
+  "human_avg_dialogue": 1.0,
+  "human_avg_prompt": 3.0,
+  "human_usable": 0,
+  "human_usable_rate": 0.0,
   "generated_at": "2026-11-17T09:28:26",
+  "scored_at": "2026-11-20T11:38:32",
   "testset_path": "D:/RuanJianYongYongKaiFaShiJian/AI-ManJv/docs/exp7/testset.json"
 }

@@ -1,0 +1,112 @@
+{
+  "run_id": "20261120-113702-54c0",
+  "created_at": "2026-11-20T11:37:05",
+  "sample_id": "E7-05",
+  "variant": "v2",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v2",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 269,
+    "art_style": "手绘童话",
+    "target_duration": 60
+  },
+  "story_text": "山脚下的邮局只有一个邮差，姓白，头发也白。每天清晨，他骑着一辆吱呀作响的旧自行车，把信送到溪边的木屋、半山腰的蜂场和山顶的气象站。\n\n冬天第一场雪落下时，一只红狐狸拦住了他的车。狐狸嘴里叼着一片枫叶，叶子上用爪子划出歪歪扭扭的三个字：寄给春。\n\n白邮差把枫叶夹进邮册，说春天太远了，邮票不够。狐狸不走，每天清晨都在路口等他。白邮差只好在邮册上盖了一个红色的戳，把枫叶寄往“明年春天”。\n\n整个冬天，狐狸都来问信到了没有。白邮差每次都翻一翻空空的邮袋，说还在路上。\n\n立春那天，白邮差在路口种下一棵枫树。狐狸看着树苗，忽然明白信已经送到了。",
+  "story_preview": "",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 3632,
+      "usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 642,
+        "total_tokens": 1385
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\n  \"storyboards\": [\n    {\n      \"sequence\": 1,\n      \"scene_description\": \"清晨，山脚下的邮局，白邮差（白发老人）骑着一辆吱呀作响的旧自行车，沿着小路出发送信。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"平静\",\n      \"duration\": 8,\n      \"image_prompt\": \"手绘童话风格，白发老人骑旧自行车，山脚邮局，清晨阳光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 2,\n      \"scene_description\": \"冬天第一场雪飘落，红狐狸叼着一片枫叶拦在路中央，白邮差停下车。\",\n      \"dialogue\": \"白邮差：春天太远了，邮票不够。\",\n      \"emotion\": \"恳求\",\n      \"duration\": 10,\n      \"image_prompt\": \"手绘童话风格，红狐狸叼枫叶拦路，白发老人停车，雪景，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 3,\n      \"scene_description\": \"白邮差在邮册上盖红色戳，把枫叶夹进邮册，狐狸在旁看着。\",\n      \"dialogue\": \"白邮差：那就寄往明年春天吧。\",\n      \"emotion\": \"郑重\",\n      \"duration\": 8,\n      \"image_prompt\": \"手绘童话风格，老人盖红色邮戳，枫叶夹在邮册，狐狸注视，室内暖光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 4,\n      \"scene_description\": \"整个冬天，狐狸每天清晨在路口等白邮差，白邮差翻空邮袋摇头。\",\n      \"dialogue\": \"狐狸：信到了没有？ 白邮差：还在路上。\",\n      \"emotion\": \"期待\",\n      \"duration\": 12,\n      \"image_prompt\": \"手绘童话风格，狐狸在雪路口等待，老人翻空邮袋，冬日清晨，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 5,\n      \"scene_description\": \"立春那天，白邮差在路口种下一棵枫树苗，狐狸蹲在旁边看。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"希望\",\n      \"duration\": 10,\n      \"image_prompt\": \"手绘童话风格，老人种枫树苗，狐狸蹲坐，初春阳光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 6,\n      \"scene_description\": \"狐狸看着树苗，眼神从疑惑转为明白，轻轻用爪子碰了碰树叶。\",\n      \"dialogue\": \"狐狸（旁白）：信已经送到了。\",\n      \"emotion\": \"释然\",\n      \"duration\": 12,\n      \"image_prompt\": \"手绘童话风格，狐狸凝视树苗，眼神明亮，特写，柔和光线，9:16竖屏构图\"\n    }\n  ]\n}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "清晨，山脚下的邮局，白邮差（白发老人）骑着一辆吱呀作响的旧自行车，沿着小路出发送信。",
+        "dialogue": "",
+        "emotion": "平静",
+        "duration": 8.0,
+        "image_prompt": "手绘童话风格，白发老人骑旧自行车，山脚邮局，清晨阳光，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "冬天第一场雪飘落，红狐狸叼着一片枫叶拦在路中央，白邮差停下车。",
+        "dialogue": "白邮差：春天太远了，邮票不够。",
+        "emotion": "恳求",
+        "duration": 10.0,
+        "image_prompt": "手绘童话风格，红狐狸叼枫叶拦路，白发老人停车，雪景，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "白邮差在邮册上盖红色戳，把枫叶夹进邮册，狐狸在旁看着。",
+        "dialogue": "白邮差：那就寄往明年春天吧。",
+        "emotion": "郑重",
+        "duration": 8.0,
+        "image_prompt": "手绘童话风格，老人盖红色邮戳，枫叶夹在邮册，狐狸注视，室内暖光，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "整个冬天，狐狸每天清晨在路口等白邮差，白邮差翻空邮袋摇头。",
+        "dialogue": "狐狸：信到了没有？ 白邮差：还在路上。",
+        "emotion": "期待",
+        "duration": 12.0,
+        "image_prompt": "手绘童话风格，狐狸在雪路口等待，老人翻空邮袋，冬日清晨，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "立春那天，白邮差在路口种下一棵枫树苗，狐狸蹲在旁边看。",
+        "dialogue": "",
+        "emotion": "希望",
+        "duration": 10.0,
+        "image_prompt": "手绘童话风格，老人种枫树苗，狐狸蹲坐，初春阳光，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "狐狸看着树苗，眼神从疑惑转为明白，轻轻用爪子碰了碰树叶。",
+        "dialogue": "狐狸（旁白）：信已经送到了。",
+        "emotion": "释然",
+        "duration": 12.0,
+        "image_prompt": "手绘童话风格，狐狸凝视树苗，眼神明亮，特写，柔和光线，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 743,
+    "completion_tokens": 642,
+    "total_tokens": 1385,
+    "calls": 1
+  },
+  "elapsed_ms": 3633
+}

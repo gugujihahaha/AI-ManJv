@@ -64,10 +64,18 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--variant", choices=["baseline", "v1", "v2"], required=True)
     run.add_argument("--testset", default=str(DEFAULT_TESTSET))
     run.add_argument("--output", required=True)
+    run.add_argument("--resume", action="store_true", help="复用已有成功/拒绝结果，只重跑失败样例")
+
+    score = sub.add_parser("score", help="合并人工评分，不重新调用模型")
+    score.add_argument("--variant", choices=["baseline", "v1", "v2"], required=True)
+    score.add_argument("--output", required=True)
 
     args = parser.parse_args(argv)
     if args.command == "eval":
-        evaluate.evaluate(args.variant, args.testset, args.output)
+        evaluate.evaluate(args.variant, args.testset, args.output, resume=args.resume)
+        return 0
+    if args.command == "score":
+        evaluate.rescore(args.variant, args.output)
         return 0
 
     if args.sample and args.story_file:
@@ -86,7 +94,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.variant == "baseline":
         result = baseline.generate_baseline(story, style, duration, sample_id=sample_id, log_dir=args.log_dir)
     else:
-        result = pipeline.generate(story, style, duration, sample_id=sample_id, log_dir=args.log_dir)
+        result = pipeline.generate(
+            story, style, duration, sample_id=sample_id, log_dir=args.log_dir,
+            variant=args.variant)
     _print_result(result, args.variant)
     return 0 if result.status in {"success", "rejected"} else 1
 

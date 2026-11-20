@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from app.exp7 import baseline, checks, pipeline
+from app.exp7 import baseline, checks, pipeline, precheck
 from app.exp7.result import GenerationResult
 from app.schemas import StoryboardCreate
 
@@ -94,6 +94,47 @@ class BaselineTests(unittest.TestCase):
         items = baseline.demo_storyboards("第一段画面。第二段画面。第三段画面。", "漫画", 30)
         self.assertTrue(all(i.emotion == "待确认" for i in items))
         self.assertTrue(all(i.dialogue == i.scene_description for i in items))
+
+
+class PrecheckTests(unittest.TestCase):
+    def test_rejects_python_code(self):
+        code = "def merge_intervals(intervals):\n    return intervals\n" * 10
+        verdict = precheck.classify(code)
+        self.assertIsNotNone(verdict)
+        self.assertEqual(verdict[0], "NOT_NARRATIVE")
+
+    def test_rejects_product_manual(self):
+        manual = (
+            "便携咖啡机使用说明\n一、产品参数：额定电压 220V，额定功率 800W，容量 300ml。\n"
+            "二、使用步骤：第一步装粉，第二步加水。\n三、注意事项：请勿在通电时清洗。\n"
+            "四、故障处理：指示灯不亮时请检查电源。"
+        )
+        verdict = precheck.classify(manual)
+        self.assertIsNotNone(verdict)
+        self.assertEqual(verdict[0], "NOT_NARRATIVE")
+
+    def test_accepts_normal_story(self):
+        self.assertIsNone(precheck.classify("雨夜里，林夏收到一封信。" * 20))
+
+
+class V2PipelineTests(unittest.TestCase):
+    def test_precheck_rejects_without_model_call(self):
+        code = "def f(x):\n    return x + 1\n" * 10
+        result = pipeline.generate(code, "日系赛璐璐", 60, variant="v2")
+        self.assertEqual(result.status, "rejected")
+        self.assertEqual(result.error_type, "NOT_NARRATIVE")
+        self.assertEqual(result.meta["calls"], 0)
+
+    def test_short_input_is_rejected_before_precheck(self):
+        result = pipeline.generate("太短了。", "漫画", 60, variant="v2")
+        self.assertEqual(result.status, "rejected")
+        self.assertEqual(result.error_type, "INPUT_TOO_SHORT")
+
+    def test_rescale_keeps_target_duration(self):
+        items = [item(index, duration=5) for index in (1, 2, 3)]
+        scaled = pipeline.rescale_durations(items, 60)
+        self.assertAlmostEqual(sum(row.duration for row in scaled), 60, places=1)
+        self.assertTrue(all(1 <= row.duration <= 30 for row in scaled))
 
 
 class TestSetTests(unittest.TestCase):
