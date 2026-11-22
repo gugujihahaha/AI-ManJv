@@ -84,6 +84,28 @@ class GenerateStoryboardsRequest(BaseModel):
     mode: Literal["ai", "demo"] = "ai"
 
 
+class CreateTaskRequest(BaseModel):
+    mode: Literal["ai", "demo"] = "ai"
+
+
+class TaskOut(BaseModel):
+    id: str
+    project_id: str
+    mode: str
+    status: str
+    stage: str
+    error_code: str = ""
+    error_message: str = ""
+    run_id: str = ""
+    cancel_requested: bool = False
+    storyboard_count: int = 0
+    created_at: datetime
+    updated_at: datetime
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
+    model_config = ConfigDict(from_attributes=True)
+
+
 class ManualStoryboardsRequest(BaseModel):
     storyboards: list[StoryboardCreate] = Field(min_length=3, max_length=100)
 

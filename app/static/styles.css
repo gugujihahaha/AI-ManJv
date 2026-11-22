@@ -18,3 +18,18 @@ body{background:radial-gradient(circle at 80% 0,rgba(184,244,55,.12),transparent
 .shots{gap:12px}.shot{display:grid;grid-template-columns:72px 1fr;padding:0;background:var(--panel);border-radius:16px;transition:.2s}.shot.dirty{border-color:#db9d36;box-shadow:0 0 0 3px rgba(219,157,54,.1)}.shot-rail{display:flex;flex-direction:column;align-items:center;padding:20px 10px;background:#f2f2ec;border-right:1px solid var(--line)}.shot-rail i{width:1px;min-height:35px;flex:1;margin:8px 0;background:var(--line)}.shot-rail small{color:var(--muted)}.shot-number{background:var(--deep);color:var(--accent2);font-size:11px}.shot-content{padding:20px}.shot-head h3{font-size:16px;margin:3px 0 0}.shot-label{font:10px monospace;color:var(--accent);letter-spacing:.15em}.shot-grid{grid-template-columns:2fr 1fr 110px}.shot-grid label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px}.shot-grid textarea,.shot-grid input{color:var(--ink)}.scene-wrap,.prompt-wrap{grid-column:1/-1}.shot .scene{grid-column:auto}.shot .prompt{grid-column:auto}.shot-actions{align-items:center}.save-hint{margin-right:auto;color:var(--muted)}.dirty .save-hint{color:#a16a11}.storyboard-empty{margin-top:16px}
 @media(max-width:900px){.hero-orbit{display:none}.studio-hero{padding:42px}.create-layout{grid-template-columns:1fr}.creative-brief{display:none}.style-picks{grid-template-columns:1fr 1fr}.section-bar{align-items:flex-start;gap:15px;flex-direction:column}.detail-metrics{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.local-badge{display:none}.studio-hero{padding:34px 25px;min-height:300px}.studio-hero h1{font-size:34px}.stats-grid{grid-template-columns:1fr}.stats-grid article{padding:13px 18px}.library-head{align-items:flex-start;gap:14px;flex-direction:column}.library-tools{width:100%}.library-tools input{min-width:0;flex:1}.project-grid{grid-template-columns:1fr}.project-mast{align-items:flex-start;gap:15px}.project-mast h1{font-size:30px}.workflow{padding:12px;gap:5px}.workflow>i{min-width:8px}.step{font-size:0}.step b{font-size:11px}.shot{grid-template-columns:48px 1fr}.shot-content{padding:15px}.detail-metrics{grid-template-columns:1fr 1fr}.style-picks{grid-template-columns:1fr 1fr}}
+
+/* 实验8：生成任务状态面板。只展示真实状态，不使用百分比进度条。 */
+.task-panel{margin:16px 0 4px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid #9aa39d;border-radius:12px;background:var(--panel)}
+.task-panel.task-queued,.task-panel.task-running{border-left-color:#c68a1c;background:#fffaef}
+.task-panel.task-succeeded{border-left-color:var(--accent);background:#f2fbf6}
+.task-panel.task-failed{border-left-color:var(--danger);background:#fff3f1}
+.task-panel.task-cancelled{border-left-color:#7d8580;background:#f5f6f3}
+.task-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.task-head b{font-size:15px}
+.task-head span{color:var(--muted);font:11px monospace}
+.task-panel p{margin:7px 0 0;color:#48514c}
+.task-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.task-actions button{padding:7px 13px}
+.ai-notice{margin:0 0 12px;border-left:4px solid var(--accent2);background:#fbfdf0;color:#3f4a26}
+@media(max-width:700px){.task-head{align-items:flex-start;flex-direction:column;gap:3px}}

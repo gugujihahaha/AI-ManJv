@@ -1,7 +1,7 @@
 """Repository functions keep SQL out of API handlers."""
 
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from app.database import connection
 from app.schemas import ProjectCreate, StoryboardCreate, StoryboardUpdate
@@ -127,3 +127,111 @@ def count_analysis_notes(project_id: str) -> int:
     with connection() as db:
         return db.execute("SELECT COUNT(*) FROM analysis_notes WHERE project_id=?",
                           (project_id,)).fetchone()[0]
+
+
+# ==================== 实验8：生成任务 ====================
+
+TERMINAL_TASK_STATUSES = ("succeeded", "failed", "cancelled")
+
+
+def create_task(project_id: str, mode: str) -> dict:
+    task_id, now = str(uuid.uuid4()), _now()
+    with connection() as db:
+        db.execute("""INSERT INTO generation_tasks
+            (id,project_id,mode,status,stage,created_at,updated_at)
+            VALUES (?,?,?,'queued','queued',?,?)""", (task_id, project_id, mode, now, now))
+    return get_task(task_id)
+
+
+def get_task(task_id: str) -> dict | None:
+    with connection() as db:
+        row = db.execute("SELECT * FROM generation_tasks WHERE id=?", (task_id,)).fetchone()
+    return dict(row) if row else None
+
+
+def get_active_task(project_id: str) -> dict | None:
+    with connection() as db:
+        row = db.execute("""SELECT * FROM generation_tasks
+            WHERE project_id=? AND status IN ('queued','running')
+            ORDER BY created_at DESC LIMIT 1""", (project_id,)).fetchone()
+    return dict(row) if row else None
+
+
+def list_tasks(project_id: str, limit: int = 20) -> list[dict]:
+    with connection() as db:
+        rows = db.execute("""SELECT * FROM generation_tasks
+            WHERE project_id=? ORDER BY created_at DESC LIMIT ?""", (project_id, limit)).fetchall()
+    return [dict(row) for row in rows]
+
+
+def mark_task_running(task_id: str) -> bool:
+    now = _now()
+    with connection() as db:
+        cursor = db.execute("""UPDATE generation_tasks
+            SET status='running',stage='generating',started_at=COALESCE(started_at,?),updated_at=?
+            WHERE id=? AND status='queued' AND cancel_requested=0""", (now, now, task_id))
+    return bool(cursor.rowcount)
+
+
+def set_task_stage(task_id: str, stage: str) -> None:
+    with connection() as db:
+        db.execute("UPDATE generation_tasks SET stage=?,updated_at=? WHERE id=?",
+                   (stage, _now(), task_id))
+
+
+def request_task_cancel(task_id: str) -> dict | None:
+    now = _now()
+    with connection() as db:
+        row = db.execute("SELECT status FROM generation_tasks WHERE id=?", (task_id,)).fetchone()
+        if not row:
+            return None
+        if row["status"] == "queued":
+            db.execute("""UPDATE generation_tasks
+                SET status='cancelled',stage='cancelled',cancel_requested=1,
+                    error_code='USER_CANCELLED',error_message='用户取消了排队中的任务',
+                    finished_at=?,updated_at=? WHERE id=? AND status='queued'""",
+                (now, now, task_id))
+        elif row["status"] == "running":
+            db.execute("""UPDATE generation_tasks
+                SET cancel_requested=1,stage='cancelling',updated_at=? WHERE id=?""",
+                (now, task_id))
+    return get_task(task_id)
+
+
+def finish_task(task_id: str, status: str, stage: str, *, error_code: str = "",
+                error_message: str = "", run_id: str = "", storyboard_count: int = 0) -> dict | None:
+    now = _now()
+    with connection() as db:
+        db.execute("""UPDATE generation_tasks
+            SET status=?,stage=?,error_code=?,error_message=?,run_id=?,storyboard_count=?,
+                finished_at=?,updated_at=? WHERE id=?""",
+            (status, stage, error_code, error_message, run_id, storyboard_count, now, now, task_id))
+    return get_task(task_id)
+
+
+def mark_interrupted_tasks() -> int:
+    now = _now()
+    with connection() as db:
+        cursor = db.execute("""UPDATE generation_tasks
+            SET status='failed',stage='failed',error_code='SERVER_RESTART',
+                error_message='服务重启，任务已中断，请重新生成',finished_at=?,updated_at=?
+            WHERE status IN ('queued','running')""", (now, now))
+    return int(cursor.rowcount)
+
+
+def cleanup_tasks(days: int = 30) -> int:
+    cutoff = (datetime.now(UTC) - timedelta(days=days)).isoformat()
+    with connection() as db:
+        cursor = db.execute("""DELETE FROM generation_tasks
+            WHERE status IN ('succeeded','failed','cancelled')
+              AND COALESCE(finished_at, updated_at) < ?""", (cutoff,))
+    return int(cursor.rowcount)
+
+
+def clear_storyboards(project_id: str) -> dict | None:
+    now = _now()
+    with connection() as db:
+        db.execute("DELETE FROM storyboards WHERE project_id=?", (project_id,))
+        db.execute("UPDATE projects SET status='draft',error_message='',updated_at=? WHERE id=?",
+                   (now, project_id))
+    return get_project(project_id)

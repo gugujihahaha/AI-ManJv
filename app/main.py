@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from app.api.projects import router as projects_router
 from app.config import settings
 from app.database import initialize_database
+from app.services import tasks as task_service
 
 
 LOG_PATH = settings.database_path.parent / "app.log"
@@ -36,6 +37,7 @@ logger = _build_logger()
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     initialize_database()
+    task_service.startup_recovery()
     logger.info("数据库就绪：%s", settings.database_path)
     yield
     logger.info("应用已停止")

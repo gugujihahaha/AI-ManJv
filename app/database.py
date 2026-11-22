@@ -37,6 +37,31 @@ CREATE TABLE IF NOT EXISTS storyboards (
 );
 CREATE INDEX IF NOT EXISTS idx_storyboards_project_sequence
 ON storyboards(project_id, sequence);
+CREATE TABLE IF NOT EXISTS generation_tasks (
+    id TEXT PRIMARY KEY,
+    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    mode TEXT NOT NULL DEFAULT 'ai',
+    status TEXT NOT NULL DEFAULT 'queued',
+    stage TEXT NOT NULL DEFAULT 'queued',
+    error_code TEXT NOT NULL DEFAULT '',
+    error_message TEXT NOT NULL DEFAULT '',
+    run_id TEXT NOT NULL DEFAULT '',
+    cancel_requested INTEGER NOT NULL DEFAULT 0,
+    storyboard_count INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    started_at TEXT,
+    finished_at TEXT,
+    updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_generation_tasks_project
+ON generation_tasks(project_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_generation_tasks_status
+ON generation_tasks(status, updated_at);
+-- One project may have at most one queued/running task.  The partial unique
+-- index is the last line of defence when two requests pass the application
+-- check at the same time.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_generation_tasks_one_active
+ON generation_tasks(project_id) WHERE status IN ('queued', 'running');
 CREATE TABLE IF NOT EXISTS analysis_notes (
     id TEXT PRIMARY KEY,
     project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
