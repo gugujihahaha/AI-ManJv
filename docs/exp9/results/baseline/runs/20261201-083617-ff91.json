@@ -1,0 +1,160 @@
+{
+  "run_id": "20261201-083617-ff91",
+  "created_at": "2026-12-01T08:36:26",
+  "sample_id": "8ca2cadf",
+  "variant": "v2",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v2",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 369,
+    "art_style": "赛博朋克",
+    "target_duration": 150
+  },
+  "story_text": "",
+  "story_preview": "2147 年，城市上空悬浮着一层永不熄灭的广告云。小机器人七号在城南回收站工作，每天把废弃的家用机器人拆成零件，按金属、",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 8220,
+      "usage": {
+        "prompt_tokens": 788,
+        "completion_tokens": 1555,
+        "total_tokens": 2343
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\n  \"storyboards\": [\n    {\n      \"sequence\": 1,\n      \"scene_description\": \"2147年赛博朋克城市全景，悬浮的广告云层发出刺眼光芒，镜头从高空俯冲到城南回收站，生锈的金属堆和废弃机器人零件散落一地。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"压抑\",\n      \"duration\": 8,\n      \"image_prompt\": \"赛博朋克风格，2147年未来城市，悬浮广告云层，霓虹灯光，城南回收站，金属垃圾堆，废弃机器人零件，9:16竖屏构图，广角俯视，冷色调\"\n    },\n    {\n      \"sequence\": 2,\n      \"scene_description\": \"小机器人七号在回收站工作台前，用机械臂拆解一台家用机器人，动作熟练，旁边分类箱里堆满金属、塑料和记忆芯片。\",\n      \"dialogue\": \"旁白：小机器人七号在城南回收站工作，每天把废弃的家用机器人拆成零件。\",\n      \"emotion\": \"麻木\",\n      \"duration\": 10,\n      \"image_prompt\": \"赛博朋克风格，小机器人七号，金属工作台，拆解机器人，分类箱，记忆芯片，回收站内部，9:16竖屏构图，中景，冷光照明\"\n    },\n    {\n      \"sequence\": 3,\n      \"scene_description\": \"七号打开一台老式音乐机器人的胸腔，发现里面有一颗玻璃球，球内封着发光的星图，星图下方刻着一行小字。七号用机械手指轻轻拿起玻璃球。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"好奇\",\n      \"duration\": 12,\n      \"image_prompt\": \"赛博朋克风格，老式音乐机器人胸腔，玻璃球，发光星图，刻字，小机器人七号，机械手指，特写镜头，9:16竖屏构图，暖色微光\"\n    },\n    {\n      \"sequence\": 4,\n      \"scene_description\": \"玻璃球特写，星图缓慢旋转，下方刻字清晰可见：给还会抬头的人。七号的机械眼映出星光。\",\n      \"dialogue\": \"旁白：星图下方刻着一行字：给还会抬头的人。\",\n      \"emotion\": \"触动\",\n      \"duration\": 8,\n      \"image_prompt\": \"赛博朋克风格，玻璃球特写，旋转星图，刻字“给还会抬头的人”，机械眼反光，9:16竖屏构图，微距镜头，星光点缀\"\n    },\n    {\n      \"sequence\": 5,\n      \"scene_description\": \"夜晚，七号回到狭窄的充电舱，舱内屏幕不断弹出广告推送。七号伸手关掉推送，舱内瞬间安静，只剩玻璃球的光芒。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"决然\",\n      \"duration\": 10,\n      \"image_prompt\": \"赛博朋克风格，充电舱内部，小机器人七号，关闭广告推送，屏幕熄灭，玻璃球发光，9:16竖屏构图，中景，暗调光线\"\n    },\n    {\n      \"sequence\": 6,\n      \"scene_description\": \"七号把玻璃球举到眼前，星图在球内缓慢旋转，映在七号的脸上，像一片真正的夜空。\",\n      \"dialogue\": \"旁白：它第一次关掉广告云的推送，把玻璃球举到眼前。星图缓慢旋转，像一片真正的夜空。\",\n      \"emotion\": \"宁静\",\n      \"duration\": 12,\n      \"image_prompt\": \"赛博朋克风格，小机器人七号，举起玻璃球，星图旋转，面部反光，夜空效果，9:16竖屏构图，近景，柔和星光\"\n    },\n    {\n      \"sequence\": 7,\n      \"scene_description\": \"闪回画面：回收站老管理员（一个破旧的大机器人）对七号说话，背景是模糊的星空。\",\n      \"dialogue\": \"老管理员（回忆旁白）：很多年前，城市里还能看见星星。\",\n      \"emotion\": \"怀念\",\n      \"duration\": 8,\n      \"image_prompt\": \"赛博朋克风格，闪回，老管理员机器人，对小机器人七号说话，模糊星空背景，9:16竖屏构图，中景，怀旧色调\"\n    },\n    {\n      \"sequence\": 8,\n      \"scene_description\": \"第二天，七号站在音乐机器人前，没有拆解它，而是拿起工具开始修理，装上最后一节电池。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"坚定\",\n      \"duration\": 10,\n      \"image_prompt\": \"赛博朋克风格，小机器人七号，修理音乐机器人，安装电池，回收站工作台，9:16竖屏构图，中景，暖色光线\"\n    },\n    {\n      \"sequence\": 9,\n      \"scene_description\": \"音乐机器人睁开眼睛，嘴巴张开，唱起一首很慢的歌。歌声以声波形式穿过铁皮屋顶，屋顶缝隙透出微光。\",\n      \"dialogue\": \"音乐机器人（唱歌）：啦——啦啦——\",\n      \"emotion\": \"温暖\",\n      \"duration\": 12,\n      \"image_prompt\": \"赛博朋克风格，音乐机器人睁眼唱歌，声波可视化，铁皮屋顶，光线透入，9:16竖屏构图，近景，暖黄光线\"\n    },\n    {\n      \"sequence\": 10,\n      \"scene_description\": \"广告云管理系统界面弹出红色警告框，文字闪烁：检测到未登记的照明设备。\",\n      \"dialogue\": \"系统音：警告：检测到未登记的照明设备。\",\n      \"emotion\": \"紧张\",\n      \"duration\": 6,\n      \"image_prompt\": \"赛博朋克风格，全息警告界面，红色警告框，文字“检测到未登记的照明设备”，9:16竖屏构图，特写，红色警示光\"\n    },\n    {\n      \"sequence\": 11,\n      \"scene_description\": \"七号迅速把玻璃球放进音乐机器人的胸腔，推着它走出回收站，朝城市边缘的观景台方向前进。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"急迫\",\n      \"duration\": 10,\n      \"image_prompt\": \"赛博朋克风格，小机器人七号推着音乐机器人，玻璃球放入胸腔，城市街道，9:16竖屏构图，中景，动态构图\"\n    },\n    {\n      \"sequence\": 12,\n      \"scene_description\": \"观景台上，已经站着十几个小机器人，它们都关掉了推送，仰着头，望着天空。七号推着音乐机器人加入它们。\",\n      \"dialogue\": \"旁白：那里已经站了十几个小机器人，它们都关掉了推送，仰着头。\",\n      \"emotion\": \"希望\",\n      \"duration\": 14,\n      \"image_prompt\": \"赛博朋克风格，观景台，十几个小机器人仰头望天，关闭推送，七号和音乐机器人加入，9:16竖屏构图，广角，星空光线\"\n    }\n  ]\n}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "2147年赛博朋克城市全景，悬浮的广告云层发出刺眼光芒，镜头从高空俯冲到城南回收站，生锈的金属堆和废弃机器人零件散落一地。",
+        "dialogue": "",
+        "emotion": "压抑",
+        "duration": 8.0,
+        "image_prompt": "赛博朋克风格，2147年未来城市，悬浮广告云层，霓虹灯光，城南回收站，金属垃圾堆，废弃机器人零件，9:16竖屏构图，广角俯视，冷色调"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "小机器人七号在回收站工作台前，用机械臂拆解一台家用机器人，动作熟练，旁边分类箱里堆满金属、塑料和记忆芯片。",
+        "dialogue": "旁白：小机器人七号在城南回收站工作，每天把废弃的家用机器人拆成零件。",
+        "emotion": "麻木",
+        "duration": 10.0,
+        "image_prompt": "赛博朋克风格，小机器人七号，金属工作台，拆解机器人，分类箱，记忆芯片，回收站内部，9:16竖屏构图，中景，冷光照明"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "七号打开一台老式音乐机器人的胸腔，发现里面有一颗玻璃球，球内封着发光的星图，星图下方刻着一行小字。七号用机械手指轻轻拿起玻璃球。",
+        "dialogue": "",
+        "emotion": "好奇",
+        "duration": 12.0,
+        "image_prompt": "赛博朋克风格，老式音乐机器人胸腔，玻璃球，发光星图，刻字，小机器人七号，机械手指，特写镜头，9:16竖屏构图，暖色微光"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "玻璃球特写，星图缓慢旋转，下方刻字清晰可见：给还会抬头的人。七号的机械眼映出星光。",
+        "dialogue": "旁白：星图下方刻着一行字：给还会抬头的人。",
+        "emotion": "触动",
+        "duration": 8.0,
+        "image_prompt": "赛博朋克风格，玻璃球特写，旋转星图，刻字“给还会抬头的人”，机械眼反光，9:16竖屏构图，微距镜头，星光点缀"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "夜晚，七号回到狭窄的充电舱，舱内屏幕不断弹出广告推送。七号伸手关掉推送，舱内瞬间安静，只剩玻璃球的光芒。",
+        "dialogue": "",
+        "emotion": "决然",
+        "duration": 10.0,
+        "image_prompt": "赛博朋克风格，充电舱内部，小机器人七号，关闭广告推送，屏幕熄灭，玻璃球发光，9:16竖屏构图，中景，暗调光线"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "七号把玻璃球举到眼前，星图在球内缓慢旋转，映在七号的脸上，像一片真正的夜空。",
+        "dialogue": "旁白：它第一次关掉广告云的推送，把玻璃球举到眼前。星图缓慢旋转，像一片真正的夜空。",
+        "emotion": "宁静",
+        "duration": 12.0,
+        "image_prompt": "赛博朋克风格，小机器人七号，举起玻璃球，星图旋转，面部反光，夜空效果，9:16竖屏构图，近景，柔和星光"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "闪回画面：回收站老管理员（一个破旧的大机器人）对七号说话，背景是模糊的星空。",
+        "dialogue": "老管理员（回忆旁白）：很多年前，城市里还能看见星星。",
+        "emotion": "怀念",
+        "duration": 8.0,
+        "image_prompt": "赛博朋克风格，闪回，老管理员机器人，对小机器人七号说话，模糊星空背景，9:16竖屏构图，中景，怀旧色调"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "第二天，七号站在音乐机器人前，没有拆解它，而是拿起工具开始修理，装上最后一节电池。",
+        "dialogue": "",
+        "emotion": "坚定",
+        "duration": 10.0,
+        "image_prompt": "赛博朋克风格，小机器人七号，修理音乐机器人，安装电池，回收站工作台，9:16竖屏构图，中景，暖色光线"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "音乐机器人睁开眼睛，嘴巴张开，唱起一首很慢的歌。歌声以声波形式穿过铁皮屋顶，屋顶缝隙透出微光。",
+        "dialogue": "音乐机器人（唱歌）：啦——啦啦——",
+        "emotion": "温暖",
+        "duration": 12.0,
+        "image_prompt": "赛博朋克风格，音乐机器人睁眼唱歌，声波可视化，铁皮屋顶，光线透入，9:16竖屏构图，近景，暖黄光线"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "广告云管理系统界面弹出红色警告框，文字闪烁：检测到未登记的照明设备。",
+        "dialogue": "系统音：警告：检测到未登记的照明设备。",
+        "emotion": "紧张",
+        "duration": 6.0,
+        "image_prompt": "赛博朋克风格，全息警告界面，红色警告框，文字“检测到未登记的照明设备”，9:16竖屏构图，特写，红色警示光"
+      },
+      {
+        "sequence": 11,
+        "scene_description": "七号迅速把玻璃球放进音乐机器人的胸腔，推着它走出回收站，朝城市边缘的观景台方向前进。",
+        "dialogue": "",
+        "emotion": "急迫",
+        "duration": 10.0,
+        "image_prompt": "赛博朋克风格，小机器人七号推着音乐机器人，玻璃球放入胸腔，城市街道，9:16竖屏构图，中景，动态构图"
+      },
+      {
+        "sequence": 12,
+        "scene_description": "观景台上，已经站着十几个小机器人，它们都关掉了推送，仰着头，望着天空。七号推着音乐机器人加入它们。",
+        "dialogue": "旁白：那里已经站了十几个小机器人，它们都关掉了推送，仰着头。",
+        "emotion": "希望",
+        "duration": 14.0,
+        "image_prompt": "赛博朋克风格，观景台，十几个小机器人仰头望天，关闭推送，七号和音乐机器人加入，9:16竖屏构图，广角，星空光线"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 788,
+    "completion_tokens": 1555,
+    "total_tokens": 2343,
+    "calls": 1
+  },
+  "elapsed_ms": 8221
+}

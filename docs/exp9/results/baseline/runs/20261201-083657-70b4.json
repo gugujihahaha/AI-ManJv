@@ -1,0 +1,112 @@
+{
+  "run_id": "20261201-083657-70b4",
+  "created_at": "2026-12-01T08:37:00",
+  "sample_id": "806e168b",
+  "variant": "v2",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v2",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 165,
+    "art_style": "热血体育",
+    "target_duration": 15
+  },
+  "story_text": "",
+  "story_preview": "拳台边的计时器跳到最后一分钟。汗水顺着陈野的下巴滴在帆布上，他听见自己的呼吸像一只破旧的风箱。对手从左侧逼近，拳头带着风",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 3348,
+      "usage": {
+        "prompt_tokens": 662,
+        "completion_tokens": 527,
+        "total_tokens": 1189
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"拳台边特写，计时器红色数字跳到最后一分钟，灯光昏黄，帆布台面反光\",\"dialogue\":\"\",\"emotion\":\"紧迫\",\"duration\":2,\"image_prompt\":\"热血体育漫画风，拳台边计时器特写，红色数字显示最后一分钟，昏黄拳馆灯光，帆布台面反光，9:16竖屏构图\"},{\"sequence\":2,\"scene_description\":\"中景，陈野站在拳台中央，汗水从下巴滴落帆布，胸口起伏，呼吸急促\",\"dialogue\":\"\",\"emotion\":\"疲惫\",\"duration\":3,\"image_prompt\":\"热血体育漫画风，年轻拳手站在拳台中央，汗水从下巴滴落，胸口剧烈起伏，昏黄灯光，9:16竖屏构图\"},{\"sequence\":3,\"scene_description\":\"对手从左侧逼近，拳头带风声横扫，陈野侧身低头，画面动感模糊\",\"dialogue\":\"\",\"emotion\":\"紧张\",\"duration\":3,\"image_prompt\":\"热血体育漫画风，对手从左侧挥拳逼近，拳风动感线条，陈野侧身低头闪避，拳台帆布背景，9:16竖屏构图\"},{\"sequence\":4,\"scene_description\":\"近景，陈野发力一记直拳打在对手护具上，护具震动，汗水飞溅\",\"dialogue\":\"\",\"emotion\":\"爆发\",\"duration\":3,\"image_prompt\":\"热血体育漫画风，陈野发力直拳击中对手护具，汗水飞溅，冲击力动感线条，拳台灯光，9:16竖屏构图\"},{\"sequence\":5,\"scene_description\":\"裁判吹哨，台下观众站起鼓掌，陈野摘下护齿，抬头望向观众席最后一排\",\"dialogue\":\"\",\"emotion\":\"释然\",\"duration\":2,\"image_prompt\":\"热血体育漫画风，裁判吹哨，观众站起鼓掌，陈野摘下护齿抬头望向远处，拳台灯光，9:16竖屏构图\"},{\"sequence\":6,\"scene_description\":\"观众席最后一排特写，一束没有署名的白花放在座位上，花上夹着卡片，卡片上写着“回家”两个字\",\"dialogue\":\"回家\",\"emotion\":\"动容\",\"duration\":2,\"image_prompt\":\"热血体育漫画风，观众席最后一排一束白花特写，花上夹着卡片，卡片写着回家二字，柔和顶光，9:16竖屏构图\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "拳台边特写，计时器红色数字跳到最后一分钟，灯光昏黄，帆布台面反光",
+        "dialogue": "",
+        "emotion": "紧迫",
+        "duration": 2.0,
+        "image_prompt": "热血体育漫画风，拳台边计时器特写，红色数字显示最后一分钟，昏黄拳馆灯光，帆布台面反光，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "中景，陈野站在拳台中央，汗水从下巴滴落帆布，胸口起伏，呼吸急促",
+        "dialogue": "",
+        "emotion": "疲惫",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风，年轻拳手站在拳台中央，汗水从下巴滴落，胸口剧烈起伏，昏黄灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "对手从左侧逼近，拳头带风声横扫，陈野侧身低头，画面动感模糊",
+        "dialogue": "",
+        "emotion": "紧张",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风，对手从左侧挥拳逼近，拳风动感线条，陈野侧身低头闪避，拳台帆布背景，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "近景，陈野发力一记直拳打在对手护具上，护具震动，汗水飞溅",
+        "dialogue": "",
+        "emotion": "爆发",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风，陈野发力直拳击中对手护具，汗水飞溅，冲击力动感线条，拳台灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "裁判吹哨，台下观众站起鼓掌，陈野摘下护齿，抬头望向观众席最后一排",
+        "dialogue": "",
+        "emotion": "释然",
+        "duration": 2.0,
+        "image_prompt": "热血体育漫画风，裁判吹哨，观众站起鼓掌，陈野摘下护齿抬头望向远处，拳台灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "观众席最后一排特写，一束没有署名的白花放在座位上，花上夹着卡片，卡片上写着“回家”两个字",
+        "dialogue": "回家",
+        "emotion": "动容",
+        "duration": 2.0,
+        "image_prompt": "热血体育漫画风，观众席最后一排一束白花特写，花上夹着卡片，卡片写着回家二字，柔和顶光，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 662,
+    "completion_tokens": 527,
+    "total_tokens": 1189,
+    "calls": 1
+  },
+  "elapsed_ms": 3348
+}

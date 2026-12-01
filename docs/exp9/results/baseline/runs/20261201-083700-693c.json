@@ -1,0 +1,136 @@
+{
+  "run_id": "20261201-083700-693c",
+  "created_at": "2026-12-01T08:37:06",
+  "sample_id": "3e6e34fe",
+  "variant": "v2",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v2",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 104,
+    "art_style": "写实都市",
+    "target_duration": 60
+  },
+  "story_text": "",
+  "story_preview": "凌晨四点，卖早点的陈姨发现门口蹲着一只湿透的小狗。她舀了一碗热豆浆放在地上，小狗喝完没有走，反而叼起她的围裙往巷子深处拽",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 5703,
+      "usage": {
+        "prompt_tokens": 625,
+        "completion_tokens": 899,
+        "total_tokens": 1524
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"凌晨四点的老巷，路灯昏黄，早点摊的卷帘门半开，陈姨系着围裙在门口弯腰搬蒸笼，忽然停住动作，低头看向台阶。\",\"dialogue\":\"\",\"emotion\":\"疲惫、警觉\",\"duration\":7,\"image_prompt\":\"写实都市风格，凌晨老巷早点摊，中年妇女系围裙弯腰搬蒸笼，昏黄路灯，地面湿冷反光，9:16竖屏构图，中景\"},{\"sequence\":2,\"scene_description\":\"台阶下蹲着一只浑身湿透的小狗，毛发滴水，抬头望着陈姨，眼神怯生生的。\",\"dialogue\":\"\",\"emotion\":\"怜惜\",\"duration\":5,\"image_prompt\":\"写实都市风格，湿透的小狗蹲在水泥台阶下，毛发滴水，仰头看镜头，凌晨冷光，9:16竖屏构图，低角度特写\"},{\"sequence\":3,\"scene_description\":\"陈姨从大锅里舀出一碗热豆浆，弯腰放在小狗面前的地上，热气在冷空气里升腾。\",\"dialogue\":\"陈姨：喝吧，暖暖身子。\",\"emotion\":\"温和\",\"duration\":7,\"image_prompt\":\"写实都市风格，早点摊蒸汽弥漫，中年妇女弯腰把一碗热豆浆放在地上，小狗在旁，暖色灯光，9:16竖屏构图，中近景\"},{\"sequence\":4,\"scene_description\":\"小狗喝完豆浆，没有离开，突然咬住陈姨垂下的围裙角，用力往巷子深处拽，陈姨被拉得踉跄一步。\",\"dialogue\":\"陈姨：哎？你这是……\",\"emotion\":\"意外、疑惑\",\"duration\":6,\"image_prompt\":\"写实都市风格，湿狗咬住妇女围裙角往巷子深处拉，妇女身体前倾踉跄，凌晨窄巷，冷蓝光线，9:16竖屏构图，全景\"},{\"sequence\":5,\"scene_description\":\"陈姨跟着小狗穿过昏暗巷子，前方一间旧仓库透出昏黄灯光，小狗在门口停下回头看她。\",\"dialogue\":\"\",\"emotion\":\"紧张\",\"duration\":7,\"image_prompt\":\"写实都市风格，妇女跟着小狗走向巷子深处亮灯的旧仓库，湿地面反光，昏黄门缝光，9:16竖屏构图，背影中景\"},{\"sequence\":6,\"scene_description\":\"仓库内堆着旧纸箱，一个陌生少年蜷缩在角落的旧垫子上，脸色通红，额头冒汗，呼吸急促。\",\"dialogue\":\"\",\"emotion\":\"担忧\",\"duration\":7,\"image_prompt\":\"写实都市风格，旧仓库内少年蜷缩在垫子上高烧脸红冒汗，纸箱堆叠，昏黄灯泡，9:16竖屏构图，俯拍中景\"},{\"sequence\":7,\"scene_description\":\"陈姨快步蹲到少年身边，伸手探他额头，立刻缩手，神情焦急，另一只手掏出手机。\",\"dialogue\":\"陈姨：这么烫！孩子，你听得见吗？\",\"emotion\":\"焦急\",\"duration\":7,\"image_prompt\":\"写实都市风格，中年妇女蹲在发烧少年旁探额头，一手拿手机，旧仓库昏黄灯光，9:16竖屏构图，近景\"},{\"sequence\":8,\"scene_description\":\"陈姨把手机贴在耳边，小狗安静地蹲在少年脚边，仓库门口透进凌晨的冷光。\",\"dialogue\":\"陈姨：喂，急救吗？旧仓库这边有个孩子发高烧，快来人！\",\"emotion\":\"急切\",\"duration\":7,\"image_prompt\":\"写实都市风格，妇女打电话求助神情急切，小狗蹲在少年脚边，仓库门口冷光与昏黄灯泡对比，9:16竖屏构图，中景\"},{\"sequence\":9,\"scene_description\":\"陈姨脱下自己的外套盖在少年身上，小狗抬头望着她，仓库灯泡微微摇晃。\",\"dialogue\":\"\",\"emotion\":\"释然、心疼\",\"duration\":7,\"image_prompt\":\"写实都市风格，妇女把外套盖在发烧少年身上，小狗仰头注视，旧仓库昏黄灯光，9:16竖屏构图，中近景\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "凌晨四点的老巷，路灯昏黄，早点摊的卷帘门半开，陈姨系着围裙在门口弯腰搬蒸笼，忽然停住动作，低头看向台阶。",
+        "dialogue": "",
+        "emotion": "疲惫、警觉",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，凌晨老巷早点摊，中年妇女系围裙弯腰搬蒸笼，昏黄路灯，地面湿冷反光，9:16竖屏构图，中景"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "台阶下蹲着一只浑身湿透的小狗，毛发滴水，抬头望着陈姨，眼神怯生生的。",
+        "dialogue": "",
+        "emotion": "怜惜",
+        "duration": 5.0,
+        "image_prompt": "写实都市风格，湿透的小狗蹲在水泥台阶下，毛发滴水，仰头看镜头，凌晨冷光，9:16竖屏构图，低角度特写"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "陈姨从大锅里舀出一碗热豆浆，弯腰放在小狗面前的地上，热气在冷空气里升腾。",
+        "dialogue": "陈姨：喝吧，暖暖身子。",
+        "emotion": "温和",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，早点摊蒸汽弥漫，中年妇女弯腰把一碗热豆浆放在地上，小狗在旁，暖色灯光，9:16竖屏构图，中近景"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "小狗喝完豆浆，没有离开，突然咬住陈姨垂下的围裙角，用力往巷子深处拽，陈姨被拉得踉跄一步。",
+        "dialogue": "陈姨：哎？你这是……",
+        "emotion": "意外、疑惑",
+        "duration": 6.0,
+        "image_prompt": "写实都市风格，湿狗咬住妇女围裙角往巷子深处拉，妇女身体前倾踉跄，凌晨窄巷，冷蓝光线，9:16竖屏构图，全景"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "陈姨跟着小狗穿过昏暗巷子，前方一间旧仓库透出昏黄灯光，小狗在门口停下回头看她。",
+        "dialogue": "",
+        "emotion": "紧张",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，妇女跟着小狗走向巷子深处亮灯的旧仓库，湿地面反光，昏黄门缝光，9:16竖屏构图，背影中景"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "仓库内堆着旧纸箱，一个陌生少年蜷缩在角落的旧垫子上，脸色通红，额头冒汗，呼吸急促。",
+        "dialogue": "",
+        "emotion": "担忧",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，旧仓库内少年蜷缩在垫子上高烧脸红冒汗，纸箱堆叠，昏黄灯泡，9:16竖屏构图，俯拍中景"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "陈姨快步蹲到少年身边，伸手探他额头，立刻缩手，神情焦急，另一只手掏出手机。",
+        "dialogue": "陈姨：这么烫！孩子，你听得见吗？",
+        "emotion": "焦急",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，中年妇女蹲在发烧少年旁探额头，一手拿手机，旧仓库昏黄灯光，9:16竖屏构图，近景"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "陈姨把手机贴在耳边，小狗安静地蹲在少年脚边，仓库门口透进凌晨的冷光。",
+        "dialogue": "陈姨：喂，急救吗？旧仓库这边有个孩子发高烧，快来人！",
+        "emotion": "急切",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，妇女打电话求助神情急切，小狗蹲在少年脚边，仓库门口冷光与昏黄灯泡对比，9:16竖屏构图，中景"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "陈姨脱下自己的外套盖在少年身上，小狗抬头望着她，仓库灯泡微微摇晃。",
+        "dialogue": "",
+        "emotion": "释然、心疼",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，妇女把外套盖在发烧少年身上，小狗仰头注视，旧仓库昏黄灯光，9:16竖屏构图，中近景"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 625,
+    "completion_tokens": 899,
+    "total_tokens": 1524,
+    "calls": 1
+  },
+  "elapsed_ms": 5703
+}

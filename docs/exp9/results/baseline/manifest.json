@@ -1,0 +1,25 @@
+{
+  "label": "baseline",
+  "variant": "v2",
+  "generated_at": "2026-12-01T08:37:49",
+  "git_commit": "dfe483a024fc0eb71948d3fa2b0d3e799b3f41c0",
+  "git_branch": "main",
+  "git_dirty": true,
+  "python": "3.13.11",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com",
+  "request_timeout": 55.0,
+  "temperature": 0.3,
+  "max_tokens": 4096,
+  "prices": {
+    "input_per_million_cny": 1.0,
+    "output_per_million_cny": 4.0
+  },
+  "testset_path": "docs/exp9/testset.json",
+  "testset_sha256": "94d0a23364e8cbd2fc79bdbc880cf11f7718ede13499343b1b61a85d49dc7dd9",
+  "database_path": "docs/exp9/results/baseline/eval.db",
+  "runs_dir": "docs/exp9/results/baseline/runs",
+  "max_wait_seconds": 300.0,
+  "cache": "未启用；每个用例新建作品，不读取历史消息或缓存"
+}
