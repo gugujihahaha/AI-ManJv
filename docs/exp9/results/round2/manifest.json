@@ -1,0 +1,25 @@
+{
+  "label": "round2",
+  "variant": "v4",
+  "generated_at": "2026-12-01T08:49:09",
+  "git_commit": "f7c61c8235c3928541da76060f9cd2425c7505b0",
+  "git_branch": "main",
+  "git_dirty": true,
+  "python": "3.13.11",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com",
+  "request_timeout": 55.0,
+  "temperature": 0.3,
+  "max_tokens": 4096,
+  "prices": {
+    "input_per_million_cny": 1.0,
+    "output_per_million_cny": 4.0
+  },
+  "testset_path": "docs/exp9/testset.json",
+  "testset_sha256": "94d0a23364e8cbd2fc79bdbc880cf11f7718ede13499343b1b61a85d49dc7dd9",
+  "database_path": "docs/exp9/results/round2/eval.db",
+  "runs_dir": "docs/exp9/results/round2/runs",
+  "max_wait_seconds": 300.0,
+  "cache": "未启用；每个用例新建作品，不读取历史消息或缓存"
+}

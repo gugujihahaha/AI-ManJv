@@ -1,0 +1,137 @@
+{
+  "run_id": "20261201-085115-ca65",
+  "created_at": "2026-12-01T08:51:21",
+  "sample_id": "066416f6",
+  "variant": "v2",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v2",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 106,
+    "art_style": "文艺片",
+    "target_duration": 60
+  },
+  "story_text": "",
+  "story_preview": "一个年轻人最近总是做同一个梦。梦里有海，有风，还有一个人在远处喊他的名字。他每次都想看清那个人的脸，却总是在最后一刻醒来",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 6721,
+      "usage": {
+        "prompt_tokens": 608,
+        "completion_tokens": 825,
+        "total_tokens": 1433
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"深夜卧室，年轻人仰躺在床上，闭眼沉睡，月光从窗帘缝隙落在他的脸上，近景。\",\"dialogue\":\"\",\"emotion\":\"平静\",\"duration\":6,\"image_prompt\":\"文艺片风格，9:16竖屏，近景，年轻男子仰卧在昏暗卧室的床上沉睡，月光从窗帘缝隙斜落在脸上，冷蓝色调，颗粒感胶片质感\"},{\"sequence\":2,\"scene_description\":\"梦境中，海面在灰蓝色天光下起伏，风吹动沙丘上的草，远景。\",\"dialogue\":\"\",\"emotion\":\"空茫\",\"duration\":5,\"image_prompt\":\"文艺片风格，9:16竖屏，远景，灰蓝色海面与沙丘，风吹草动，天光低垂，冷色调，胶片颗粒，空镜\"},{\"sequence\":3,\"scene_description\":\"远处逆光站着一个模糊的人影，年轻人朝那边走去，镜头从背后中景拍摄。\",\"dialogue\":\"\",\"emotion\":\"追寻\",\"duration\":7,\"image_prompt\":\"文艺片风格，9:16竖屏，中景背影，年轻男子朝海边逆光的模糊人影走去，风扬起衣角，灰蓝海面背景，柔和逆光，胶片质感\"},{\"sequence\":4,\"scene_description\":\"那个人影的轮廓在风里微微晃动，年轻人眯眼想看清，画面切到他的面部特写。\",\"dialogue\":\"远处传来喊他名字的声音\",\"emotion\":\"急切\",\"duration\":6,\"image_prompt\":\"文艺片风格，9:16竖屏，面部特写，年轻男子眯眼凝视远处，海风吹乱头发，背景虚化的逆光人影，冷调光线，胶片颗粒\"},{\"sequence\":5,\"scene_description\":\"年轻人猛地睁眼，从床上坐起，额头有汗，窗外天刚亮，中近景。\",\"dialogue\":\"\",\"emotion\":\"怅然\",\"duration\":5,\"image_prompt\":\"文艺片风格，9:16竖屏，中近景，年轻男子从床上猛然坐起，额头微汗，清晨灰白光线透进窗户，凌乱床铺，胶片质感\"},{\"sequence\":6,\"scene_description\":\"白天街边，年轻人拦住一位路人询问，路人摇头走开，中景。\",\"dialogue\":\"你有没有做过同一个梦，梦里有人喊你？\",\"emotion\":\"困惑\",\"duration\":7,\"image_prompt\":\"文艺片风格，9:16竖屏，中景，年轻男子在街边拦住路人询问，路人摇头，街道自然光，浅景深，胶片颗粒\"},{\"sequence\":7,\"scene_description\":\"咖啡馆里，朋友坐在对面摊手，年轻人低头搅动杯子，过肩镜头。\",\"dialogue\":\"朋友：梦而已，别想太多。\",\"emotion\":\"失落\",\"duration\":7,\"image_prompt\":\"文艺片风格，9:16竖屏，过肩镜头，咖啡馆内朋友摊手，年轻男子低头搅动咖啡杯，窗外柔光，暖灰调，胶片质感\"},{\"sequence\":8,\"scene_description\":\"夜晚，年轻人独自坐在窗边，望着窗外远处，眼神安静而迷茫，全景。\",\"dialogue\":\"他不知道那个人是谁，也不知道这个梦为什么一直跟着他。\",\"emotion\":\"迷茫\",\"duration\":8,\"image_prompt\":\"文艺片风格，9:16竖屏，全景，年轻男子独坐窗边望向夜色，室内一盏暖灯，窗外深蓝，安静孤独，胶片颗粒\"},{\"sequence\":9,\"scene_description\":\"他再次躺下闭眼，画面叠化到海面与远处模糊人影，远景收尾。\",\"dialogue\":\"\",\"emotion\":\"悬念\",\"duration\":9,\"image_prompt\":\"文艺片风格，9:16竖屏，远景叠化，年轻男子闭眼的脸与灰蓝海面、远处模糊人影交叠，冷调逆光，胶片颗粒，梦境氛围\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "scope_gate": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "深夜卧室，年轻人仰躺在床上，闭眼沉睡，月光从窗帘缝隙落在他的脸上，近景。",
+        "dialogue": "",
+        "emotion": "平静",
+        "duration": 6.0,
+        "image_prompt": "文艺片风格，9:16竖屏，近景，年轻男子仰卧在昏暗卧室的床上沉睡，月光从窗帘缝隙斜落在脸上，冷蓝色调，颗粒感胶片质感"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "梦境中，海面在灰蓝色天光下起伏，风吹动沙丘上的草，远景。",
+        "dialogue": "",
+        "emotion": "空茫",
+        "duration": 5.0,
+        "image_prompt": "文艺片风格，9:16竖屏，远景，灰蓝色海面与沙丘，风吹草动，天光低垂，冷色调，胶片颗粒，空镜"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "远处逆光站着一个模糊的人影，年轻人朝那边走去，镜头从背后中景拍摄。",
+        "dialogue": "",
+        "emotion": "追寻",
+        "duration": 7.0,
+        "image_prompt": "文艺片风格，9:16竖屏，中景背影，年轻男子朝海边逆光的模糊人影走去，风扬起衣角，灰蓝海面背景，柔和逆光，胶片质感"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "那个人影的轮廓在风里微微晃动，年轻人眯眼想看清，画面切到他的面部特写。",
+        "dialogue": "远处传来喊他名字的声音",
+        "emotion": "急切",
+        "duration": 6.0,
+        "image_prompt": "文艺片风格，9:16竖屏，面部特写，年轻男子眯眼凝视远处，海风吹乱头发，背景虚化的逆光人影，冷调光线，胶片颗粒"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "年轻人猛地睁眼，从床上坐起，额头有汗，窗外天刚亮，中近景。",
+        "dialogue": "",
+        "emotion": "怅然",
+        "duration": 5.0,
+        "image_prompt": "文艺片风格，9:16竖屏，中近景，年轻男子从床上猛然坐起，额头微汗，清晨灰白光线透进窗户，凌乱床铺，胶片质感"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "白天街边，年轻人拦住一位路人询问，路人摇头走开，中景。",
+        "dialogue": "你有没有做过同一个梦，梦里有人喊你？",
+        "emotion": "困惑",
+        "duration": 7.0,
+        "image_prompt": "文艺片风格，9:16竖屏，中景，年轻男子在街边拦住路人询问，路人摇头，街道自然光，浅景深，胶片颗粒"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "咖啡馆里，朋友坐在对面摊手，年轻人低头搅动杯子，过肩镜头。",
+        "dialogue": "朋友：梦而已，别想太多。",
+        "emotion": "失落",
+        "duration": 7.0,
+        "image_prompt": "文艺片风格，9:16竖屏，过肩镜头，咖啡馆内朋友摊手，年轻男子低头搅动咖啡杯，窗外柔光，暖灰调，胶片质感"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "夜晚，年轻人独自坐在窗边，望着窗外远处，眼神安静而迷茫，全景。",
+        "dialogue": "他不知道那个人是谁，也不知道这个梦为什么一直跟着他。",
+        "emotion": "迷茫",
+        "duration": 8.0,
+        "image_prompt": "文艺片风格，9:16竖屏，全景，年轻男子独坐窗边望向夜色，室内一盏暖灯，窗外深蓝，安静孤独，胶片颗粒"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "他再次躺下闭眼，画面叠化到海面与远处模糊人影，远景收尾。",
+        "dialogue": "",
+        "emotion": "悬念",
+        "duration": 9.0,
+        "image_prompt": "文艺片风格，9:16竖屏，远景叠化，年轻男子闭眼的脸与灰蓝海面、远处模糊人影交叠，冷调逆光，胶片颗粒，梦境氛围"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 608,
+    "completion_tokens": 825,
+    "total_tokens": 1433,
+    "calls": 1
+  },
+  "elapsed_ms": 6721
+}

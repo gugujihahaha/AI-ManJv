@@ -10,12 +10,13 @@ unfinished tasks as interrupted instead of leaving the page stuck.
 from __future__ import annotations
 
 import logging
+import os
 import sqlite3
 import threading
 
 from app import repository
 from app.config import settings
-from app.exp7 import baseline, pipeline
+from app.exp7 import baseline, config as exp7_config, pipeline
 from app.exp7.result import GenerationResult, new_run_id
 
 logger = logging.getLogger("manjv.tasks")
@@ -112,10 +113,11 @@ def _generate(project: dict, task: dict) -> GenerationResult:
                 run_id=new_run_id(),
             )
         return GenerationResult(status="success", items=items, run_id=new_run_id())
+    variant = os.getenv("EXP9_VARIANT", exp7_config.DEFAULT_VARIANT)
     return pipeline.generate(
         project["story_text"], project["art_style"], project["target_duration"],
         sample_id=task["id"][:8], log_dir=settings.exp7_runs_dir,
-        store_story=False, variant="v2",
+        store_story=False, variant=variant,
     )
 
 

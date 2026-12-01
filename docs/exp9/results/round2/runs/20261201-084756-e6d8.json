@@ -1,0 +1,188 @@
+{
+  "run_id": "20261201-084756-e6d8",
+  "created_at": "2026-12-01T08:48:03",
+  "sample_id": "3dfe5f25",
+  "variant": "v4",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v4",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 6000,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 334,
+    "art_style": "写实都市",
+    "target_duration": 90
+  },
+  "story_text": "",
+  "story_preview": "凌晨一点，城南面馆只剩最后一碗面。老板老赵把火关小，准备收摊。门帘一掀，进来一个穿西装的年轻人，领带歪着，手里还攥着没挂",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "scope_gate",
+      "elapsed_ms": 1046,
+      "usage": {
+        "prompt_tokens": 536,
+        "completion_tokens": 44,
+        "total_tokens": 580
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"verdict\":\"NARRATIVE\",\"reason\":\"文本包含具体人物（老赵、年轻人）、连续动作与对话，围绕一碗面展开可拍摄的完整事件，有明确的时间顺序和情绪转折。\"}"
+    },
+    {
+      "attempt": 2,
+      "stage": "model_call",
+      "elapsed_ms": 6399,
+      "usage": {
+        "prompt_tokens": 800,
+        "completion_tokens": 1240,
+        "total_tokens": 2040
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\n  \"storyboards\": [\n    {\n      \"sequence\": 1,\n      \"scene_description\": \"深夜，城南面馆内，昏黄的灯光下，老赵（50多岁，微胖）站在灶台前，把火关小，准备收摊。墙上挂钟指向凌晨一点。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"疲惫\",\n      \"duration\": 8,\n      \"image_prompt\": \"写实都市风格，深夜面馆内景，50多岁微胖老板站在灶台前关火，墙上挂钟显示凌晨一点，昏黄灯光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 2,\n      \"scene_description\": \"门帘被掀开，一个穿西装的年轻人（25岁左右）走进来，领带歪斜，手里攥着手机贴在耳边，神情焦躁。\",\n      \"dialogue\": \"还有面吗？\",\n      \"emotion\": \"焦躁\",\n      \"duration\": 7,\n      \"image_prompt\": \"写实都市风格，年轻男子穿西装领带歪斜，掀开门帘走进面馆，手持手机在耳边，神情焦躁，深夜灯光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 3,\n      \"scene_description\": \"老赵指了指墙上的钟，年轻人顺着看过去，钟面特写显示一点零五分。\",\n      \"dialogue\": \"最后一碗。\",\n      \"emotion\": \"犹豫\",\n      \"duration\": 6,\n      \"image_prompt\": \"写实都市风格，面馆老板手指墙上挂钟，年轻男子视线跟随，钟面特写显示一点零五分，昏黄光线，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 4,\n      \"scene_description\": \"年轻人坐在桌边，手机又响了，他看了一眼屏幕，按掉，把手机扣在桌上。\",\n      \"dialogue\": \"我赶时间，越简单越好。\",\n      \"emotion\": \"烦躁\",\n      \"duration\": 7,\n      \"image_prompt\": \"写实都市风格，年轻男子坐在面馆桌边，手机屏幕亮起，他皱眉按掉电话，将手机扣在桌上，深夜灯光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 5,\n      \"scene_description\": \"老赵把面条下进沸腾的锅里，蒸汽升腾，他侧头对年轻人说话。\",\n      \"dialogue\": \"再赶也要等面熟。\",\n      \"emotion\": \"平静\",\n      \"duration\": 6,\n      \"image_prompt\": \"写实都市风格，面馆老板将面条下入沸腾的锅中，蒸汽升腾，侧头说话，灶台火光映照，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 6,\n      \"scene_description\": \"老赵一边煮面一边问，年轻人盯着桌面，神情低落。\",\n      \"dialogue\": \"和女朋友吵架了？\",\n      \"emotion\": \"关切\",\n      \"duration\": 7,\n      \"image_prompt\": \"写实都市风格，面馆老板边煮面边转头询问，年轻男子低头盯着桌面，神情低落，昏黄灯光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 7,\n      \"scene_description\": \"年轻人抬起头，眼神空洞，声音低沉。\",\n      \"dialogue\": \"不是。我把明天要交的方案弄丢了，回去也交不了。\",\n      \"emotion\": \"沮丧\",\n      \"duration\": 8,\n      \"image_prompt\": \"写实都市风格，年轻男子抬头眼神空洞，声音低沉，面馆背景虚化，昏黄灯光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 8,\n      \"scene_description\": \"老赵把一碗面端到年轻人面前，汤面上卧着一个荷包蛋，热气腾腾。\",\n      \"dialogue\": \"先吃。吃完再说。\",\n      \"emotion\": \"温和\",\n      \"duration\": 7,\n      \"image_prompt\": \"写实都市风格，面馆老板将一碗卧着荷包蛋的热汤面端到年轻男子面前，热气腾腾，暖色灯光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 9,\n      \"scene_description\": \"年轻人吃了几口面，忽然停下筷子，眼神回忆。\",\n      \"dialogue\": \"我小时候，我爸也开面馆。他总说，天大的事，吃完面再想。\",\n      \"emotion\": \"怀念\",\n      \"duration\": 9,\n      \"image_prompt\": \"写实都市风格，年轻男子吃面时突然停下筷子，眼神陷入回忆，面碗热气模糊视线，暖色灯光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 10,\n      \"scene_description\": \"老赵靠在灶台边，笑了笑，点点头。\",\n      \"dialogue\": \"那你爸说得对。\",\n      \"emotion\": \"欣慰\",\n      \"duration\": 5,\n      \"image_prompt\": \"写实都市风格，面馆老板靠在灶台边微笑点头，眼神温和，昏黄灯光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 11,\n      \"scene_description\": \"年轻人低头把面吃完，放下筷子，拿起手机拨通电话，脸上露出释然的表情。\",\n      \"dialogue\": \"妈，我今晚回家。\",\n      \"emotion\": \"释然\",\n      \"duration\": 10,\n      \"image_prompt\": \"写实都市风格，年轻男子吃完面放下筷子，拿起手机拨通电话，脸上露出释然微笑，面馆暖光，9:16竖屏构图\"\n    }\n  ]\n}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "scope_gate": {
+      "verdict": "NARRATIVE",
+      "reason": "文本包含具体人物（老赵、年轻人）、连续动作与对话，围绕一碗面展开可拍摄的完整事件，有明确的时间顺序和情绪转折。",
+      "elapsed_ms": 1046,
+      "usage": {
+        "prompt_tokens": 536,
+        "completion_tokens": 44,
+        "total_tokens": 580
+      }
+    },
+    "repairs": [
+      {
+        "stage": "duration_rescale",
+        "reason": "只有总时长偏差，直接按比例缩放，跳过模型修正",
+        "before": {
+          "shots": 11,
+          "total_duration": 80.0
+        },
+        "after": {
+          "shots": 11,
+          "total_duration": 90.0
+        }
+      }
+    ],
+    "duration_adjusted": "rescale",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "深夜，城南面馆内，昏黄的灯光下，老赵（50多岁，微胖）站在灶台前，把火关小，准备收摊。墙上挂钟指向凌晨一点。",
+        "dialogue": "",
+        "emotion": "疲惫",
+        "duration": 9.0,
+        "image_prompt": "写实都市风格，深夜面馆内景，50多岁微胖老板站在灶台前关火，墙上挂钟显示凌晨一点，昏黄灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "门帘被掀开，一个穿西装的年轻人（25岁左右）走进来，领带歪斜，手里攥着手机贴在耳边，神情焦躁。",
+        "dialogue": "还有面吗？",
+        "emotion": "焦躁",
+        "duration": 7.9,
+        "image_prompt": "写实都市风格，年轻男子穿西装领带歪斜，掀开门帘走进面馆，手持手机在耳边，神情焦躁，深夜灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "老赵指了指墙上的钟，年轻人顺着看过去，钟面特写显示一点零五分。",
+        "dialogue": "最后一碗。",
+        "emotion": "犹豫",
+        "duration": 6.8,
+        "image_prompt": "写实都市风格，面馆老板手指墙上挂钟，年轻男子视线跟随，钟面特写显示一点零五分，昏黄光线，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "年轻人坐在桌边，手机又响了，他看了一眼屏幕，按掉，把手机扣在桌上。",
+        "dialogue": "我赶时间，越简单越好。",
+        "emotion": "烦躁",
+        "duration": 7.9,
+        "image_prompt": "写实都市风格，年轻男子坐在面馆桌边，手机屏幕亮起，他皱眉按掉电话，将手机扣在桌上，深夜灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "老赵把面条下进沸腾的锅里，蒸汽升腾，他侧头对年轻人说话。",
+        "dialogue": "再赶也要等面熟。",
+        "emotion": "平静",
+        "duration": 6.8,
+        "image_prompt": "写实都市风格，面馆老板将面条下入沸腾的锅中，蒸汽升腾，侧头说话，灶台火光映照，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "老赵一边煮面一边问，年轻人盯着桌面，神情低落。",
+        "dialogue": "和女朋友吵架了？",
+        "emotion": "关切",
+        "duration": 7.9,
+        "image_prompt": "写实都市风格，面馆老板边煮面边转头询问，年轻男子低头盯着桌面，神情低落，昏黄灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "年轻人抬起头，眼神空洞，声音低沉。",
+        "dialogue": "不是。我把明天要交的方案弄丢了，回去也交不了。",
+        "emotion": "沮丧",
+        "duration": 9.0,
+        "image_prompt": "写实都市风格，年轻男子抬头眼神空洞，声音低沉，面馆背景虚化，昏黄灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "老赵把一碗面端到年轻人面前，汤面上卧着一个荷包蛋，热气腾腾。",
+        "dialogue": "先吃。吃完再说。",
+        "emotion": "温和",
+        "duration": 7.9,
+        "image_prompt": "写实都市风格，面馆老板将一碗卧着荷包蛋的热汤面端到年轻男子面前，热气腾腾，暖色灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "年轻人吃了几口面，忽然停下筷子，眼神回忆。",
+        "dialogue": "我小时候，我爸也开面馆。他总说，天大的事，吃完面再想。",
+        "emotion": "怀念",
+        "duration": 10.1,
+        "image_prompt": "写实都市风格，年轻男子吃面时突然停下筷子，眼神陷入回忆，面碗热气模糊视线，暖色灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "老赵靠在灶台边，笑了笑，点点头。",
+        "dialogue": "那你爸说得对。",
+        "emotion": "欣慰",
+        "duration": 5.5,
+        "image_prompt": "写实都市风格，面馆老板靠在灶台边微笑点头，眼神温和，昏黄灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 11,
+        "scene_description": "年轻人低头把面吃完，放下筷子，拿起手机拨通电话，脸上露出释然的表情。",
+        "dialogue": "妈，我今晚回家。",
+        "emotion": "释然",
+        "duration": 11.2,
+        "image_prompt": "写实都市风格，年轻男子吃完面放下筷子，拿起手机拨通电话，脸上露出释然微笑，面馆暖光，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 1336,
+    "completion_tokens": 1284,
+    "total_tokens": 2620,
+    "calls": 2
+  },
+  "elapsed_ms": 7447
+}

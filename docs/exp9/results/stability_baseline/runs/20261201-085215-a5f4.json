@@ -1,0 +1,145 @@
+{
+  "run_id": "20261201-085215-a5f4",
+  "created_at": "2026-12-01T08:52:22",
+  "sample_id": "36ebcaf1",
+  "variant": "v2",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v2",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 106,
+    "art_style": "文艺片",
+    "target_duration": 60
+  },
+  "story_text": "",
+  "story_preview": "一个年轻人最近总是做同一个梦。梦里有海，有风，还有一个人在远处喊他的名字。他每次都想看清那个人的脸，却总是在最后一刻醒来",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 6049,
+      "usage": {
+        "prompt_tokens": 608,
+        "completion_tokens": 946,
+        "total_tokens": 1554
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"夜晚卧室，年轻人仰躺在床上熟睡，月光从窗帘缝隙落在脸上，眉头微皱。近景。\",\"dialogue\":\"\",\"emotion\":\"不安\",\"duration\":5,\"image_prompt\":\"文艺片质感，9:16竖屏，夜晚卧室近景，年轻男子仰卧熟睡，月光从窗帘缝隙洒在脸上，眉头微皱，冷蓝色调，胶片颗粒感\"},{\"sequence\":2,\"scene_description\":\"梦境中，海边远景，海风吹动沙草，一个模糊人影站在远处浪线旁，背对镜头。\",\"dialogue\":\"\",\"emotion\":\"恍惚\",\"duration\":6,\"image_prompt\":\"文艺片质感，9:16竖屏，梦境海边远景，灰蓝色海面与风中的沙草，远处模糊人影背对镜头站在浪线旁，薄雾柔光，胶片颗粒\"},{\"sequence\":3,\"scene_description\":\"梦境中，年轻人朝人影走去，风灌进衣领，远处传来呼唤声。中景跟拍。\",\"dialogue\":\"（远处画外音）……名字……\",\"emotion\":\"急切\",\"duration\":6,\"image_prompt\":\"文艺片质感，9:16竖屏，梦境海边中景跟拍，年轻男子逆风走向远处人影，衣领被风吹起，灰蓝海面，低饱和光线，胶片颗粒\"},{\"sequence\":4,\"scene_description\":\"梦境中，年轻人伸手想看清对方的脸，画面在触及前骤然泛白。特写手部与模糊侧脸。\",\"dialogue\":\"\",\"emotion\":\"焦灼\",\"duration\":4,\"image_prompt\":\"文艺片质感，9:16竖屏，梦境特写，年轻男子伸手探向模糊侧脸，画面边缘泛白过曝，海风与雾气，胶片颗粒\"},{\"sequence\":5,\"scene_description\":\"清晨卧室，年轻人猛地睁眼坐起，喘息，手按在胸口，窗外天刚亮。近景。\",\"dialogue\":\"\",\"emotion\":\"惊醒\",\"duration\":5,\"image_prompt\":\"文艺片质感，9:16竖屏，清晨卧室近景，年轻男子猛然坐起喘息，手按胸口，窗外微亮晨光，冷灰调，胶片颗粒\"},{\"sequence\":6,\"scene_description\":\"白天客厅，年轻人坐在沙发上向朋友比划描述，朋友摇头。双人中景。\",\"dialogue\":\"年轻人：我总梦见有人喊我，可我看不清他的脸。\",\"emotion\":\"困惑\",\"duration\":7,\"image_prompt\":\"文艺片质感，9:16竖屏，白天客厅双人中景，年轻男子坐在沙发上比划描述，朋友摇头，自然侧光，低饱和色调，胶片颗粒\"},{\"sequence\":7,\"scene_description\":\"傍晚街边，年轻人问一位年长路人，对方摆手走开，他独自站在人流中。全景。\",\"dialogue\":\"年轻人：您认识这个人吗？\",\"emotion\":\"失落\",\"duration\":7,\"image_prompt\":\"文艺片质感，9:16竖屏，傍晚街边全景，年轻男子拦住年长路人询问，对方摆手离开，人流穿行，暖灰暮光，胶片颗粒\"},{\"sequence\":8,\"scene_description\":\"夜晚，年轻人再次躺下，闭眼前望向天花板，窗外风声轻响。俯拍近景。\",\"dialogue\":\"（旁白）没有人能给我答案。\",\"emotion\":\"茫然\",\"duration\":6,\"image_prompt\":\"文艺片质感，9:16竖屏，夜晚卧室俯拍近景，年轻男子躺下闭眼前望向天花板，窗外风声，微弱月光，冷蓝色调，胶片颗粒\"},{\"sequence\":9,\"scene_description\":\"梦境海边，人影再次出现，风更大了，呼唤声清晰了一分。远景。\",\"dialogue\":\"（远处画外音）……回来……\",\"emotion\":\"牵引\",\"duration\":6,\"image_prompt\":\"文艺片质感，9:16竖屏，梦境海边远景，风浪加大，模糊人影立于远处，海面翻涌，灰蓝雾气，胶片颗粒\"},{\"sequence\":10,\"scene_description\":\"年轻人朝人影奔去，画面在即将看清时再次泛白，他睁眼醒来。中景转特写。\",\"dialogue\":\"\",\"emotion\":\"不甘\",\"duration\":8,\"image_prompt\":\"文艺片质感，9:16竖屏，梦境海边中景，年轻男子奔向模糊人影，画面泛白过曝转切睁眼特写，海风雾气，胶片颗粒\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "scope_gate": null,
+    "repairs": [],
+    "duration_adjusted": "",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "夜晚卧室，年轻人仰躺在床上熟睡，月光从窗帘缝隙落在脸上，眉头微皱。近景。",
+        "dialogue": "",
+        "emotion": "不安",
+        "duration": 5.0,
+        "image_prompt": "文艺片质感，9:16竖屏，夜晚卧室近景，年轻男子仰卧熟睡，月光从窗帘缝隙洒在脸上，眉头微皱，冷蓝色调，胶片颗粒感"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "梦境中，海边远景，海风吹动沙草，一个模糊人影站在远处浪线旁，背对镜头。",
+        "dialogue": "",
+        "emotion": "恍惚",
+        "duration": 6.0,
+        "image_prompt": "文艺片质感，9:16竖屏，梦境海边远景，灰蓝色海面与风中的沙草，远处模糊人影背对镜头站在浪线旁，薄雾柔光，胶片颗粒"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "梦境中，年轻人朝人影走去，风灌进衣领，远处传来呼唤声。中景跟拍。",
+        "dialogue": "（远处画外音）……名字……",
+        "emotion": "急切",
+        "duration": 6.0,
+        "image_prompt": "文艺片质感，9:16竖屏，梦境海边中景跟拍，年轻男子逆风走向远处人影，衣领被风吹起，灰蓝海面，低饱和光线，胶片颗粒"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "梦境中，年轻人伸手想看清对方的脸，画面在触及前骤然泛白。特写手部与模糊侧脸。",
+        "dialogue": "",
+        "emotion": "焦灼",
+        "duration": 4.0,
+        "image_prompt": "文艺片质感，9:16竖屏，梦境特写，年轻男子伸手探向模糊侧脸，画面边缘泛白过曝，海风与雾气，胶片颗粒"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "清晨卧室，年轻人猛地睁眼坐起，喘息，手按在胸口，窗外天刚亮。近景。",
+        "dialogue": "",
+        "emotion": "惊醒",
+        "duration": 5.0,
+        "image_prompt": "文艺片质感，9:16竖屏，清晨卧室近景，年轻男子猛然坐起喘息，手按胸口，窗外微亮晨光，冷灰调，胶片颗粒"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "白天客厅，年轻人坐在沙发上向朋友比划描述，朋友摇头。双人中景。",
+        "dialogue": "年轻人：我总梦见有人喊我，可我看不清他的脸。",
+        "emotion": "困惑",
+        "duration": 7.0,
+        "image_prompt": "文艺片质感，9:16竖屏，白天客厅双人中景，年轻男子坐在沙发上比划描述，朋友摇头，自然侧光，低饱和色调，胶片颗粒"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "傍晚街边，年轻人问一位年长路人，对方摆手走开，他独自站在人流中。全景。",
+        "dialogue": "年轻人：您认识这个人吗？",
+        "emotion": "失落",
+        "duration": 7.0,
+        "image_prompt": "文艺片质感，9:16竖屏，傍晚街边全景，年轻男子拦住年长路人询问，对方摆手离开，人流穿行，暖灰暮光，胶片颗粒"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "夜晚，年轻人再次躺下，闭眼前望向天花板，窗外风声轻响。俯拍近景。",
+        "dialogue": "（旁白）没有人能给我答案。",
+        "emotion": "茫然",
+        "duration": 6.0,
+        "image_prompt": "文艺片质感，9:16竖屏，夜晚卧室俯拍近景，年轻男子躺下闭眼前望向天花板，窗外风声，微弱月光，冷蓝色调，胶片颗粒"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "梦境海边，人影再次出现，风更大了，呼唤声清晰了一分。远景。",
+        "dialogue": "（远处画外音）……回来……",
+        "emotion": "牵引",
+        "duration": 6.0,
+        "image_prompt": "文艺片质感，9:16竖屏，梦境海边远景，风浪加大，模糊人影立于远处，海面翻涌，灰蓝雾气，胶片颗粒"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "年轻人朝人影奔去，画面在即将看清时再次泛白，他睁眼醒来。中景转特写。",
+        "dialogue": "",
+        "emotion": "不甘",
+        "duration": 8.0,
+        "image_prompt": "文艺片质感，9:16竖屏，梦境海边中景，年轻男子奔向模糊人影，画面泛白过曝转切睁眼特写，海风雾气，胶片颗粒"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 608,
+    "completion_tokens": 946,
+    "total_tokens": 1554,
+    "calls": 1
+  },
+  "elapsed_ms": 6052
+}

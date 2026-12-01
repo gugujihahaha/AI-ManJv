@@ -450,6 +450,23 @@ def summarize(rows: list[dict], *, label: str, variant: str, testset: dict,
             except Exception:
                 pass
 
+    stability: dict[str, dict] = {}
+    for row in rows:
+        case = stability.setdefault(row["sample_id"], {
+            "runs": 0, "passed": 0, "latencies_ms": [], "tokens": [], "statuses": [],
+        })
+        case["runs"] += 1
+        case["passed"] += 1 if row.get("task_ok") else 0
+        if row.get("latency_ms") is not None:
+            case["latencies_ms"].append(row["latency_ms"])
+        case["tokens"].append(row.get("total_tokens", 0))
+        case["statuses"].append(row.get("error_code") or row.get("result_status"))
+    for case in stability.values():
+        case["pass_rate"] = round(case["passed"] / case["runs"] * 100, 1) if case["runs"] else 0.0
+        case["avg_latency_ms"] = _mean([float(value) for value in case["latencies_ms"]])
+        case["max_latency_ms"] = round(max(case["latencies_ms"]), 1) if case["latencies_ms"] else 0.0
+        case["avg_tokens"] = int(round(statistics.mean(case["tokens"]))) if case["tokens"] else 0
+
     return {
         "label": label,
         "variant": variant_name or variant,
@@ -486,6 +503,7 @@ def summarize(rows: list[dict], *, label: str, variant: str, testset: dict,
         "failed_count": sum(1 for row in rows if row.get("result_status") == "failed"),
         "cancelled_count": sum(1 for row in rows if row.get("result_status") == "cancelled"),
         "quality_goals": testset.get("quality_goals", []),
+        "stability_by_case": stability,
     }
 
 

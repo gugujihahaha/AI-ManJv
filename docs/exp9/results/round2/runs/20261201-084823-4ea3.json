@@ -1,0 +1,151 @@
+{
+  "run_id": "20261201-084823-4ea3",
+  "created_at": "2026-12-01T08:48:31",
+  "sample_id": "d421f787",
+  "variant": "v4",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v4",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 6000,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 104,
+    "art_style": "写实都市",
+    "target_duration": 60
+  },
+  "story_text": "",
+  "story_preview": "凌晨四点，卖早点的陈姨发现门口蹲着一只湿透的小狗。她舀了一碗热豆浆放在地上，小狗喝完没有走，反而叼起她的围裙往巷子深处拽",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "scope_gate",
+      "elapsed_ms": 1065,
+      "usage": {
+        "prompt_tokens": 390,
+        "completion_tokens": 56,
+        "total_tokens": 446
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"verdict\":\"NARRATIVE\",\"reason\":\"文本包含明确人物（陈姨、小狗、少年）、连续动作和事件推进（发现小狗、喂豆浆、被拽至仓库、发现少年、拨打急救），可按时间顺序拆解为可拍摄镜头。\"}"
+    },
+    {
+      "attempt": 2,
+      "stage": "model_call",
+      "elapsed_ms": 6229,
+      "usage": {
+        "prompt_tokens": 654,
+        "completion_tokens": 830,
+        "total_tokens": 1484
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"凌晨四点的老巷，昏黄路灯下，早点摊的卷帘门半开。陈姨系着围裙，端着一盆水走出门，忽然停住脚步，低头看向台阶。\",\"dialogue\":\"\",\"emotion\":\"警觉\",\"duration\":7,\"image_prompt\":\"写实都市风格，凌晨老巷，昏黄路灯，早点摊卷帘门半开，中年妇女系围裙端水盆停在台阶上低头，地面潮湿反光，9:16竖屏构图，冷调环境光\"},{\"sequence\":2,\"scene_description\":\"台阶角落特写：一只浑身湿透的小狗蜷缩着，毛发滴水，抬头望向陈姨，眼神怯生生的。\",\"dialogue\":\"\",\"emotion\":\"怜惜\",\"duration\":6,\"image_prompt\":\"写实都市风格，特写一只湿透的小狗蜷缩在水泥台阶角落，毛发滴水，抬头望镜头，路灯暖光打在湿毛上，背景虚化，9:16竖屏构图\"},{\"sequence\":3,\"scene_description\":\"陈姨蹲下身，从锅里舀了一碗热豆浆，轻轻放在小狗面前的地上，热气在冷空气中升腾。\",\"dialogue\":\"陈姨：喝吧，暖暖身子。\",\"emotion\":\"温和\",\"duration\":8,\"image_prompt\":\"写实都市风格，中年妇女蹲在早点摊前舀热豆浆放地上，白气升腾，小狗在旁抬头，凌晨昏暗光线，暖色豆浆热气与冷蓝环境对比，9:16竖屏构图\"},{\"sequence\":4,\"scene_description\":\"小狗低头喝完豆浆，舔了舔嘴，忽然咬住陈姨垂下的围裙一角，用力往巷子深处拽。\",\"dialogue\":\"\",\"emotion\":\"急切\",\"duration\":7,\"image_prompt\":\"写实都市风格，湿透小狗咬住妇女围裙下摆往巷子深处拽，妇女惊讶低头，凌晨窄巷，路灯拉长影子，9:16竖屏构图，动态感\"},{\"sequence\":5,\"scene_description\":\"陈姨被拽着往前走，穿过幽暗的巷子，前方尽头透出一间旧仓库的昏黄灯光。\",\"dialogue\":\"陈姨：哎，你要带我去哪儿？\",\"emotion\":\"疑惑\",\"duration\":8,\"image_prompt\":\"写实都市风格，中年妇女被小狗牵引穿过幽暗窄巷，前方旧仓库透出昏黄灯光，两侧墙壁斑驳，9:16竖屏构图，纵深透视\"},{\"sequence\":6,\"scene_description\":\"仓库内，陈姨推门进去，看见一个少年蜷躺在旧纸板上，脸色通红，额头冒汗。\",\"dialogue\":\"\",\"emotion\":\"震惊\",\"duration\":8,\"image_prompt\":\"写实都市风格，旧仓库内，少年蜷躺在纸板上脸色通红额头冒汗，中年妇女推门而入，昏黄灯泡照明，杂物堆叠背景，9:16竖屏构图\"},{\"sequence\":7,\"scene_description\":\"陈姨快步蹲到少年身边，伸手探他的额头，随即掏出手机拨号，神情焦急。\",\"dialogue\":\"陈姨：喂，急救中心吗？这里有个孩子发高烧，地址是……\",\"emotion\":\"焦急\",\"duration\":9,\"image_prompt\":\"写实都市风格，中年妇女蹲在发烧少年旁一手探额头一手拿手机拨号，神情焦急，仓库昏黄灯光，小狗蹲在旁，9:16竖屏构图\"},{\"sequence\":8,\"scene_description\":\"仓库门口，陈姨守着少年，小狗安静趴在一旁。远处巷口隐约传来救护车的灯光闪烁。\",\"dialogue\":\"\",\"emotion\":\"释然\",\"duration\":7,\"image_prompt\":\"写实都市风格，仓库门口中年妇女守着少年，小狗趴在旁边，远处巷口救护车蓝红灯光闪烁映在墙上，凌晨微光，9:16竖屏构图\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "scope_gate": {
+      "verdict": "NARRATIVE",
+      "reason": "文本包含明确人物（陈姨、小狗、少年）、连续动作和事件推进（发现小狗、喂豆浆、被拽至仓库、发现少年、拨打急救），可按时间顺序拆解为可拍摄镜头。",
+      "elapsed_ms": 1065,
+      "usage": {
+        "prompt_tokens": 390,
+        "completion_tokens": 56,
+        "total_tokens": 446
+      }
+    },
+    "repairs": [],
+    "duration_adjusted": "",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "凌晨四点的老巷，昏黄路灯下，早点摊的卷帘门半开。陈姨系着围裙，端着一盆水走出门，忽然停住脚步，低头看向台阶。",
+        "dialogue": "",
+        "emotion": "警觉",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，凌晨老巷，昏黄路灯，早点摊卷帘门半开，中年妇女系围裙端水盆停在台阶上低头，地面潮湿反光，9:16竖屏构图，冷调环境光"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "台阶角落特写：一只浑身湿透的小狗蜷缩着，毛发滴水，抬头望向陈姨，眼神怯生生的。",
+        "dialogue": "",
+        "emotion": "怜惜",
+        "duration": 6.0,
+        "image_prompt": "写实都市风格，特写一只湿透的小狗蜷缩在水泥台阶角落，毛发滴水，抬头望镜头，路灯暖光打在湿毛上，背景虚化，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "陈姨蹲下身，从锅里舀了一碗热豆浆，轻轻放在小狗面前的地上，热气在冷空气中升腾。",
+        "dialogue": "陈姨：喝吧，暖暖身子。",
+        "emotion": "温和",
+        "duration": 8.0,
+        "image_prompt": "写实都市风格，中年妇女蹲在早点摊前舀热豆浆放地上，白气升腾，小狗在旁抬头，凌晨昏暗光线，暖色豆浆热气与冷蓝环境对比，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "小狗低头喝完豆浆，舔了舔嘴，忽然咬住陈姨垂下的围裙一角，用力往巷子深处拽。",
+        "dialogue": "",
+        "emotion": "急切",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，湿透小狗咬住妇女围裙下摆往巷子深处拽，妇女惊讶低头，凌晨窄巷，路灯拉长影子，9:16竖屏构图，动态感"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "陈姨被拽着往前走，穿过幽暗的巷子，前方尽头透出一间旧仓库的昏黄灯光。",
+        "dialogue": "陈姨：哎，你要带我去哪儿？",
+        "emotion": "疑惑",
+        "duration": 8.0,
+        "image_prompt": "写实都市风格，中年妇女被小狗牵引穿过幽暗窄巷，前方旧仓库透出昏黄灯光，两侧墙壁斑驳，9:16竖屏构图，纵深透视"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "仓库内，陈姨推门进去，看见一个少年蜷躺在旧纸板上，脸色通红，额头冒汗。",
+        "dialogue": "",
+        "emotion": "震惊",
+        "duration": 8.0,
+        "image_prompt": "写实都市风格，旧仓库内，少年蜷躺在纸板上脸色通红额头冒汗，中年妇女推门而入，昏黄灯泡照明，杂物堆叠背景，9:16竖屏构图"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "陈姨快步蹲到少年身边，伸手探他的额头，随即掏出手机拨号，神情焦急。",
+        "dialogue": "陈姨：喂，急救中心吗？这里有个孩子发高烧，地址是……",
+        "emotion": "焦急",
+        "duration": 9.0,
+        "image_prompt": "写实都市风格，中年妇女蹲在发烧少年旁一手探额头一手拿手机拨号，神情焦急，仓库昏黄灯光，小狗蹲在旁，9:16竖屏构图"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "仓库门口，陈姨守着少年，小狗安静趴在一旁。远处巷口隐约传来救护车的灯光闪烁。",
+        "dialogue": "",
+        "emotion": "释然",
+        "duration": 7.0,
+        "image_prompt": "写实都市风格，仓库门口中年妇女守着少年，小狗趴在旁边，远处巷口救护车蓝红灯光闪烁映在墙上，凌晨微光，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 1044,
+    "completion_tokens": 886,
+    "total_tokens": 1930,
+    "calls": 2
+  },
+  "elapsed_ms": 7295
+}

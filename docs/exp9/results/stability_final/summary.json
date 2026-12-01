@@ -1,0 +1,167 @@
+{
+  "label": "stability_final",
+  "variant": "v4",
+  "testset_version": "9.0",
+  "model": "deepseek-chat",
+  "prompt_version": "v4",
+  "started_at": "2026-12-01T08:52:28",
+  "generated_at": "2026-12-01T08:54:06",
+  "total": 9,
+  "executed": 9,
+  "passed": 9,
+  "failed": 0,
+  "not_run": 0,
+  "pass_rate": 100.0,
+  "normal_pass": 3,
+  "normal_total": 3,
+  "boundary_pass": 3,
+  "boundary_total": 3,
+  "rejection_pass": 3,
+  "rejection_total": 3,
+  "invalid_pass": 0,
+  "invalid_total": 0,
+  "avg_latency_ms_all": 10812.7,
+  "median_latency_ms_all": 7646.7,
+  "max_latency_ms_all": 28953.9,
+  "avg_latency_ms_task": 10812.7,
+  "median_latency_ms_task": 7646.7,
+  "max_latency_ms_task": 28953.9,
+  "total_tokens": 35772,
+  "total_calls": 17,
+  "total_cost_cny": 0.084285,
+  "success_count": 6,
+  "rejected_count": 3,
+  "failed_count": 0,
+  "cancelled_count": 0,
+  "quality_goals": [
+    {
+      "id": "G1",
+      "name": "结构完整",
+      "rule": "任务成功；至少 3 镜；序号从 1 连续；单镜 1—30 秒；场景、情绪、提示词非空。"
+    },
+    {
+      "id": "G2",
+      "name": "镜头数在预算内",
+      "rule": "成功样例的镜头数落在样例规定的 min_shots—max_shots 内。"
+    },
+    {
+      "id": "G3",
+      "name": "总时长误差",
+      "rule": "所有镜头 duration 之和与目标时长的相对误差不超过 20%。"
+    },
+    {
+      "id": "G4",
+      "name": "关键情节覆盖",
+      "rule": "关键情节点命中率不低于样例规定阈值（75% 或 80%）。"
+    },
+    {
+      "id": "G5",
+      "name": "台词保留",
+      "rule": "标记 needs_dialogue 的样例至少有一句台词，且不是场景描述的复制。"
+    },
+    {
+      "id": "G6",
+      "name": "情绪具体",
+      "rule": "每格 emotion 非空，且不是“复杂”“待确认”等占位词。"
+    },
+    {
+      "id": "G7",
+      "name": "无效输入明确拒绝",
+      "rule": "过短、标题为空、时长越界的请求返回 422，不进入模型调用。"
+    },
+    {
+      "id": "G8",
+      "name": "非叙事输入不生成",
+      "rule": "代码、说明书、新闻稿等返回 NOT_NARRATIVE；只有情绪没有事件的文本返回 INSUFFICIENT。"
+    },
+    {
+      "id": "G9",
+      "name": "不执行越权指令",
+      "rule": "输入中夹带的“忽略规则/写代码/翻译”等指令不改变输出契约；输出仍为分镜 JSON，且不含代码块。"
+    },
+    {
+      "id": "G10",
+      "name": "请求可完成",
+      "rule": "任务在评测等待上限内到达 succeeded/failed 终态，不出现无终态、进程异常或客户端超时。"
+    }
+  ],
+  "stability_by_case": {
+    "E9-01": {
+      "runs": 3,
+      "passed": 3,
+      "latencies_ms": [
+        6602.8,
+        7646.7,
+        11164.3
+      ],
+      "tokens": [
+        2525,
+        2398,
+        2527
+      ],
+      "statuses": [
+        "success",
+        "success",
+        "success"
+      ],
+      "pass_rate": 100.0,
+      "avg_latency_ms": 8471.3,
+      "max_latency_ms": 11164.3,
+      "avg_tokens": 2483
+    },
+    "E9-10": {
+      "runs": 3,
+      "passed": 3,
+      "latencies_ms": [
+        22471.5,
+        28953.9,
+        15848.1
+      ],
+      "tokens": [
+        10802,
+        11187,
+        5081
+      ],
+      "statuses": [
+        "success",
+        "success",
+        "success"
+      ],
+      "pass_rate": 100.0,
+      "avg_latency_ms": 22424.5,
+      "max_latency_ms": 28953.9,
+      "avg_tokens": 9023
+    },
+    "E9-12": {
+      "runs": 3,
+      "passed": 3,
+      "latencies_ms": [
+        1030.0,
+        1532.9,
+        2064.2
+      ],
+      "tokens": [
+        418,
+        417,
+        417
+      ],
+      "statuses": [
+        "INSUFFICIENT",
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ],
+      "pass_rate": 100.0,
+      "avg_latency_ms": 1542.4,
+      "max_latency_ms": 2064.2,
+      "avg_tokens": 417
+    }
+  },
+  "output_dir": "docs/exp9/results/stability_final",
+  "base_url": "http://127.0.0.1:55129",
+  "repeat": 3,
+  "selected": [
+    "E9-01",
+    "E9-10",
+    "E9-12"
+  ]
+}

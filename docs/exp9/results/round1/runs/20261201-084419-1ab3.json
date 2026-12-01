@@ -1,0 +1,135 @@
+{
+  "run_id": "20261201-084419-1ab3",
+  "created_at": "2026-12-01T08:44:25",
+  "sample_id": "13121275",
+  "variant": "v3",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v3",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 165,
+    "art_style": "热血体育",
+    "target_duration": 15
+  },
+  "story_text": "",
+  "story_preview": "拳台边的计时器跳到最后一分钟。汗水顺着陈野的下巴滴在帆布上，他听见自己的呼吸像一只破旧的风箱。对手从左侧逼近，拳头带着风",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "scope_gate",
+      "elapsed_ms": 1364,
+      "usage": {
+        "prompt_tokens": 428,
+        "completion_tokens": 52,
+        "total_tokens": 480
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"verdict\":\"NARRATIVE\",\"reason\":\"文本包含明确人物陈野、拳击比赛事件、对手逼近与出拳动作、以及白花和“回家”卡片引发的目标悬念，可按时间顺序拆解为可拍摄镜头。\"}"
+    },
+    {
+      "attempt": 2,
+      "stage": "model_call",
+      "elapsed_ms": 4930,
+      "usage": {
+        "prompt_tokens": 662,
+        "completion_tokens": 541,
+        "total_tokens": 1203
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"拳台边计时器特写，红色数字跳到最后一分钟，背景虚化出拳台帆布和汗水反光。\",\"dialogue\":\"\",\"emotion\":\"紧迫\",\"duration\":2,\"image_prompt\":\"热血体育漫画风格，特写拳台边计时器，红色数字显示最后一分钟，背景虚化拳台帆布与汗水反光，顶灯强光，9:16竖屏构图\"},{\"sequence\":2,\"scene_description\":\"中景，陈野站在拳台中央，汗水从下巴滴落帆布，胸口起伏，呼吸急促。\",\"dialogue\":\"\",\"emotion\":\"疲惫\",\"duration\":3,\"image_prompt\":\"热血体育漫画风格，年轻拳手陈野站在拳台中央，汗水从下巴滴落，胸口起伏，顶灯强光，9:16竖屏构图\"},{\"sequence\":3,\"scene_description\":\"对手从左侧逼近，拳头带风声横扫，陈野侧身低头，画面带速度线。\",\"dialogue\":\"\",\"emotion\":\"紧张\",\"duration\":3,\"image_prompt\":\"热血体育漫画风格，对手从左侧挥拳逼近，拳风速度线，陈野侧身低头闪避，拳台围绳背景，9:16竖屏构图\"},{\"sequence\":4,\"scene_description\":\"陈野发力一记直拳打在对手护具上，护具凹陷，汗水飞溅，近景。\",\"dialogue\":\"\",\"emotion\":\"爆发\",\"duration\":3,\"image_prompt\":\"热血体育漫画风格，陈野发力直拳击中对手护具，护具凹陷汗水飞溅，冲击线，近景，9:16竖屏构图\"},{\"sequence\":5,\"scene_description\":\"裁判哨声响起，台下观众站起鼓掌，陈野摘下护齿，抬头望向观众席最后一排。\",\"dialogue\":\"\",\"emotion\":\"释然\",\"duration\":2,\"image_prompt\":\"热血体育漫画风格，裁判吹哨，台下观众站起鼓掌，陈野摘下护齿抬头望向观众席，拳台灯光，9:16竖屏构图\"},{\"sequence\":6,\"scene_description\":\"观众席最后一排空座上放着一束白花，花上夹着卡片，卡片特写只有两个字：回家。\",\"dialogue\":\"回家\",\"emotion\":\"动容\",\"duration\":2,\"image_prompt\":\"热血体育漫画风格，观众席最后一排空座上放一束白花，花上夹着卡片，卡片特写写着回家二字，暖色顶光，9:16竖屏构图\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "scope_gate": {
+      "verdict": "NARRATIVE",
+      "reason": "文本包含明确人物陈野、拳击比赛事件、对手逼近与出拳动作、以及白花和“回家”卡片引发的目标悬念，可按时间顺序拆解为可拍摄镜头。",
+      "elapsed_ms": 1364,
+      "usage": {
+        "prompt_tokens": 428,
+        "completion_tokens": 52,
+        "total_tokens": 480
+      }
+    },
+    "repairs": [],
+    "duration_adjusted": "",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "拳台边计时器特写，红色数字跳到最后一分钟，背景虚化出拳台帆布和汗水反光。",
+        "dialogue": "",
+        "emotion": "紧迫",
+        "duration": 2.0,
+        "image_prompt": "热血体育漫画风格，特写拳台边计时器，红色数字显示最后一分钟，背景虚化拳台帆布与汗水反光，顶灯强光，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "中景，陈野站在拳台中央，汗水从下巴滴落帆布，胸口起伏，呼吸急促。",
+        "dialogue": "",
+        "emotion": "疲惫",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风格，年轻拳手陈野站在拳台中央，汗水从下巴滴落，胸口起伏，顶灯强光，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "对手从左侧逼近，拳头带风声横扫，陈野侧身低头，画面带速度线。",
+        "dialogue": "",
+        "emotion": "紧张",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风格，对手从左侧挥拳逼近，拳风速度线，陈野侧身低头闪避，拳台围绳背景，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "陈野发力一记直拳打在对手护具上，护具凹陷，汗水飞溅，近景。",
+        "dialogue": "",
+        "emotion": "爆发",
+        "duration": 3.0,
+        "image_prompt": "热血体育漫画风格，陈野发力直拳击中对手护具，护具凹陷汗水飞溅，冲击线，近景，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "裁判哨声响起，台下观众站起鼓掌，陈野摘下护齿，抬头望向观众席最后一排。",
+        "dialogue": "",
+        "emotion": "释然",
+        "duration": 2.0,
+        "image_prompt": "热血体育漫画风格，裁判吹哨，台下观众站起鼓掌，陈野摘下护齿抬头望向观众席，拳台灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "观众席最后一排空座上放着一束白花，花上夹着卡片，卡片特写只有两个字：回家。",
+        "dialogue": "回家",
+        "emotion": "动容",
+        "duration": 2.0,
+        "image_prompt": "热血体育漫画风格，观众席最后一排空座上放一束白花，花上夹着卡片，卡片特写写着回家二字，暖色顶光，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 1090,
+    "completion_tokens": 593,
+    "total_tokens": 1683,
+    "calls": 2
+  },
+  "elapsed_ms": 6295
+}

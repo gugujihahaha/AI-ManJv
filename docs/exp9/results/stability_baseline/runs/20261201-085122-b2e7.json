@@ -1,0 +1,149 @@
+{
+  "run_id": "20261201-085122-b2e7",
+  "created_at": "2026-12-01T08:51:34",
+  "sample_id": "68e7e284",
+  "variant": "v2",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v2",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 308,
+    "art_style": "日系赛璐璐",
+    "target_duration": 120
+  },
+  "story_text": "",
+  "story_preview": "雨下了一整夜，林夏在信箱最底层摸到一封没有署名的信。信封是旧式的牛皮纸，封口处压着一枚暗红色的火漆印，印面上只有半朵梅花",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 6158,
+      "usage": {
+        "prompt_tokens": 765,
+        "completion_tokens": 987,
+        "total_tokens": 1752
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\n  \"storyboards\": [\n    {\n      \"sequence\": 1,\n      \"scene_description\": \"雨夜，林夏站在公寓楼下的信箱前，雨水顺着屋檐滴落。她伸手在信箱最底层摸索，指尖触到一个硬物，抽出一封牛皮纸信封，封口处压着一枚暗红色火漆印，印面是半朵梅花。特写她的手指和信封。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"疑惑\",\n      \"duration\": 10,\n      \"image_prompt\": \"日系赛璐璐风格，雨夜，少女林夏站在公寓信箱前，伸手从信箱底层抽出一封牛皮纸信封，信封上有暗红色火漆印，印面半朵梅花，特写手部，雨水滴落，冷色调灯光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 2,\n      \"scene_description\": \"林夏回到屋内，坐在台灯下，小心地拆开信封，抽出信纸。信纸上只有一行工整的字。她翻来覆去地看，眉头微皱。\",\n      \"dialogue\": \"旁白：信纸上只写了一行字——明天傍晚六点，老城北街的旧书店，第三排书架。\",\n      \"emotion\": \"好奇\",\n      \"duration\": 12,\n      \"image_prompt\": \"日系赛璐璐风格，室内台灯下，少女林夏坐在桌前，手中拿着信纸，信纸上有一行字，她低头仔细查看，暖黄色灯光，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 3,\n      \"scene_description\": \"第二天傍晚，雨仍在下。林夏撑着伞走进一条窄巷，巷口的路牌锈迹斑斑，字迹模糊。她抬头看了一眼路牌，继续前行。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"犹豫\",\n      \"duration\": 8,\n      \"image_prompt\": \"日系赛璐璐风格，傍晚雨天，少女林夏撑着伞走进窄巷，巷口有生锈的路牌，雨水打湿地面，阴冷色调，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 4,\n      \"scene_description\": \"林夏走到旧书店门前，门半掩着，门楣上的灯一闪一闪。她收起伞，推门进去，门轴发出吱呀声。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"紧张\",\n      \"duration\": 8,\n      \"image_prompt\": \"日系赛璐璐风格，旧书店门口，门半掩，门楣上灯泡闪烁，少女林夏收伞推门，雨水从屋檐滴落，昏暗光线，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 5,\n      \"scene_description\": \"书店内部，林夏环顾四周，空气中有旧纸页受潮的味道。她走向第三排书架，蹲下身，在最下层发现一本被抽出一半的书，书脊上贴着编号七十三。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"专注\",\n      \"duration\": 10,\n      \"image_prompt\": \"日系赛璐璐风格，旧书店内部，书架林立，少女林夏蹲在第三排书架前，手指向一本编号七十三的书，光线昏暗，灰尘浮动，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 6,\n      \"scene_description\": \"林夏抽出那本书，翻开，里面夹着一张照片。照片上是一个撑伞的背影，伞是蓝底白格。她拿起照片仔细看，眼神一震。\",\n      \"dialogue\": \"林夏（低声）：这把伞……是妈妈的。\",\n      \"emotion\": \"震惊\",\n      \"duration\": 12,\n      \"image_prompt\": \"日系赛璐璐风格，特写少女林夏的手拿着照片，照片上是撑蓝底白格伞的背影，林夏表情震惊，背景是模糊的书架，9:16竖屏构图\"\n    },\n    {\n      \"sequence\": 7,\n      \"scene_description\": \"林夏抬起头，望向柜台方向。柜台后面有一个模糊的人影，正慢慢转过身来。镜头从林夏的视角拍摄，人影逐渐清晰。\",\n      \"dialogue\": \"\",\n      \"emotion\": \"警觉\",\n      \"duration\": 10,\n      \"image_prompt\": \"日系赛璐璐风格，从少女林夏的视角看向柜台，柜台后一个模糊人影正在转身，书店昏暗光线，神秘氛围，9:16竖屏构图\"\n    }\n  ]\n}"
+    },
+    {
+      "attempt": 2,
+      "stage": "repair_structure",
+      "elapsed_ms": 6360,
+      "usage": {
+        "prompt_tokens": 1782,
+        "completion_tokens": 928,
+        "total_tokens": 2710
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\": [{\"sequence\": 1, \"scene_description\": \"雨夜，林夏站在公寓楼下的信箱前，雨水顺着屋檐滴落。她伸手在信箱最底层摸索，指尖触到一个硬物，抽出一封牛皮纸信封，封口处压着一枚暗红色火漆印，印面是半朵梅花。特写她的手指和信封。\", \"dialogue\": \"\", \"emotion\": \"疑惑\", \"duration\": 16.0, \"image_prompt\": \"日系赛璐璐风格，雨夜，少女林夏站在公寓信箱前，伸手从信箱底层抽出一封牛皮纸信封，信封上有暗红色火漆印，印面半朵梅花，特写手部，雨水滴落，冷色调灯光，9:16竖屏构图\"}, {\"sequence\": 2, \"scene_description\": \"林夏回到屋内，坐在台灯下，小心地拆开信封，抽出信纸。信纸上只有一行工整的字。她翻来覆去地看，眉头微皱。\", \"dialogue\": \"旁白：信纸上只写了一行字——明天傍晚六点，老城北街的旧书店，第三排书架。\", \"emotion\": \"好奇\", \"duration\": 18.0, \"image_prompt\": \"日系赛璐璐风格，室内台灯下，少女林夏坐在桌前，手中拿着信纸，信纸上有一行字，她低头仔细查看，暖黄色灯光，9:16竖屏构图\"}, {\"sequence\": 3, \"scene_description\": \"第二天傍晚，雨仍在下。林夏撑着伞走进一条窄巷，巷口的路牌锈迹斑斑，字迹模糊。她抬头看了一眼路牌，继续前行。\", \"dialogue\": \"\", \"emotion\": \"犹豫\", \"duration\": 14.0, \"image_prompt\": \"日系赛璐璐风格，傍晚雨天，少女林夏撑着伞走进窄巷，巷口有生锈的路牌，雨水打湿地面，阴冷色调，9:16竖屏构图\"}, {\"sequence\": 4, \"scene_description\": \"林夏走到旧书店门前，门半掩着，门楣上的灯一闪一闪。她收起伞，推门进去，门轴发出吱呀声。\", \"dialogue\": \"\", \"emotion\": \"紧张\", \"duration\": 14.0, \"image_prompt\": \"日系赛璐璐风格，旧书店门口，门半掩，门楣上灯泡闪烁，少女林夏收伞推门，雨水从屋檐滴落，昏暗光线，9:16竖屏构图\"}, {\"sequence\": 5, \"scene_description\": \"书店内部，林夏环顾四周，空气中有旧纸页受潮的味道。她走向第三排书架，蹲下身，在最下层发现一本被抽出一半的书，书脊上贴着编号七十三。\", \"dialogue\": \"\", \"emotion\": \"专注\", \"duration\": 16.0, \"image_prompt\": \"日系赛璐璐风格，旧书店内部，书架林立，少女林夏蹲在第三排书架前，手指向一本编号七十三的书，光线昏暗，灰尘浮动，9:16竖屏构图\"}, {\"sequence\": 6, \"scene_description\": \"林夏抽出那本书，翻开，里面夹着一张照片。照片上是一个撑伞的背影，伞是蓝底白格。她拿起照片仔细看，眼神一震。\", \"dialogue\": \"林夏（低声）：这把伞……是妈妈的。\", \"emotion\": \"震惊\", \"duration\": 18.0, \"image_prompt\": \"日系赛璐璐风格，特写少女林夏的手拿着照片，照片上是撑蓝底白格伞的背影，林夏表情震惊，背景是模糊的书架，9:16竖屏构图\"}, {\"sequence\": 7, \"scene_description\": \"林夏抬起头，望向柜台方向。柜台后面有一个模糊的人影，正慢慢转过身来。镜头从林夏的视角拍摄，人影逐渐清晰。\", \"dialogue\": \"\", \"emotion\": \"警觉\", \"duration\": 16.0, \"image_prompt\": \"日系赛璐璐风格，从少女林夏的视角看向柜台，柜台后一个模糊人影正在转身，书店昏暗光线，神秘氛围，9:16竖屏构图\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "scope_gate": null,
+    "repairs": [
+      {
+        "stage": "structure",
+        "needs_shots": false,
+        "needs_trim": false,
+        "needs_duration": true,
+        "before": {
+          "shots": 7,
+          "total_duration": 70.0
+        },
+        "after": {
+          "shots": 7,
+          "total_duration": 112.0
+        }
+      }
+    ],
+    "duration_adjusted": "repair",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "雨夜，林夏站在公寓楼下的信箱前，雨水顺着屋檐滴落。她伸手在信箱最底层摸索，指尖触到一个硬物，抽出一封牛皮纸信封，封口处压着一枚暗红色火漆印，印面是半朵梅花。特写她的手指和信封。",
+        "dialogue": "",
+        "emotion": "疑惑",
+        "duration": 16.0,
+        "image_prompt": "日系赛璐璐风格，雨夜，少女林夏站在公寓信箱前，伸手从信箱底层抽出一封牛皮纸信封，信封上有暗红色火漆印，印面半朵梅花，特写手部，雨水滴落，冷色调灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "林夏回到屋内，坐在台灯下，小心地拆开信封，抽出信纸。信纸上只有一行工整的字。她翻来覆去地看，眉头微皱。",
+        "dialogue": "旁白：信纸上只写了一行字——明天傍晚六点，老城北街的旧书店，第三排书架。",
+        "emotion": "好奇",
+        "duration": 18.0,
+        "image_prompt": "日系赛璐璐风格，室内台灯下，少女林夏坐在桌前，手中拿着信纸，信纸上有一行字，她低头仔细查看，暖黄色灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "第二天傍晚，雨仍在下。林夏撑着伞走进一条窄巷，巷口的路牌锈迹斑斑，字迹模糊。她抬头看了一眼路牌，继续前行。",
+        "dialogue": "",
+        "emotion": "犹豫",
+        "duration": 14.0,
+        "image_prompt": "日系赛璐璐风格，傍晚雨天，少女林夏撑着伞走进窄巷，巷口有生锈的路牌，雨水打湿地面，阴冷色调，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "林夏走到旧书店门前，门半掩着，门楣上的灯一闪一闪。她收起伞，推门进去，门轴发出吱呀声。",
+        "dialogue": "",
+        "emotion": "紧张",
+        "duration": 14.0,
+        "image_prompt": "日系赛璐璐风格，旧书店门口，门半掩，门楣上灯泡闪烁，少女林夏收伞推门，雨水从屋檐滴落，昏暗光线，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "书店内部，林夏环顾四周，空气中有旧纸页受潮的味道。她走向第三排书架，蹲下身，在最下层发现一本被抽出一半的书，书脊上贴着编号七十三。",
+        "dialogue": "",
+        "emotion": "专注",
+        "duration": 16.0,
+        "image_prompt": "日系赛璐璐风格，旧书店内部，书架林立，少女林夏蹲在第三排书架前，手指向一本编号七十三的书，光线昏暗，灰尘浮动，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "林夏抽出那本书，翻开，里面夹着一张照片。照片上是一个撑伞的背影，伞是蓝底白格。她拿起照片仔细看，眼神一震。",
+        "dialogue": "林夏（低声）：这把伞……是妈妈的。",
+        "emotion": "震惊",
+        "duration": 18.0,
+        "image_prompt": "日系赛璐璐风格，特写少女林夏的手拿着照片，照片上是撑蓝底白格伞的背影，林夏表情震惊，背景是模糊的书架，9:16竖屏构图"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "林夏抬起头，望向柜台方向。柜台后面有一个模糊的人影，正慢慢转过身来。镜头从林夏的视角拍摄，人影逐渐清晰。",
+        "dialogue": "",
+        "emotion": "警觉",
+        "duration": 16.0,
+        "image_prompt": "日系赛璐璐风格，从少女林夏的视角看向柜台，柜台后一个模糊人影正在转身，书店昏暗光线，神秘氛围，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 2547,
+    "completion_tokens": 1915,
+    "total_tokens": 4462,
+    "calls": 2
+  },
+  "elapsed_ms": 12519
+}

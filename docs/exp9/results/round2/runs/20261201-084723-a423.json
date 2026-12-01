@@ -1,0 +1,196 @@
+{
+  "run_id": "20261201-084723-a423",
+  "created_at": "2026-12-01T08:47:31",
+  "sample_id": "b9e768d9",
+  "variant": "v4",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v4",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 6000,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 309,
+    "art_style": "古风水墨",
+    "target_duration": 120
+  },
+  "story_text": "",
+  "story_preview": "上元灯市，沈砚在桥头摆摊卖灯。他扎的兔子灯最受欢迎，竹篾细，糊纸薄，点起来像一团会走路的月光。\n\n收摊前，一个穿青布衫的",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "scope_gate",
+      "elapsed_ms": 697,
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 53,
+        "total_tokens": 595
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"verdict\":\"NARRATIVE\",\"reason\":\"文本包含沈砚、小女孩等可辨认人物，有赠灯、挂灯、灯被送回、桥下赴约等具体事件和悬念冲突，可按时间顺序拆成可拍摄镜头。\"}"
+    },
+    {
+      "attempt": 2,
+      "stage": "model_call",
+      "elapsed_ms": 7308,
+      "usage": {
+        "prompt_tokens": 806,
+        "completion_tokens": 1240,
+        "total_tokens": 2046
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"上元灯市夜景，全景。河两岸挂满红灯笼，人群熙攘，沈砚在桥头摆摊，摊上挂满各式花灯，兔子灯最显眼。\",\"dialogue\":\"\",\"emotion\":\"热闹\",\"duration\":8,\"image_prompt\":\"古风水墨画风，上元灯市夜景，全景，河两岸红灯笼高挂，人群熙攘，桥头小摊挂满花灯，兔子灯最显眼，暖黄灯光映照，9:16竖屏构图\"},{\"sequence\":2,\"scene_description\":\"特写兔子灯，竹篾细密，糊纸薄透，烛光从内部透出，像一团会走路的月光。沈砚的手正在调整灯内烛火。\",\"dialogue\":\"\",\"emotion\":\"温暖\",\"duration\":6,\"image_prompt\":\"古风水墨画风，特写，兔子花灯，竹篾细密糊纸薄透，烛光透出如月光，一只手轻调烛火，暖光晕染，9:16竖屏构图\"},{\"sequence\":3,\"scene_description\":\"中景，收摊前，一个穿青布衫的小女孩站在摊前，盯着最后一盏莲花灯。她摸了摸袖口，掏出三枚铜钱，又默默放回去。\",\"dialogue\":\"\",\"emotion\":\"犹豫\",\"duration\":9,\"image_prompt\":\"古风水墨画风，中景，青布衫小女孩站在花灯摊前，盯着莲花灯，手捏三枚铜钱又放回袖口，灯市背景虚化，暖光，9:16竖屏构图\"},{\"sequence\":4,\"scene_description\":\"近景，沈砚俯身问小女孩，小女孩低头摇头，轻声说话。\",\"dialogue\":\"沈砚：是不是想买灯？小女孩：阿娘病了，想借灯照一照回家的路。\",\"emotion\":\"怜惜\",\"duration\":10,\"image_prompt\":\"古风水墨画风，近景，摊主俯身询问小女孩，女孩低头摇头，莲花灯在旁，暖黄灯光，9:16竖屏构图\"},{\"sequence\":5,\"scene_description\":\"中景，沈砚把莲花灯递给小女孩，女孩抬头接过，沈砚手指向河岸方向交代事情。\",\"dialogue\":\"沈砚：灯不要钱，但要帮我做一件事——沿着河岸走到第三座石桥，把灯挂在桥头的老槐树上。\",\"emotion\":\"郑重\",\"duration\":11,\"image_prompt\":\"古风水墨画风，中景，摊主将莲花灯递给小女孩，手指向河岸方向，灯市暖光，9:16竖屏构图\"},{\"sequence\":6,\"scene_description\":\"全景，小女孩点头，提着莲花灯跑进人群，灯影在人群中晃动远去。\",\"dialogue\":\"\",\"emotion\":\"轻快\",\"duration\":7,\"image_prompt\":\"古风水墨画风，全景，小女孩提着莲花灯跑进灯市人群，灯影晃动，夜色暖光，9:16竖屏构图\"},{\"sequence\":7,\"scene_description\":\"第二天清晨，中景，沈砚在摊位前发现那盏莲花灯又回来了，灯罩上多了一行炭笔小字。他拿起灯细看。\",\"dialogue\":\"\",\"emotion\":\"惊讶\",\"duration\":9,\"image_prompt\":\"古风水墨画风，清晨，中景，摊主在摊位前拿起莲花灯，灯罩上有炭笔小字，晨光清冷，9:16竖屏构图\"},{\"sequence\":8,\"scene_description\":\"特写，灯罩上的炭笔小字清晰可见：“桥下有人等了你三年。”\",\"dialogue\":\"旁白：桥下有人等了你三年。\",\"emotion\":\"震动\",\"duration\":6,\"image_prompt\":\"古风水墨画风，特写，莲花灯罩上炭笔小字，字迹清晰，晨光微冷，9:16竖屏构图\"},{\"sequence\":9,\"scene_description\":\"近景，沈砚愣在原地，手捧莲花灯，眼神失焦，回忆画面淡入：三年前河对岸救起一个落水姑娘。\",\"dialogue\":\"旁白：三年前，他在河对岸救过一个落水的姑娘，后来再没见过。\",\"emotion\":\"恍惚\",\"duration\":12,\"image_prompt\":\"古风水墨画风，近景，男子手捧莲花灯愣神，眼神失焦，背景淡入三年前救落水女子的回忆画面，水墨晕染，9:16竖屏构图\"},{\"sequence\":10,\"scene_description\":\"夜景，全景，沈砚提着莲花灯沿河岸走向第三座石桥，桥头老槐树在月光下。\",\"dialogue\":\"\",\"emotion\":\"急切\",\"duration\":9,\"image_prompt\":\"古风水墨画风，夜景，全景，男子提莲花灯沿河岸走向石桥，桥头老槐树，月光清冷，9:16竖屏构图\"},{\"sequence\":11,\"scene_description\":\"全景，第三座石桥下，一个撑油纸伞的人静静站着，灯影映在水面。\",\"dialogue\":\"\",\"emotion\":\"期待\",\"duration\":8,\"image_prompt\":\"古风水墨画风，全景，石桥下撑油纸伞的人静静站立，水面倒映灯影，月光朦胧，9:16竖屏构图\"},{\"sequence\":12,\"scene_description\":\"中景，沈砚提灯走近，伞下的人缓缓抬头，两人隔着几步相望，莲花灯的光照亮彼此。\",\"dialogue\":\"\",\"emotion\":\"释然\",\"duration\":10,\"image_prompt\":\"古风水墨画风，中景，男子提莲花灯走近，伞下人缓缓抬头，两人隔步相望，灯光映照，夜色温柔，9:16竖屏构图\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "scope_gate": {
+      "verdict": "NARRATIVE",
+      "reason": "文本包含沈砚、小女孩等可辨认人物，有赠灯、挂灯、灯被送回、桥下赴约等具体事件和悬念冲突，可按时间顺序拆成可拍摄镜头。",
+      "elapsed_ms": 697,
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 53,
+        "total_tokens": 595
+      }
+    },
+    "repairs": [
+      {
+        "stage": "duration_rescale",
+        "reason": "只有总时长偏差，直接按比例缩放，跳过模型修正",
+        "before": {
+          "shots": 12,
+          "total_duration": 105.0
+        },
+        "after": {
+          "shots": 12,
+          "total_duration": 120.0
+        }
+      }
+    ],
+    "duration_adjusted": "rescale",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "上元灯市夜景，全景。河两岸挂满红灯笼，人群熙攘，沈砚在桥头摆摊，摊上挂满各式花灯，兔子灯最显眼。",
+        "dialogue": "",
+        "emotion": "热闹",
+        "duration": 9.1,
+        "image_prompt": "古风水墨画风，上元灯市夜景，全景，河两岸红灯笼高挂，人群熙攘，桥头小摊挂满花灯，兔子灯最显眼，暖黄灯光映照，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "特写兔子灯，竹篾细密，糊纸薄透，烛光从内部透出，像一团会走路的月光。沈砚的手正在调整灯内烛火。",
+        "dialogue": "",
+        "emotion": "温暖",
+        "duration": 6.9,
+        "image_prompt": "古风水墨画风，特写，兔子花灯，竹篾细密糊纸薄透，烛光透出如月光，一只手轻调烛火，暖光晕染，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "中景，收摊前，一个穿青布衫的小女孩站在摊前，盯着最后一盏莲花灯。她摸了摸袖口，掏出三枚铜钱，又默默放回去。",
+        "dialogue": "",
+        "emotion": "犹豫",
+        "duration": 10.3,
+        "image_prompt": "古风水墨画风，中景，青布衫小女孩站在花灯摊前，盯着莲花灯，手捏三枚铜钱又放回袖口，灯市背景虚化，暖光，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "近景，沈砚俯身问小女孩，小女孩低头摇头，轻声说话。",
+        "dialogue": "沈砚：是不是想买灯？小女孩：阿娘病了，想借灯照一照回家的路。",
+        "emotion": "怜惜",
+        "duration": 11.4,
+        "image_prompt": "古风水墨画风，近景，摊主俯身询问小女孩，女孩低头摇头，莲花灯在旁，暖黄灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "中景，沈砚把莲花灯递给小女孩，女孩抬头接过，沈砚手指向河岸方向交代事情。",
+        "dialogue": "沈砚：灯不要钱，但要帮我做一件事——沿着河岸走到第三座石桥，把灯挂在桥头的老槐树上。",
+        "emotion": "郑重",
+        "duration": 12.6,
+        "image_prompt": "古风水墨画风，中景，摊主将莲花灯递给小女孩，手指向河岸方向，灯市暖光，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "全景，小女孩点头，提着莲花灯跑进人群，灯影在人群中晃动远去。",
+        "dialogue": "",
+        "emotion": "轻快",
+        "duration": 8.0,
+        "image_prompt": "古风水墨画风，全景，小女孩提着莲花灯跑进灯市人群，灯影晃动，夜色暖光，9:16竖屏构图"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "第二天清晨，中景，沈砚在摊位前发现那盏莲花灯又回来了，灯罩上多了一行炭笔小字。他拿起灯细看。",
+        "dialogue": "",
+        "emotion": "惊讶",
+        "duration": 10.3,
+        "image_prompt": "古风水墨画风，清晨，中景，摊主在摊位前拿起莲花灯，灯罩上有炭笔小字，晨光清冷，9:16竖屏构图"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "特写，灯罩上的炭笔小字清晰可见：“桥下有人等了你三年。”",
+        "dialogue": "旁白：桥下有人等了你三年。",
+        "emotion": "震动",
+        "duration": 6.9,
+        "image_prompt": "古风水墨画风，特写，莲花灯罩上炭笔小字，字迹清晰，晨光微冷，9:16竖屏构图"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "近景，沈砚愣在原地，手捧莲花灯，眼神失焦，回忆画面淡入：三年前河对岸救起一个落水姑娘。",
+        "dialogue": "旁白：三年前，他在河对岸救过一个落水的姑娘，后来再没见过。",
+        "emotion": "恍惚",
+        "duration": 13.7,
+        "image_prompt": "古风水墨画风，近景，男子手捧莲花灯愣神，眼神失焦，背景淡入三年前救落水女子的回忆画面，水墨晕染，9:16竖屏构图"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "夜景，全景，沈砚提着莲花灯沿河岸走向第三座石桥，桥头老槐树在月光下。",
+        "dialogue": "",
+        "emotion": "急切",
+        "duration": 10.3,
+        "image_prompt": "古风水墨画风，夜景，全景，男子提莲花灯沿河岸走向石桥，桥头老槐树，月光清冷，9:16竖屏构图"
+      },
+      {
+        "sequence": 11,
+        "scene_description": "全景，第三座石桥下，一个撑油纸伞的人静静站着，灯影映在水面。",
+        "dialogue": "",
+        "emotion": "期待",
+        "duration": 9.1,
+        "image_prompt": "古风水墨画风，全景，石桥下撑油纸伞的人静静站立，水面倒映灯影，月光朦胧，9:16竖屏构图"
+      },
+      {
+        "sequence": 12,
+        "scene_description": "中景，沈砚提灯走近，伞下的人缓缓抬头，两人隔着几步相望，莲花灯的光照亮彼此。",
+        "dialogue": "",
+        "emotion": "释然",
+        "duration": 11.4,
+        "image_prompt": "古风水墨画风，中景，男子提莲花灯走近，伞下人缓缓抬头，两人隔步相望，灯光映照，夜色温柔，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 1348,
+    "completion_tokens": 1293,
+    "total_tokens": 2641,
+    "calls": 2
+  },
+  "elapsed_ms": 8006
+}

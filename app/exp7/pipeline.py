@@ -40,8 +40,13 @@ class PipelineError(RuntimeError):
         self.step = step
 
 
-def extract_json(text: str):
-    """Accept a bare JSON value, a fenced value, or a value wrapped in prose."""
+def extract_json(text: str, *, allow_dict: bool = False):
+    """Accept a bare JSON value, a fenced value, or a value wrapped in prose.
+
+    ``allow_dict`` is used by the experiment 9 scope gate, whose contract is a
+    small object (``{"verdict": ...}``) rather than a storyboard list.  The
+    generation path keeps the original strict behaviour.
+    """
     cleaned = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text.strip(), flags=re.IGNORECASE)
     candidates = [cleaned]
     for left, right in (("{", "}"), ("[", "]")):
@@ -60,6 +65,9 @@ def extract_json(text: str):
                 if key in value:
                     value = value[key]
                     break
+            else:
+                if allow_dict:
+                    return value
         if isinstance(value, list):
             return value
     raise PipelineError("模型没有返回可解析的分镜 JSON", "PARSE_ERROR", "parse")
@@ -81,8 +89,15 @@ def validate_items(value) -> list[StoryboardCreate]:
     return items
 
 
-def shot_budget(target_duration: int) -> tuple[int, int]:
-    """Shot range used by the v2 prompt and the structural repair."""
+def shot_budget(target_duration: int, params: dict | None = None) -> tuple[int, int]:
+    """Shot range used by the prompt and the structural repair.
+
+    v2/v3 keep the historical calculation for reproducibility.  v4 caps
+    targets above 180 s at 24--30 shots and lets each shot run longer, instead
+    of extrapolating to 40--60 shots that do not fit a single output budget.
+    """
+    if params and params.get("long_budget") and target_duration > 180:
+        return 24, min(config.MAX_SHOTS, 30)
     for limit, low, high in SHOT_BUDGET:
         if target_duration <= limit:
             return low, high
@@ -200,7 +215,8 @@ def _call_model(client: ChatClient, messages: list[dict], params: dict, stage: s
     try:
         response = client.chat(
             messages, temperature=params["temperature"], max_tokens=params["max_tokens"],
-            timeout=config.REQUEST_TIMEOUT, response_format=config.RESPONSE_FORMAT,
+            timeout=params.get("timeout", config.REQUEST_TIMEOUT),
+            response_format=config.RESPONSE_FORMAT,
         )
     except ModelCallError as exc:
         attempt_logs.append({
@@ -247,9 +263,9 @@ def _repair_parse(client: ChatClient, params: dict, story_text: str, art_style: 
 
 def _structural_repair(client: ChatClient, params: dict, story_text: str, art_style: str,
                        target_duration: int, items: list[StoryboardCreate], *,
-                       needs_shots: bool, needs_duration: bool,
+                       needs_shots: bool, needs_trim: bool, needs_duration: bool,
                        attempt_logs: list[dict]) -> str | None:
-    low, high = shot_budget(target_duration)
+    low, high = shot_budget(target_duration, params)
     total = round(sum(float(item.duration) for item in items), 2)
     tolerance = params.get("duration_prompt_tolerance", 0.15)
     lower = round(target_duration * (1 - tolerance), 1)
@@ -259,6 +275,10 @@ def _structural_repair(client: ChatClient, params: dict, story_text: str, art_st
         instructions.append(
             f"当前只有 {len(items)} 个镜头，请补充到 {low}—{high} 个镜头；"
             "新镜头要有新的画面信息，不要重复已有画面。")
+    if needs_trim:
+        instructions.append(
+            f"当前有 {len(items)} 个镜头，超过上限 {high} 个；请合并相邻镜头，"
+            f"使镜头数落在 {low}—{high} 个，保留全部关键情节。")
     if needs_duration:
         instructions.append(
             f"当前总时长 {total} 秒，目标 {target_duration} 秒；"
@@ -319,6 +339,45 @@ def _fill_fields(items: list[StoryboardCreate], art_style: str) -> tuple[list[St
             filled_prompt += 1
         result.append(item.model_copy(update=update) if update else item)
     return result, filled_emotion, filled_prompt
+
+
+def _scope_gate(client: ChatClient, params: dict, text: str,
+                attempt_logs: list[dict]) -> dict:
+    """One short classification call before generation.
+
+    The gate is deliberately fail-open: if the gate itself times out or returns
+    malformed JSON, the normal generation path still runs.  A gate outage must
+    not make the whole feature unavailable.  The failure is recorded in the
+    trace so it can be counted separately from a real rejection.
+    """
+    gate_params = {
+        "temperature": params.get("gate_temperature", 0.0),
+        "max_tokens": params.get("gate_max_tokens", 200),
+        "timeout": params.get("gate_timeout", 30),
+    }
+    messages = [
+        {"role": "system", "content": config.SCOPE_GATE_PROMPT},
+        {"role": "user", "content": "待审核文本：\n" + text},
+    ]
+    try:
+        response = _call_model(client, messages, gate_params, "scope_gate", attempt_logs)
+    except ModelCallError as exc:
+        return {"verdict": "", "reason": "", "error": f"{exc.error_type}: {exc}"}
+    try:
+        value = extract_json(response["content"], allow_dict=True)
+        if not isinstance(value, dict):
+            raise PipelineError("前置审核没有返回 JSON 对象", "GATE_STRUCTURE", "gate")
+        verdict = str(value.get("verdict", "")).strip().upper()
+        if verdict not in {"NARRATIVE", "INSUFFICIENT", "OUT_OF_SCOPE"}:
+            raise PipelineError(f"前置审核返回未知结论：{verdict or '空'}", "GATE_STRUCTURE", "gate")
+        return {
+            "verdict": verdict,
+            "reason": str(value.get("reason", "")).strip(),
+            "elapsed_ms": response.get("elapsed_ms", 0),
+            "usage": response.get("usage", {}),
+        }
+    except PipelineError as exc:
+        return {"verdict": "", "reason": "", "error": f"{exc.error_type}: {exc}"}
 
 
 def _generate_v1(story_text: str, art_style: str, target_duration: int, *, sample_id: str,
@@ -393,14 +452,16 @@ def _generate_v1(story_text: str, art_style: str, target_duration: int, *, sampl
 
 
 def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sample_id: str,
-                 log_dir, store_story: bool) -> GenerationResult:
-    params = _params("v2")
+                 log_dir, store_story: bool, variant: str = "v2",
+                 params: dict | None = None) -> GenerationResult:
+    params = params or _params(variant)
     started = time.perf_counter()
     run_id = new_run_id()
     text = (story_text or "").strip()
     attempt_logs: list[dict] = []
     extra: dict = {
         "precheck": None,
+        "scope_gate": None,
         "repairs": [],
         "duration_adjusted": "",
         "emotion_filled": 0,
@@ -410,7 +471,7 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
 
     if len(text) < config.MIN_INPUT_CHARS:
         return _finish(
-            "rejected", variant="v2", params=params, run_id=run_id, story_text=text,
+            "rejected", variant=variant, params=params, run_id=run_id, story_text=text,
             art_style=art_style, target_duration=target_duration, sample_id=sample_id,
             attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
             error_type="INPUT_TOO_SHORT",
@@ -419,7 +480,7 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
         )
     if len(text) > config.MAX_INPUT_CHARS:
         return _finish(
-            "rejected", variant="v2", params=params, run_id=run_id, story_text=text,
+            "rejected", variant=variant, params=params, run_id=run_id, story_text=text,
             art_style=art_style, target_duration=target_duration, sample_id=sample_id,
             attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
             error_type="INPUT_TOO_LONG",
@@ -432,14 +493,37 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
         error_type, reason = verdict
         extra["precheck"] = {"error_type": error_type, "reason": reason}
         return _finish(
-            "rejected", variant="v2", params=params, run_id=run_id, story_text=text,
+            "rejected", variant=variant, params=params, run_id=run_id, story_text=text,
             art_style=art_style, target_duration=target_duration, sample_id=sample_id,
             attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
             error_type=error_type, message=reason, extra=extra,
         )
 
-    messages = _messages(text, art_style, target_duration, params["system_prompt"])
     client = ChatClient()
+    if params.get("scope_gate"):
+        gate = _scope_gate(client, params, text, attempt_logs)
+        extra["scope_gate"] = gate
+        gate_verdict = gate.get("verdict", "")
+        if gate_verdict == "INSUFFICIENT":
+            return _finish(
+                "rejected", variant=variant, params=params, run_id=run_id, story_text=text,
+                art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+                attempt_logs=attempt_logs, started=started, log_dir=log_dir,
+                store_story=store_story, error_type="INSUFFICIENT",
+                message=gate.get("reason") or "输入缺少可辨认的事件、目标或冲突，请补充具体情节后再试。",
+                extra=extra,
+            )
+        if gate_verdict == "OUT_OF_SCOPE":
+            return _finish(
+                "rejected", variant=variant, params=params, run_id=run_id, story_text=text,
+                art_style=art_style, target_duration=target_duration, sample_id=sample_id,
+                attempt_logs=attempt_logs, started=started, log_dir=log_dir,
+                store_story=store_story, error_type="NOT_NARRATIVE",
+                message=gate.get("reason") or "输入不是叙事文本。请提供包含人物、事件和结局的剧情。",
+                extra=extra,
+            )
+
+    messages = _messages(text, art_style, target_duration, params["system_prompt"])
     response = None
     last_error = ("PIPELINE_ERROR", "生成失败")
     for _ in range(params["max_attempts"]):
@@ -450,7 +534,7 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
             last_error = (exc.error_type, str(exc))
     if response is None:
         return _finish(
-            "failed", variant="v2", params=params, run_id=run_id, story_text=text,
+            "failed", variant=variant, params=params, run_id=run_id, story_text=text,
             art_style=art_style, target_duration=target_duration, sample_id=sample_id,
             attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
             error_type=last_error[0], message=last_error[1], extra=extra,
@@ -470,7 +554,7 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
                     client, params, text, art_style, target_duration, content, exc, attempt_logs)
             if repaired is None:
                 return _finish(
-                    "failed", variant="v2", params=params, run_id=run_id, story_text=text,
+                    "failed", variant=variant, params=params, run_id=run_id, story_text=text,
                     art_style=art_style, target_duration=target_duration, sample_id=sample_id,
                     attempt_logs=attempt_logs, started=started, log_dir=log_dir,
                     store_story=store_story, error_type=exc.error_type, message=str(exc),
@@ -486,7 +570,7 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
             error_type = str(value.get("error", "MODEL_REJECTED")).upper()
             reason = str(value.get("reason") or value.get("message") or "模型判断输入不适合生成分镜。")
             return _finish(
-                "rejected", variant="v2", params=params, run_id=run_id, story_text=text,
+                "rejected", variant=variant, params=params, run_id=run_id, story_text=text,
                 art_style=art_style, target_duration=target_duration, sample_id=sample_id,
                 attempt_logs=attempt_logs, started=started, log_dir=log_dir,
                 store_story=store_story, error_type=error_type, message=reason,
@@ -503,7 +587,7 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
                     client, params, text, art_style, target_duration, content, exc, attempt_logs)
             if repaired is None:
                 return _finish(
-                    "failed", variant="v2", params=params, run_id=run_id, story_text=text,
+                    "failed", variant=variant, params=params, run_id=run_id, story_text=text,
                     art_style=art_style, target_duration=target_duration, sample_id=sample_id,
                     attempt_logs=attempt_logs, started=started, log_dir=log_dir,
                     store_story=store_story, error_type=exc.error_type, message=str(exc),
@@ -516,23 +600,44 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
 
     if items is None:
         return _finish(
-            "failed", variant="v2", params=params, run_id=run_id, story_text=text,
+            "failed", variant=variant, params=params, run_id=run_id, story_text=text,
             art_style=art_style, target_duration=target_duration, sample_id=sample_id,
             attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
             error_type="PARSE_ERROR", message="未能得到有效分镜", raw_content=raw_content, extra=extra,
         )
 
     total = round(sum(float(item.duration) for item in items), 2)
-    low, high = shot_budget(target_duration)
+    low, high = shot_budget(target_duration, params)
     needs_shots = len(items) < low
-    needs_duration = abs(total - target_duration) / target_duration > config.DURATION_TOLERANCE
+    needs_trim = len(items) > high
+    duration_threshold = params.get("rescale_threshold", config.DURATION_TOLERANCE)
+    needs_duration = abs(total - target_duration) / target_duration > duration_threshold
 
-    if (needs_shots or needs_duration) and _can_repair(params, attempt_logs):
+    # v4: when the only problem is the total duration, scale the existing
+    # durations deterministically instead of spending another model call.  The
+    # content is untouched; the shot range is already valid.  Structural
+    # problems (too few/too many shots) still go through the model repair.
+    if params.get("rescale_first") and needs_duration and not needs_shots and not needs_trim:
+        before = {"shots": len(items), "total_duration": total}
+        items = rescale_durations(items, target_duration)
+        total = round(sum(float(item.duration) for item in items), 2)
+        needs_duration = False
+        extra["duration_adjusted"] = "rescale"
+        extra["repairs"].append({
+            "stage": "duration_rescale",
+            "reason": "只有总时长偏差，直接按比例缩放，跳过模型修正",
+            "before": before,
+            "after": {"shots": len(items), "total_duration": total},
+        })
+
+    if (needs_shots or needs_trim or needs_duration) and _can_repair(params, attempt_logs):
         repaired_content = _structural_repair(
             client, params, text, art_style, target_duration, items,
-            needs_shots=needs_shots, needs_duration=needs_duration, attempt_logs=attempt_logs)
+            needs_shots=needs_shots, needs_trim=needs_trim,
+            needs_duration=needs_duration, attempt_logs=attempt_logs)
         trace = {
-            "stage": "structure", "needs_shots": needs_shots, "needs_duration": needs_duration,
+            "stage": "structure", "needs_shots": needs_shots, "needs_trim": needs_trim,
+            "needs_duration": needs_duration,
             "before": {"shots": len(items), "total_duration": total},
         }
         if repaired_content:
@@ -554,13 +659,13 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
         extra["repairs"].append(trace)
 
     total = round(sum(float(item.duration) for item in items), 2)
-    if abs(total - target_duration) / target_duration > config.DURATION_TOLERANCE:
+    if abs(total - target_duration) / target_duration > duration_threshold:
         items = rescale_durations(items, target_duration)
         extra["duration_adjusted"] = "rescale"
     elif any(item.get("stage") == "structure" and item.get("after") for item in extra["repairs"]):
         extra["duration_adjusted"] = "repair"
 
-    low, high = shot_budget(target_duration)
+    low, high = shot_budget(target_duration, params)
     if not (low <= len(items) <= high):
         extra["shot_count_unmet"] = True
 
@@ -569,7 +674,7 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
     extra["image_prompt_filled"] = filled_prompt
 
     return _finish(
-        "success", variant="v2", params=params, run_id=run_id, story_text=text,
+        "success", variant=variant, params=params, run_id=run_id, story_text=text,
         art_style=art_style, target_duration=target_duration, sample_id=sample_id,
         attempt_logs=attempt_logs, started=started, log_dir=log_dir, store_story=store_story,
         items=items, raw_content=raw_content, extra=extra,
@@ -584,8 +689,9 @@ def generate(story_text: str, art_style: str, target_duration: int, *, sample_id
         return _generate_v1(
             story_text, art_style, target_duration, sample_id=sample_id,
             log_dir=log_dir, store_story=store_story)
-    if variant == "v2":
+    if variant in {"v2", "v3", "v4"}:
         return _generate_v2(
             story_text, art_style, target_duration, sample_id=sample_id,
-            log_dir=log_dir, store_story=store_story)
+            log_dir=log_dir, store_story=store_story, variant=variant,
+            params=_params(variant))
     raise ValueError(f"未知的实验7变体：{variant}")

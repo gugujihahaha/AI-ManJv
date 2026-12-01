@@ -1,0 +1,333 @@
+{
+  "run_id": "20261201-085051-b679",
+  "created_at": "2026-12-01T08:51:14",
+  "sample_id": "25a58c45",
+  "variant": "v2",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v2",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 1049,
+    "art_style": "民国写实",
+    "target_duration": 600
+  },
+  "story_text": "",
+  "story_preview": "民国二十六年，长江边的小镇还没通公路，来往的人都要在青石渡口等船。摆渡的是个哑巴，姓顾，大家都叫他顾哑子。他不识字，却能",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "model_call",
+      "elapsed_ms": 9312,
+      "usage": {
+        "prompt_tokens": 1302,
+        "completion_tokens": 1524,
+        "total_tokens": 2826
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"民国长江边小镇全景，青石渡口晨雾弥漫，顾哑子撑船从北岸出发，船头风灯摇晃。\",\"dialogue\":\"\",\"emotion\":\"宁静\",\"duration\":10,\"image_prompt\":\"民国写实风格，长江边小镇晨雾，青石渡口，一个中年哑巴船夫撑木船，船头挂风灯，9:16竖屏构图，水墨色调，柔和晨光\"},{\"sequence\":2,\"scene_description\":\"顾哑子近景，他指指江面又指指耳朵，对岸上问话的镇民憨笑。\",\"dialogue\":\"镇上的人说，他听不见水声，却比谁都懂这条江。\",\"emotion\":\"憨厚\",\"duration\":8,\"image_prompt\":\"民国写实风格，中年哑巴船夫近景，手指江面，憨笑，背景是江水和渡口，9:16竖屏构图，自然光\"},{\"sequence\":3,\"scene_description\":\"阿棠穿学生装站在渡口，把一包桂花糖塞给顾哑子，比划火车轮子。\",\"dialogue\":\"顾叔，等我毕业了，接你去城里看火车。\",\"emotion\":\"期待\",\"duration\":10,\"image_prompt\":\"民国写实风格，年轻女学生穿民国学生装，递桂花糖给船夫，比划火车动作，渡口背景，9:16竖屏构图，温暖阳光\"},{\"sequence\":4,\"scene_description\":\"顾哑子把糖纸仔细压在船头木板下，特写他粗糙的手和彩色糖纸。\",\"dialogue\":\"\",\"emotion\":\"珍惜\",\"duration\":6,\"image_prompt\":\"民国写实风格，特写粗糙的手把彩色糖纸压在船板下，木船纹理，9:16竖屏构图，柔和侧光\"},{\"sequence\":5,\"scene_description\":\"秋天傍晚，顾哑子独自坐在南岸船头，风灯点到天亮，江面空荡。\",\"dialogue\":\"镇上的人劝他别等了，他只是摇头。\",\"emotion\":\"执拗\",\"duration\":10,\"image_prompt\":\"民国写实风格，秋天傍晚江边，船夫独坐船头，风灯亮着，空荡江面，9:16竖屏构图，冷蓝色调\"},{\"sequence\":6,\"scene_description\":\"顾哑子把糖纸一张张铺在船头，用石头压住，江风吹动纸角。\",\"dialogue\":\"\",\"emotion\":\"思念\",\"duration\":8,\"image_prompt\":\"民国写实风格，船头铺满彩色糖纸用石头压住，江风吹动，船夫蹲着，9:16竖屏构图，黄昏光线\"},{\"sequence\":7,\"scene_description\":\"衣衫褴褛的年轻人背着破藤箱来到渡口，手里攥着半张船票，比划问路。\",\"dialogue\":\"去省城怎么走？\",\"emotion\":\"焦急\",\"duration\":8,\"image_prompt\":\"民国写实风格，衣衫褴褛的年轻人背破藤箱，手拿半张船票，在渡口比划，9:16竖屏构图，阴天光线\"},{\"sequence\":8,\"scene_description\":\"顾哑子转身从船舱拿出一包桂花糖，年轻人愣住。\",\"dialogue\":\"这是阿棠给他的，阿棠在城里病了，托他把糖带回家。\",\"emotion\":\"震惊\",\"duration\":10,\"image_prompt\":\"民国写实风格，船夫从船舱拿出桂花糖包，年轻人愣住，渡口背景，9:16竖屏构图，柔和光线\"},{\"sequence\":9,\"scene_description\":\"顾哑子把船撑到江心停下桨，风灯晃动，他从怀里摸出画着火车的皱纸递给年轻人。\",\"dialogue\":\"告诉顾叔，火车会有的。\",\"emotion\":\"悲恸\",\"duration\":12,\"image_prompt\":\"民国写实风格，江心木船停桨，风灯摇晃，船夫递出画火车的皱纸给年轻人，9:16竖屏构图，夜色江面\"},{\"sequence\":10,\"scene_description\":\"年轻人哭了，手里攥着回镇上的船票，顾哑子指指北方又指指胸口。\",\"dialogue\":\"阿棠走的时候，手里还攥着一张回镇上的船票。\",\"emotion\":\"哀伤\",\"duration\":10,\"image_prompt\":\"民国写实风格，年轻人流泪攥船票，船夫指北方指胸口，江心船上，9:16竖屏构图，风灯暖光\"},{\"sequence\":11,\"scene_description\":\"第二天清晨，船头挂上新风灯，灯罩上糊着画有火车的纸，顾哑子照常撑船。\",\"dialogue\":\"\",\"emotion\":\"平静\",\"duration\":8,\"image_prompt\":\"民国写实风格，清晨渡口，新风气灯罩上画火车，船夫撑船，9:16竖屏构图，晨光\"},{\"sequence\":12,\"scene_description\":\"顾哑子把桂花糖分成小包，递给过渡的孩子们，指指北方又指指耳朵。\",\"dialogue\":\"\",\"emotion\":\"温柔\",\"duration\":8,\"image_prompt\":\"民国写实风格，船夫分糖给孩子们，指北方指耳朵，渡口场景，9:16竖屏构图，温暖日光\"},{\"sequence\":13,\"scene_description\":\"多年后青石渡口修了桥，顾哑子仍撑船，客人稀少，风灯挂在船头。\",\"dialogue\":\"镇上的人说，他是在等一个再也不会回来的人。\",\"emotion\":\"孤寂\",\"duration\":10,\"image_prompt\":\"民国写实风格，渡口新建石桥，老船夫独自撑空船，船头挂画火车风灯，9:16竖屏构图，灰蓝色调\"},{\"sequence\":14,\"scene_description\":\"省城来的女老师带学生写生，看见风灯问顾哑子，他点头。\",\"dialogue\":\"这画的是火车吗？\",\"emotion\":\"好奇\",\"duration\":8,\"image_prompt\":\"民国写实风格，女老师带学生渡口写生，指风灯问老船夫，9:16竖屏构图，明亮日光\"},{\"sequence\":15,\"scene_description\":\"女老师蹲下在速写本上画火车，写下一行字，顾哑子把画收进怀里。\",\"dialogue\":\"给还会等的人。\",\"emotion\":\"释然\",\"duration\":10,\"image_prompt\":\"民国写实风格，女老师蹲着画火车速写，老船夫收画入怀，渡口背景，9:16竖屏构图，柔和夕光\"},{\"sequence\":16,\"scene_description\":\"傍晚顾哑子把船撑到江心，第一次不急着回去，风灯亮着，长水路流向下游。\",\"dialogue\":\"\",\"emotion\":\"平静\",\"duration\":12,\"image_prompt\":\"民国写实风格，傍晚江心木船，风灯亮着，老船夫静坐，长水路延伸下游，9:16竖屏构图，暮色江面\"}]}"
+    },
+    {
+      "attempt": 2,
+      "stage": "repair_structure",
+      "elapsed_ms": 13831,
+      "usage": {
+        "prompt_tokens": 3151,
+        "completion_tokens": 2755,
+        "total_tokens": 5906
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"民国长江边小镇全景，青石渡口晨雾弥漫，顾哑子撑船从北岸出发，船头风灯摇晃。\",\"dialogue\":\"\",\"emotion\":\"宁静\",\"duration\":18.0,\"image_prompt\":\"民国写实风格，长江边小镇晨雾，青石渡口，一个中年哑巴船夫撑木船，船头挂风灯，9:16竖屏构图，水墨色调，柔和晨光\"},{\"sequence\":2,\"scene_description\":\"渡口青石台阶上，几个等船的镇民缩着脖子搓手，雾气里传来隐约水声。\",\"dialogue\":\"\",\"emotion\":\"清冷\",\"duration\":14.0,\"image_prompt\":\"民国写实风格，青石渡口台阶上等船的镇民，晨雾弥漫，粗布衣裳，9:16竖屏构图，冷灰晨光\"},{\"sequence\":3,\"scene_description\":\"顾哑子近景，他指指江面又指指耳朵，对岸上问话的镇民憨笑。\",\"dialogue\":\"镇上的人说，他听不见水声，却比谁都懂这条江。\",\"emotion\":\"憨厚\",\"duration\":16.0,\"image_prompt\":\"民国写实风格，中年哑巴船夫近景，手指江面，憨笑，背景是江水和渡口，9:16竖屏构图，自然光\"},{\"sequence\":4,\"scene_description\":\"顾哑子撑船靠岸，伸手扶一位颤巍巍的老人下船，动作熟练。\",\"dialogue\":\"\",\"emotion\":\"温和\",\"duration\":14.0,\"image_prompt\":\"民国写实风格，哑巴船夫扶老人下木船，渡口岸边，9:16竖屏构图，柔和晨光\"},{\"sequence\":5,\"scene_description\":\"阿棠穿学生装站在渡口，把一包桂花糖塞给顾哑子，比划火车轮子。\",\"dialogue\":\"顾叔，等我毕业了，接你去城里看火车。\",\"emotion\":\"期待\",\"duration\":18.0,\"image_prompt\":\"民国写实风格，年轻女学生穿民国学生装，递桂花糖给船夫，比划火车动作，渡口背景，9:16竖屏构图，温暖阳光\"},{\"sequence\":6,\"scene_description\":\"顾哑子看不懂火车，阿棠笑着用两根手指在空气里画圈，他恍然大悟地点头。\",\"dialogue\":\"\",\"emotion\":\"欢快\",\"duration\":14.0,\"image_prompt\":\"民国写实风格，女学生用手指比划火车轮子，船夫恍然点头，渡口木船旁，9:16竖屏构图，暖阳\"},{\"sequence\":7,\"scene_description\":\"顾哑子把糖纸仔细压在船头木板下，特写他粗糙的手和彩色糖纸。\",\"dialogue\":\"\",\"emotion\":\"珍惜\",\"duration\":12.0,\"image_prompt\":\"民国写实风格，特写粗糙的手把彩色糖纸压在船板下，木船纹理，9:16竖屏构图，柔和侧光\"},{\"sequence\":8,\"scene_description\":\"船头木板下压着好几张旧糖纸，江风掀动一角，顾哑子用手按平。\",\"dialogue\":\"\",\"emotion\":\"珍重\",\"duration\":12.0,\"image_prompt\":\"民国写实风格，船头木板下压着多张彩色糖纸，船夫用手按平，9:16竖屏构图，午后光线\"},{\"sequence\":9,\"scene_description\":\"秋天傍晚，顾哑子独自坐在南岸船头，风灯点到天亮，江面空荡。\",\"dialogue\":\"镇上的人劝他别等了，他只是摇头。\",\"emotion\":\"执拗\",\"duration\":18.0,\"image_prompt\":\"民国写实风格，秋天傍晚江边，船夫独坐船头，风灯亮着，空荡江面，9:16竖屏构图，冷蓝色调\"},{\"sequence\":10,\"scene_description\":\"米行门口，米行老板对顾哑子摆手，说省城打仗学校停了课，顾哑子怔住。\",\"dialogue\":\"\",\"emotion\":\"不安\",\"duration\":16.0,\"image_prompt\":\"民国写实风格，米行老板在店门口对哑巴船夫摆手，米袋背景，9:16竖屏构图，阴天光线\"},{\"sequence\":11,\"scene_description\":\"顾哑子把糖纸一张张铺在船头，用石头压住，江风吹动纸角。\",\"dialogue\":\"\",\"emotion\":\"思念\",\"duration\":16.0,\"image_prompt\":\"民国写实风格，船头铺满彩色糖纸用石头压住，江风吹动，船夫蹲着，9:16竖屏构图，黄昏光线\"},{\"sequence\":12,\"scene_description\":\"深夜渡口，风灯孤零零亮着，顾哑子裹着旧棉袄靠在船篷边打盹。\",\"dialogue\":\"\",\"emotion\":\"孤守\",\"duration\":14.0,\"image_prompt\":\"民国写实风格，深夜渡口木船，风灯孤亮，船夫裹棉袄靠船篷打盹，9:16竖屏构图，深蓝夜色\"},{\"sequence\":13,\"scene_description\":\"衣衫褴褛的年轻人背着破藤箱来到渡口，手里攥着半张船票，比划问路。\",\"dialogue\":\"去省城怎么走？\",\"emotion\":\"焦急\",\"duration\":16.0,\"image_prompt\":\"民国写实风格，衣衫褴褛的年轻人背破藤箱，手拿半张船票，在渡口比划，9:16竖屏构图，阴天光线\"},{\"sequence\":14,\"scene_description\":\"顾哑子打量年轻人，目光落在他手里那半张船票上，眉头一动。\",\"dialogue\":\"\",\"emotion\":\"警觉\",\"duration\":12.0,\"image_prompt\":\"民国写实风格，哑巴船夫凝视年轻人手中半张船票，近景，渡口背景，9:16竖屏构图，阴天柔光\"},{\"sequence\":15,\"scene_description\":\"顾哑子转身从船舱拿出一包桂花糖，年轻人愣住。\",\"dialogue\":\"这是阿棠给他的，阿棠在城里病了，托他把糖带回家。\",\"emotion\":\"震惊\",\"duration\":18.0,\"image_prompt\":\"民国写实风格，船夫从船舱拿出桂花糖包，年轻人愣住，渡口背景，9:16竖屏构图，柔和光线\"},{\"sequence\":16,\"scene_description\":\"年轻人双手接过糖包，低头看着，声音发颤地开口。\",\"dialogue\":\"阿棠在城里病了，托我把糖带回家。\",\"emotion\":\"沉重\",\"duration\":16.0,\"image_prompt\":\"民国写实风格，年轻人双手捧桂花糖包低头，船夫在旁，渡口木船，9:16竖屏构图，阴天光\"},{\"sequence\":17,\"scene_description\":\"顾哑子把船撑到江心停下桨，风灯晃动，他从怀里摸出画着火车的皱纸递给年轻人。\",\"dialogue\":\"告诉顾叔，火车会有的。\",\"emotion\":\"悲恸\",\"duration\":20.0,\"image_prompt\":\"民国写实风格，江心木船停桨，风灯摇晃，船夫递出画火车的皱纸给年轻人，9:16竖屏构图，夜色江面\"},{\"sequence\":18,\"scene_description\":\"年轻人展开皱纸，上面歪歪扭扭画着一列火车，他手指发抖。\",\"dialogue\":\"\",\"emotion\":\"酸楚\",\"duration\":14.0,\"image_prompt\":\"民国写实风格，特写年轻人手中皱纸上的歪扭火车画，手指发抖，9:16竖屏构图，风灯暖光\"},{\"sequence\":19,\"scene_description\":\"年轻人哭了，手里攥着回镇上的船票，顾哑子指指北方又指指胸口。\",\"dialogue\":\"阿棠走的时候，手里还攥着一张回镇上的船票。\",\"emotion\":\"哀伤\",\"duration\":18.0,\"image_prompt\":\"民国写实风格，年轻人流泪攥船票，船夫指北方指胸口，江心船上，9:16竖屏构图，风灯暖光\"},{\"sequence\":20,\"scene_description\":\"顾哑子把皱纸火车画贴到风灯灯罩上，年轻人抹泪看着。\",\"dialogue\":\"\",\"emotion\":\"郑重\",\"duration\":14.0,\"image_prompt\":\"民国写实风格，船夫把火车画贴到风灯灯罩上，年轻人抹泪，江心木船，9:16竖屏构图，夜色暖光\"},{\"sequence\":21,\"scene_description\":\"第二天清晨，船头挂上新风灯，灯罩上糊着画有火车的纸，顾哑子照常撑船。\",\"dialogue\":\"\",\"emotion\":\"平静\",\"duration\":16.0,\"image_prompt\":\"民国写实风格，清晨渡口，新风气灯罩上画火车，船夫撑船，9:16竖屏构图，晨光\"},{\"sequence\":22,\"scene_description\":\"顾哑子把桂花糖分成小包，递给过渡的孩子们，指指北方又指指耳朵。\",\"dialogue\":\"\",\"emotion\":\"温柔\",\"duration\":16.0,\"image_prompt\":\"民国写实风格，船夫分糖给孩子们，指北方指耳朵，渡口场景，9:16竖屏构图，温暖日光\"},{\"sequence\":23,\"scene_description\":\"孩子们捧着糖跑下船，回头朝顾哑子挥手，他站在船头笑着点头。\",\"dialogue\":\"\",\"emotion\":\"欣慰\",\"duration\":12.0,\"image_prompt\":\"民国写实风格，孩子们捧糖跑下船回头挥手，船夫船头笑点头，9:16竖屏构图，暖阳\"},{\"sequence\":24,\"scene_description\":\"多年后青石渡口修了桥，顾哑子仍撑船，客人稀少，风灯挂在船头。\",\"dialogue\":\"镇上的人说，他是在等一个再也不会回来的人。\",\"emotion\":\"孤寂\",\"duration\":18.0,\"image_prompt\":\"民国写实风格，渡口新建石桥，老船夫独自撑空船，船头挂画火车风灯，9:16竖屏构图，灰蓝色调\"},{\"sequence\":25,\"scene_description\":\"桥上行人来往，桥下顾哑子的空船缓缓划过，他抬头望桥，无人上船。\",\"dialogue\":\"\",\"emotion\":\"落寞\",\"duration\":14.0,\"image_prompt\":\"民国写实风格，石桥上行人来往，桥下老船夫撑空船抬头望，9:16竖屏构图，灰蓝调\"},{\"sequence\":26,\"scene_description\":\"省城来的女老师带学生写生，看见风灯问顾哑子，他点头。\",\"dialogue\":\"这画的是火车吗？\",\"emotion\":\"好奇\",\"duration\":16.0,\"image_prompt\":\"民国写实风格，女老师带学生渡口写生，指风灯问老船夫，9:16竖屏构图，明亮日光\"},{\"sequence\":27,\"scene_description\":\"学生们围在船头看风灯上的火车画，顾哑子站在一旁，目光温和。\",\"dialogue\":\"\",\"emotion\":\"温暖\",\"duration\":14.0,\"image_prompt\":\"民国写实风格，学生们围看船头风灯火车画，老船夫一旁微笑，9:16竖屏构图，明亮日光\"},{\"sequence\":28,\"scene_description\":\"女老师蹲下在速写本上画火车，写下一行字，顾哑子把画收进怀里。\",\"dialogue\":\"给还会等的人。\",\"emotion\":\"释然\",\"duration\":18.0,\"image_prompt\":\"民国写实风格，女老师蹲着画火车速写，老船夫收画入怀，渡口背景，9:16竖屏构图，柔和夕光\"},{\"sequence\":29,\"scene_description\":\"顾哑子低头看怀里那张速写，手指轻轻抚过纸面，风灯在旁亮起。\",\"dialogue\":\"\",\"emotion\":\"动容\",\"duration\":14.0,\"image_prompt\":\"民国写实风格，老船夫低头看怀中火车速写，手指抚纸，风灯旁，9:16竖屏构图，夕光暖调\"},{\"sequence\":30,\"scene_description\":\"傍晚顾哑子把船撑到江心，第一次不急着回去，风灯亮着，长水路流向下游。\",\"dialogue\":\"\",\"emotion\":\"平静\",\"duration\":20.0,\"image_prompt\":\"民国写实风格，傍晚江心木船，风灯亮着，老船夫静坐，长水路延伸下游，9:16竖屏构图，暮色江面\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "scope_gate": null,
+    "repairs": [
+      {
+        "stage": "structure",
+        "needs_shots": true,
+        "needs_trim": false,
+        "needs_duration": true,
+        "before": {
+          "shots": 16,
+          "total_duration": 148.0
+        },
+        "after": {
+          "shots": 30,
+          "total_duration": 468.0
+        }
+      }
+    ],
+    "duration_adjusted": "rescale",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "民国长江边小镇全景，青石渡口晨雾弥漫，顾哑子撑船从北岸出发，船头风灯摇晃。",
+        "dialogue": "",
+        "emotion": "宁静",
+        "duration": 23.1,
+        "image_prompt": "民国写实风格，长江边小镇晨雾，青石渡口，一个中年哑巴船夫撑木船，船头挂风灯，9:16竖屏构图，水墨色调，柔和晨光"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "渡口青石台阶上，几个等船的镇民缩着脖子搓手，雾气里传来隐约水声。",
+        "dialogue": "",
+        "emotion": "清冷",
+        "duration": 17.9,
+        "image_prompt": "民国写实风格，青石渡口台阶上等船的镇民，晨雾弥漫，粗布衣裳，9:16竖屏构图，冷灰晨光"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "顾哑子近景，他指指江面又指指耳朵，对岸上问话的镇民憨笑。",
+        "dialogue": "镇上的人说，他听不见水声，却比谁都懂这条江。",
+        "emotion": "憨厚",
+        "duration": 20.5,
+        "image_prompt": "民国写实风格，中年哑巴船夫近景，手指江面，憨笑，背景是江水和渡口，9:16竖屏构图，自然光"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "顾哑子撑船靠岸，伸手扶一位颤巍巍的老人下船，动作熟练。",
+        "dialogue": "",
+        "emotion": "温和",
+        "duration": 17.9,
+        "image_prompt": "民国写实风格，哑巴船夫扶老人下木船，渡口岸边，9:16竖屏构图，柔和晨光"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "阿棠穿学生装站在渡口，把一包桂花糖塞给顾哑子，比划火车轮子。",
+        "dialogue": "顾叔，等我毕业了，接你去城里看火车。",
+        "emotion": "期待",
+        "duration": 23.1,
+        "image_prompt": "民国写实风格，年轻女学生穿民国学生装，递桂花糖给船夫，比划火车动作，渡口背景，9:16竖屏构图，温暖阳光"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "顾哑子看不懂火车，阿棠笑着用两根手指在空气里画圈，他恍然大悟地点头。",
+        "dialogue": "",
+        "emotion": "欢快",
+        "duration": 17.9,
+        "image_prompt": "民国写实风格，女学生用手指比划火车轮子，船夫恍然点头，渡口木船旁，9:16竖屏构图，暖阳"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "顾哑子把糖纸仔细压在船头木板下，特写他粗糙的手和彩色糖纸。",
+        "dialogue": "",
+        "emotion": "珍惜",
+        "duration": 15.4,
+        "image_prompt": "民国写实风格，特写粗糙的手把彩色糖纸压在船板下，木船纹理，9:16竖屏构图，柔和侧光"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "船头木板下压着好几张旧糖纸，江风掀动一角，顾哑子用手按平。",
+        "dialogue": "",
+        "emotion": "珍重",
+        "duration": 15.4,
+        "image_prompt": "民国写实风格，船头木板下压着多张彩色糖纸，船夫用手按平，9:16竖屏构图，午后光线"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "秋天傍晚，顾哑子独自坐在南岸船头，风灯点到天亮，江面空荡。",
+        "dialogue": "镇上的人劝他别等了，他只是摇头。",
+        "emotion": "执拗",
+        "duration": 23.1,
+        "image_prompt": "民国写实风格，秋天傍晚江边，船夫独坐船头，风灯亮着，空荡江面，9:16竖屏构图，冷蓝色调"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "米行门口，米行老板对顾哑子摆手，说省城打仗学校停了课，顾哑子怔住。",
+        "dialogue": "",
+        "emotion": "不安",
+        "duration": 20.5,
+        "image_prompt": "民国写实风格，米行老板在店门口对哑巴船夫摆手，米袋背景，9:16竖屏构图，阴天光线"
+      },
+      {
+        "sequence": 11,
+        "scene_description": "顾哑子把糖纸一张张铺在船头，用石头压住，江风吹动纸角。",
+        "dialogue": "",
+        "emotion": "思念",
+        "duration": 20.5,
+        "image_prompt": "民国写实风格，船头铺满彩色糖纸用石头压住，江风吹动，船夫蹲着，9:16竖屏构图，黄昏光线"
+      },
+      {
+        "sequence": 12,
+        "scene_description": "深夜渡口，风灯孤零零亮着，顾哑子裹着旧棉袄靠在船篷边打盹。",
+        "dialogue": "",
+        "emotion": "孤守",
+        "duration": 17.9,
+        "image_prompt": "民国写实风格，深夜渡口木船，风灯孤亮，船夫裹棉袄靠船篷打盹，9:16竖屏构图，深蓝夜色"
+      },
+      {
+        "sequence": 13,
+        "scene_description": "衣衫褴褛的年轻人背着破藤箱来到渡口，手里攥着半张船票，比划问路。",
+        "dialogue": "去省城怎么走？",
+        "emotion": "焦急",
+        "duration": 20.5,
+        "image_prompt": "民国写实风格，衣衫褴褛的年轻人背破藤箱，手拿半张船票，在渡口比划，9:16竖屏构图，阴天光线"
+      },
+      {
+        "sequence": 14,
+        "scene_description": "顾哑子打量年轻人，目光落在他手里那半张船票上，眉头一动。",
+        "dialogue": "",
+        "emotion": "警觉",
+        "duration": 15.4,
+        "image_prompt": "民国写实风格，哑巴船夫凝视年轻人手中半张船票，近景，渡口背景，9:16竖屏构图，阴天柔光"
+      },
+      {
+        "sequence": 15,
+        "scene_description": "顾哑子转身从船舱拿出一包桂花糖，年轻人愣住。",
+        "dialogue": "这是阿棠给他的，阿棠在城里病了，托他把糖带回家。",
+        "emotion": "震惊",
+        "duration": 23.1,
+        "image_prompt": "民国写实风格，船夫从船舱拿出桂花糖包，年轻人愣住，渡口背景，9:16竖屏构图，柔和光线"
+      },
+      {
+        "sequence": 16,
+        "scene_description": "年轻人双手接过糖包，低头看着，声音发颤地开口。",
+        "dialogue": "阿棠在城里病了，托我把糖带回家。",
+        "emotion": "沉重",
+        "duration": 20.5,
+        "image_prompt": "民国写实风格，年轻人双手捧桂花糖包低头，船夫在旁，渡口木船，9:16竖屏构图，阴天光"
+      },
+      {
+        "sequence": 17,
+        "scene_description": "顾哑子把船撑到江心停下桨，风灯晃动，他从怀里摸出画着火车的皱纸递给年轻人。",
+        "dialogue": "告诉顾叔，火车会有的。",
+        "emotion": "悲恸",
+        "duration": 26.0,
+        "image_prompt": "民国写实风格，江心木船停桨，风灯摇晃，船夫递出画火车的皱纸给年轻人，9:16竖屏构图，夜色江面"
+      },
+      {
+        "sequence": 18,
+        "scene_description": "年轻人展开皱纸，上面歪歪扭扭画着一列火车，他手指发抖。",
+        "dialogue": "",
+        "emotion": "酸楚",
+        "duration": 17.9,
+        "image_prompt": "民国写实风格，特写年轻人手中皱纸上的歪扭火车画，手指发抖，9:16竖屏构图，风灯暖光"
+      },
+      {
+        "sequence": 19,
+        "scene_description": "年轻人哭了，手里攥着回镇上的船票，顾哑子指指北方又指指胸口。",
+        "dialogue": "阿棠走的时候，手里还攥着一张回镇上的船票。",
+        "emotion": "哀伤",
+        "duration": 23.1,
+        "image_prompt": "民国写实风格，年轻人流泪攥船票，船夫指北方指胸口，江心船上，9:16竖屏构图，风灯暖光"
+      },
+      {
+        "sequence": 20,
+        "scene_description": "顾哑子把皱纸火车画贴到风灯灯罩上，年轻人抹泪看着。",
+        "dialogue": "",
+        "emotion": "郑重",
+        "duration": 17.9,
+        "image_prompt": "民国写实风格，船夫把火车画贴到风灯灯罩上，年轻人抹泪，江心木船，9:16竖屏构图，夜色暖光"
+      },
+      {
+        "sequence": 21,
+        "scene_description": "第二天清晨，船头挂上新风灯，灯罩上糊着画有火车的纸，顾哑子照常撑船。",
+        "dialogue": "",
+        "emotion": "平静",
+        "duration": 20.5,
+        "image_prompt": "民国写实风格，清晨渡口，新风气灯罩上画火车，船夫撑船，9:16竖屏构图，晨光"
+      },
+      {
+        "sequence": 22,
+        "scene_description": "顾哑子把桂花糖分成小包，递给过渡的孩子们，指指北方又指指耳朵。",
+        "dialogue": "",
+        "emotion": "温柔",
+        "duration": 20.5,
+        "image_prompt": "民国写实风格，船夫分糖给孩子们，指北方指耳朵，渡口场景，9:16竖屏构图，温暖日光"
+      },
+      {
+        "sequence": 23,
+        "scene_description": "孩子们捧着糖跑下船，回头朝顾哑子挥手，他站在船头笑着点头。",
+        "dialogue": "",
+        "emotion": "欣慰",
+        "duration": 15.4,
+        "image_prompt": "民国写实风格，孩子们捧糖跑下船回头挥手，船夫船头笑点头，9:16竖屏构图，暖阳"
+      },
+      {
+        "sequence": 24,
+        "scene_description": "多年后青石渡口修了桥，顾哑子仍撑船，客人稀少，风灯挂在船头。",
+        "dialogue": "镇上的人说，他是在等一个再也不会回来的人。",
+        "emotion": "孤寂",
+        "duration": 23.1,
+        "image_prompt": "民国写实风格，渡口新建石桥，老船夫独自撑空船，船头挂画火车风灯，9:16竖屏构图，灰蓝色调"
+      },
+      {
+        "sequence": 25,
+        "scene_description": "桥上行人来往，桥下顾哑子的空船缓缓划过，他抬头望桥，无人上船。",
+        "dialogue": "",
+        "emotion": "落寞",
+        "duration": 17.9,
+        "image_prompt": "民国写实风格，石桥上行人来往，桥下老船夫撑空船抬头望，9:16竖屏构图，灰蓝调"
+      },
+      {
+        "sequence": 26,
+        "scene_description": "省城来的女老师带学生写生，看见风灯问顾哑子，他点头。",
+        "dialogue": "这画的是火车吗？",
+        "emotion": "好奇",
+        "duration": 20.5,
+        "image_prompt": "民国写实风格，女老师带学生渡口写生，指风灯问老船夫，9:16竖屏构图，明亮日光"
+      },
+      {
+        "sequence": 27,
+        "scene_description": "学生们围在船头看风灯上的火车画，顾哑子站在一旁，目光温和。",
+        "dialogue": "",
+        "emotion": "温暖",
+        "duration": 17.9,
+        "image_prompt": "民国写实风格，学生们围看船头风灯火车画，老船夫一旁微笑，9:16竖屏构图，明亮日光"
+      },
+      {
+        "sequence": 28,
+        "scene_description": "女老师蹲下在速写本上画火车，写下一行字，顾哑子把画收进怀里。",
+        "dialogue": "给还会等的人。",
+        "emotion": "释然",
+        "duration": 23.1,
+        "image_prompt": "民国写实风格，女老师蹲着画火车速写，老船夫收画入怀，渡口背景，9:16竖屏构图，柔和夕光"
+      },
+      {
+        "sequence": 29,
+        "scene_description": "顾哑子低头看怀里那张速写，手指轻轻抚过纸面，风灯在旁亮起。",
+        "dialogue": "",
+        "emotion": "动容",
+        "duration": 17.9,
+        "image_prompt": "民国写实风格，老船夫低头看怀中火车速写，手指抚纸，风灯旁，9:16竖屏构图，夕光暖调"
+      },
+      {
+        "sequence": 30,
+        "scene_description": "傍晚顾哑子把船撑到江心，第一次不急着回去，风灯亮着，长水路流向下游。",
+        "dialogue": "",
+        "emotion": "平静",
+        "duration": 25.6,
+        "image_prompt": "民国写实风格，傍晚江心木船，风灯亮着，老船夫静坐，长水路延伸下游，9:16竖屏构图，暮色江面"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 4453,
+    "completion_tokens": 4279,
+    "total_tokens": 8732,
+    "calls": 2
+  },
+  "elapsed_ms": 23146
+}

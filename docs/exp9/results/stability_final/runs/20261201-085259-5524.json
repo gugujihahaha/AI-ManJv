@@ -1,0 +1,180 @@
+{
+  "run_id": "20261201-085259-5524",
+  "created_at": "2026-12-01T08:53:06",
+  "sample_id": "6e2e0edd",
+  "variant": "v4",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v4",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 6000,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 308,
+    "art_style": "日系赛璐璐",
+    "target_duration": 120
+  },
+  "story_text": "",
+  "story_preview": "雨下了一整夜，林夏在信箱最底层摸到一封没有署名的信。信封是旧式的牛皮纸，封口处压着一枚暗红色的火漆印，印面上只有半朵梅花",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "scope_gate",
+      "elapsed_ms": 1051,
+      "usage": {
+        "prompt_tokens": 528,
+        "completion_tokens": 47,
+        "total_tokens": 575
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"verdict\":\"NARRATIVE\",\"reason\":\"文本包含明确人物林夏、具体事件（收到匿名信、赴约旧书店、发现照片）及悬念冲突，可按时间顺序拆解为可拍摄镜头。\"}"
+    },
+    {
+      "attempt": 2,
+      "stage": "model_call",
+      "elapsed_ms": 6244,
+      "usage": {
+        "prompt_tokens": 794,
+        "completion_tokens": 1029,
+        "total_tokens": 1823
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"雨夜，室内昏暗，林夏蹲在玄关的信箱前，手指探入最底层，摸出一封牛皮纸信封，封口处暗红色火漆印上压着半朵梅花。特写火漆印。\",\"dialogue\":\"\",\"emotion\":\"疑惑\",\"duration\":8,\"image_prompt\":\"日系赛璐璐画风，雨夜室内，少女蹲在信箱前，手中拿着牛皮纸信封，火漆印上半朵梅花特写，暖黄台灯光，9:16竖屏构图\"},{\"sequence\":2,\"scene_description\":\"林夏坐在书桌前，展开信纸，纸上一行极工整的字。她翻来覆去地看，把信纸举到灯下，又翻过信封，眉头微皱。\",\"dialogue\":\"明天傍晚六点，老城北街的旧书店，第三排书架。\",\"emotion\":\"困惑\",\"duration\":10,\"image_prompt\":\"日系赛璐璐画风，少女坐在书桌前，台灯下展开信纸，纸上工整字迹，神情困惑，暖光，9:16竖屏构图\"},{\"sequence\":3,\"scene_description\":\"第二天傍晚，雨仍在下。林夏撑伞走进窄巷，巷口锈迹斑斑的路牌，雨水顺着牌面流下。她抬头看了一眼，继续往里走。\",\"dialogue\":\"\",\"emotion\":\"迟疑\",\"duration\":8,\"image_prompt\":\"日系赛璐璐画风，雨中窄巷，少女撑伞前行，锈蚀路牌特写，灰蓝雨天光线，9:16竖屏构图\"},{\"sequence\":4,\"scene_description\":\"旧书店门口，门半掩着，门楣上的灯一闪一闪。林夏站在门前，伞沿滴水，她犹豫片刻，伸手推门。\",\"dialogue\":\"\",\"emotion\":\"紧张\",\"duration\":8,\"image_prompt\":\"日系赛璐璐画风，旧书店半掩的门，门楣灯闪烁，少女撑伞站在门前伸手推门，雨夜冷光，9:16竖屏构图\"},{\"sequence\":5,\"scene_description\":\"林夏走进书店，空气潮湿，旧纸页受潮的味道弥漫。她环顾四周，书架高耸，光线昏暗，只有柜台后一盏小灯。\",\"dialogue\":\"\",\"emotion\":\"好奇\",\"duration\":8,\"image_prompt\":\"日系赛璐璐画风，旧书店内部，高耸书架，潮湿空气，少女环顾四周，昏暗暖光，9:16竖屏构图\"},{\"sequence\":6,\"scene_description\":\"林夏走到第三排书架前，蹲下，最下层果然有一本被抽出的书，书脊上贴着编号七十三。她伸手抽出那本书。\",\"dialogue\":\"\",\"emotion\":\"专注\",\"duration\":8,\"image_prompt\":\"日系赛璐璐画风，少女蹲在书架最下层，抽出一本贴编号七十三的书，昏暗光线，9:16竖屏构图\"},{\"sequence\":7,\"scene_description\":\"林夏翻开书，一张照片滑出。照片上是一个撑伞的背影，蓝底白格的伞面清晰可见。她捏着照片，手指微微收紧。\",\"dialogue\":\"\",\"emotion\":\"震惊\",\"duration\":10,\"image_prompt\":\"日系赛璐璐画风，少女翻开书，照片滑落，照片上是撑蓝底白格伞的背影，特写，昏暗暖光，9:16竖屏构图\"},{\"sequence\":8,\"scene_description\":\"林夏盯着照片，眼神颤动，低声自语。闪回画面：年轻时的母亲撑着同一把蓝底白格伞走在雨中。\",\"dialogue\":\"这是……妈妈年轻时的伞。\",\"emotion\":\"怀念\",\"duration\":10,\"image_prompt\":\"日系赛璐璐画风，少女凝视照片，眼神颤动，闪回年轻母亲撑蓝白格伞在雨中，柔和回忆色调，9:16竖屏构图\"},{\"sequence\":9,\"scene_description\":\"林夏猛地抬起头，望向柜台方向。柜台后一个模糊的人影正慢慢转过身来，灯光在两人之间摇晃。\",\"dialogue\":\"\",\"emotion\":\"紧张\",\"duration\":8,\"image_prompt\":\"日系赛璐璐画风，少女抬头望向柜台，柜台后模糊人影缓缓转身，灯光摇晃，悬疑氛围，9:16竖屏构图\"},{\"sequence\":10,\"scene_description\":\"柜台后的人转过身，面容在灯下逐渐清晰。林夏站在原地，手中的照片和信纸被攥紧，雨声在门外持续。\",\"dialogue\":\"\",\"emotion\":\"屏息\",\"duration\":8,\"image_prompt\":\"日系赛璐璐画风，柜台后人物转身面容渐显，少女站在书架前攥紧照片，雨声氛围，暖黄灯光，9:16竖屏构图\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "scope_gate": {
+      "verdict": "NARRATIVE",
+      "reason": "文本包含明确人物林夏、具体事件（收到匿名信、赴约旧书店、发现照片）及悬念冲突，可按时间顺序拆解为可拍摄镜头。",
+      "elapsed_ms": 1051,
+      "usage": {
+        "prompt_tokens": 528,
+        "completion_tokens": 47,
+        "total_tokens": 575
+      }
+    },
+    "repairs": [
+      {
+        "stage": "duration_rescale",
+        "reason": "只有总时长偏差，直接按比例缩放，跳过模型修正",
+        "before": {
+          "shots": 10,
+          "total_duration": 86.0
+        },
+        "after": {
+          "shots": 10,
+          "total_duration": 120.0
+        }
+      }
+    ],
+    "duration_adjusted": "rescale",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "雨夜，室内昏暗，林夏蹲在玄关的信箱前，手指探入最底层，摸出一封牛皮纸信封，封口处暗红色火漆印上压着半朵梅花。特写火漆印。",
+        "dialogue": "",
+        "emotion": "疑惑",
+        "duration": 10.8,
+        "image_prompt": "日系赛璐璐画风，雨夜室内，少女蹲在信箱前，手中拿着牛皮纸信封，火漆印上半朵梅花特写，暖黄台灯光，9:16竖屏构图"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "林夏坐在书桌前，展开信纸，纸上一行极工整的字。她翻来覆去地看，把信纸举到灯下，又翻过信封，眉头微皱。",
+        "dialogue": "明天傍晚六点，老城北街的旧书店，第三排书架。",
+        "emotion": "困惑",
+        "duration": 14.0,
+        "image_prompt": "日系赛璐璐画风，少女坐在书桌前，台灯下展开信纸，纸上工整字迹，神情困惑，暖光，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "第二天傍晚，雨仍在下。林夏撑伞走进窄巷，巷口锈迹斑斑的路牌，雨水顺着牌面流下。她抬头看了一眼，继续往里走。",
+        "dialogue": "",
+        "emotion": "迟疑",
+        "duration": 11.2,
+        "image_prompt": "日系赛璐璐画风，雨中窄巷，少女撑伞前行，锈蚀路牌特写，灰蓝雨天光线，9:16竖屏构图"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "旧书店门口，门半掩着，门楣上的灯一闪一闪。林夏站在门前，伞沿滴水，她犹豫片刻，伸手推门。",
+        "dialogue": "",
+        "emotion": "紧张",
+        "duration": 11.2,
+        "image_prompt": "日系赛璐璐画风，旧书店半掩的门，门楣灯闪烁，少女撑伞站在门前伸手推门，雨夜冷光，9:16竖屏构图"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "林夏走进书店，空气潮湿，旧纸页受潮的味道弥漫。她环顾四周，书架高耸，光线昏暗，只有柜台后一盏小灯。",
+        "dialogue": "",
+        "emotion": "好奇",
+        "duration": 11.2,
+        "image_prompt": "日系赛璐璐画风，旧书店内部，高耸书架，潮湿空气，少女环顾四周，昏暗暖光，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "林夏走到第三排书架前，蹲下，最下层果然有一本被抽出的书，书脊上贴着编号七十三。她伸手抽出那本书。",
+        "dialogue": "",
+        "emotion": "专注",
+        "duration": 11.2,
+        "image_prompt": "日系赛璐璐画风，少女蹲在书架最下层，抽出一本贴编号七十三的书，昏暗光线，9:16竖屏构图"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "林夏翻开书，一张照片滑出。照片上是一个撑伞的背影，蓝底白格的伞面清晰可见。她捏着照片，手指微微收紧。",
+        "dialogue": "",
+        "emotion": "震惊",
+        "duration": 14.0,
+        "image_prompt": "日系赛璐璐画风，少女翻开书，照片滑落，照片上是撑蓝底白格伞的背影，特写，昏暗暖光，9:16竖屏构图"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "林夏盯着照片，眼神颤动，低声自语。闪回画面：年轻时的母亲撑着同一把蓝底白格伞走在雨中。",
+        "dialogue": "这是……妈妈年轻时的伞。",
+        "emotion": "怀念",
+        "duration": 14.0,
+        "image_prompt": "日系赛璐璐画风，少女凝视照片，眼神颤动，闪回年轻母亲撑蓝白格伞在雨中，柔和回忆色调，9:16竖屏构图"
+      },
+      {
+        "sequence": 9,
+        "scene_description": "林夏猛地抬起头，望向柜台方向。柜台后一个模糊的人影正慢慢转过身来，灯光在两人之间摇晃。",
+        "dialogue": "",
+        "emotion": "紧张",
+        "duration": 11.2,
+        "image_prompt": "日系赛璐璐画风，少女抬头望向柜台，柜台后模糊人影缓缓转身，灯光摇晃，悬疑氛围，9:16竖屏构图"
+      },
+      {
+        "sequence": 10,
+        "scene_description": "柜台后的人转过身，面容在灯下逐渐清晰。林夏站在原地，手中的照片和信纸被攥紧，雨声在门外持续。",
+        "dialogue": "",
+        "emotion": "屏息",
+        "duration": 11.2,
+        "image_prompt": "日系赛璐璐画风，柜台后人物转身面容渐显，少女站在书架前攥紧照片，雨声氛围，暖黄灯光，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 1322,
+    "completion_tokens": 1076,
+    "total_tokens": 2398,
+    "calls": 2
+  },
+  "elapsed_ms": 7296
+}
