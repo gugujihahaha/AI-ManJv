@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.security.guard import has_control_chars
+
 
 class StoryboardBase(BaseModel):
     sequence: int = Field(ge=1)
@@ -13,6 +15,13 @@ class StoryboardBase(BaseModel):
     emotion: str = Field(default="平静", min_length=1, max_length=50)
     duration: float = Field(default=3, ge=1, le=30)
     image_prompt: str = Field(default="", max_length=3000)
+
+    @field_validator("scene_description", "dialogue", "emotion", "image_prompt")
+    @classmethod
+    def storyboard_text_has_no_control_chars(cls, value: str) -> str:
+        if has_control_chars(value):
+            raise ValueError("分镜文本包含不可见的控制字符")
+        return value
 
 
 class StoryboardCreate(StoryboardBase):
@@ -59,6 +68,13 @@ class ProjectCreate(BaseModel):
         value = value.strip()
         if len(value) < 100:
             raise ValueError("剧情文本至少 100 字")
+        return value
+
+    @field_validator("title", "story_text", "art_style", "voice")
+    @classmethod
+    def text_has_no_control_chars(cls, value: str) -> str:
+        if has_control_chars(value):
+            raise ValueError("文本包含不可见的控制字符")
         return value
 
 

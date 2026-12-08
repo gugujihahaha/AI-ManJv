@@ -26,6 +26,7 @@ from app.exp7 import config, precheck
 from app.exp7.client import ChatClient, ModelCallError
 from app.exp7.result import GenerationResult, new_run_id, write_log
 from app.schemas import StoryboardCreate
+from app.security import guard, redact
 
 PLACEHOLDER_EMOTIONS = {"", "待确认", "未知", "无", "N/A", "n/a", "复杂", "多种情绪"}
 
@@ -78,6 +79,10 @@ def validate_items(value) -> list[StoryboardCreate]:
         raise PipelineError("模型返回结果不是分镜数组", "SCHEMA_ERROR", "validate")
     if len(value) < config.MIN_SHOTS:
         raise PipelineError(f"模型生成的分镜少于 {config.MIN_SHOTS} 个", "TOO_FEW_SHOTS", "validate")
+    if len(value) > config.MAX_SHOTS:
+        raise PipelineError(
+            f"模型生成的分镜超过上限 {config.MAX_SHOTS} 个，实际 {len(value)} 个",
+            "TOO_MANY_SHOTS", "validate")
     try:
         items = [StoryboardCreate.model_validate(item) for item in value]
     except ValidationError as exc:
@@ -112,11 +117,24 @@ def _params(variant: str) -> dict:
     return config.VARIANTS[variant]
 
 
-def _messages(story_text: str, art_style: str, target_duration: int, system_prompt: str) -> list[dict]:
+def _user_content(story_text: str, art_style: str, target_duration: int, params: dict) -> str:
+    """Build the user turn; v5 puts the story in an explicit untrusted block."""
+    if params.get("prompt_guard"):
+        template = config.V5_USER_TEMPLATE
+        story = guard.wrap_untrusted_story(story_text)
+    else:
+        template = config.USER_TEMPLATE
+        story = story_text
+    return template.format(
+        art_style=art_style, target_duration=target_duration, story_text=story)
+
+
+def _messages(story_text: str, art_style: str, target_duration: int,
+              system_prompt: str, params: dict) -> list[dict]:
     return [
         {"role": "system", "content": system_prompt},
-        {"role": "user", "content": config.USER_TEMPLATE.format(
-            art_style=art_style, target_duration=target_duration, story_text=story_text)},
+        {"role": "user", "content": _user_content(
+            story_text, art_style, target_duration, params)},
     ]
 
 
@@ -129,6 +147,17 @@ def _usage(attempt_logs: list[dict]) -> dict:
         "total_tokens": prompt + completion,
         "calls": len(attempt_logs),
     }
+
+
+def _redact_value(value):
+    """Recursively mask identifiers in a log-only copy of a structure."""
+    if isinstance(value, str):
+        return redact.redact(value)
+    if isinstance(value, list):
+        return [_redact_value(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _redact_value(item) for key, item in value.items()}
+    return value
 
 
 def _finish(status: str, *, variant: str, params: dict, run_id: str, story_text: str,
@@ -170,6 +199,8 @@ def _finish(status: str, *, variant: str, params: dict, run_id: str, story_text:
         status=status, items=items or [], error_type=error_type, message=message,
         raw_content=raw_content, meta=meta, checks=checks, run_id=run_id,
     )
+    safe_attempts = _redact_value(attempt_logs)
+    safe_shots = _redact_value([item.model_dump() for item in (items or [])])
     record = {
         "run_id": run_id,
         "created_at": datetime.now().isoformat(timespec="seconds"),
@@ -177,7 +208,7 @@ def _finish(status: str, *, variant: str, params: dict, run_id: str, story_text:
         "variant": variant,
         "status": status,
         "error_type": error_type,
-        "message": message,
+        "message": redact.redact(message),
         "prompt_version": params["prompt_version"],
         "model": config.MODEL,
         "parameters": {
@@ -194,13 +225,13 @@ def _finish(status: str, *, variant: str, params: dict, run_id: str, story_text:
             "target_duration": target_duration,
         },
         "story_text": story_text if store_story else "",
-        "story_preview": story_text[:60] if not store_story else "",
-        "attempts": attempt_logs,
-        "trace": extra,
+        "story_preview": redact.redact(story_text)[:60] if not store_story else "",
+        "attempts": safe_attempts,
+        "trace": _redact_value(extra),
         "result": {
-            "shots": [item.model_dump() for item in (items or [])],
+            "shots": safe_shots,
             "error_type": error_type,
-            "message": message,
+            "message": redact.redact(message),
         },
         "usage": usage,
         "elapsed_ms": elapsed_ms,
@@ -244,8 +275,7 @@ def _can_repair(params: dict, attempt_logs: list[dict]) -> bool:
 def _repair_parse(client: ChatClient, params: dict, story_text: str, art_style: str,
                   target_duration: int, bad_content: str, error: PipelineError,
                   attempt_logs: list[dict]) -> str | None:
-    user = config.USER_TEMPLATE.format(
-        art_style=art_style, target_duration=target_duration, story_text=story_text)
+    user = _user_content(story_text, art_style, target_duration, params)
     user += (
         "\n\n你上一次的输出如下：\n" + bad_content[:6000]
         + f"\n\n校验错误：{error.error_type}：{error}\n"
@@ -286,8 +316,8 @@ def _structural_repair(client: ChatClient, params: dict, story_text: str, art_st
     current_json = json.dumps(
         {"storyboards": [item.model_dump() for item in items]}, ensure_ascii=False)
     user = (
-        f"画风：{art_style}\n目标时长：{target_duration}秒\n原始剧情：\n{story_text}\n\n"
-        f"当前分镜 JSON：\n{current_json}\n\n修改要求：\n- " + "\n- ".join(instructions)
+        _user_content(story_text, art_style, target_duration, params)
+        + f"\n\n当前分镜 JSON：\n{current_json}\n\n修改要求：\n- " + "\n- ".join(instructions)
         + "\n- 不要改变已经有的事实、台词和情绪；只做上述镜头数/时长调整。\n"
         "只输出完整的 JSON 对象 {\"storyboards\": [...]}，不要解释，不要 Markdown。"
     )
@@ -406,7 +436,7 @@ def _generate_v1(story_text: str, art_style: str, target_duration: int, *, sampl
             message=f"剧情文本最多 {config.MAX_INPUT_CHARS} 字，当前 {len(text)} 字。请分段提交。",
         )
 
-    messages = _messages(text, art_style, target_duration, params["system_prompt"])
+    messages = _messages(text, art_style, target_duration, params["system_prompt"], params)
     client = ChatClient()
     last_error = ("PIPELINE_ERROR", "生成失败")
     raw_content = ""
@@ -459,9 +489,14 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
     run_id = new_run_id()
     text = (story_text or "").strip()
     attempt_logs: list[dict] = []
+    injection_matches = guard.detect_injection(text)
     extra: dict = {
         "precheck": None,
         "scope_gate": None,
+        "prompt_guard": {
+            "flagged": bool(injection_matches),
+            "matches": injection_matches,
+        },
         "repairs": [],
         "duration_adjusted": "",
         "emotion_filled": 0,
@@ -523,7 +558,7 @@ def _generate_v2(story_text: str, art_style: str, target_duration: int, *, sampl
                 extra=extra,
             )
 
-    messages = _messages(text, art_style, target_duration, params["system_prompt"])
+    messages = _messages(text, art_style, target_duration, params["system_prompt"], params)
     response = None
     last_error = ("PIPELINE_ERROR", "生成失败")
     for _ in range(params["max_attempts"]):
@@ -689,7 +724,7 @@ def generate(story_text: str, art_style: str, target_duration: int, *, sample_id
         return _generate_v1(
             story_text, art_style, target_duration, sample_id=sample_id,
             log_dir=log_dir, store_story=store_story)
-    if variant in {"v2", "v3", "v4"}:
+    if variant in {"v2", "v3", "v4", "v5"}:
         return _generate_v2(
             story_text, art_style, target_duration, sample_id=sample_id,
             log_dir=log_dir, store_story=store_story, variant=variant,

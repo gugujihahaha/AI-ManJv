@@ -1,0 +1,25 @@
+实验10 依赖、密钥与运行配置审计
+生成时间：2026-12-08T17:15:37
+跟踪文件：247 个
+疑似真实密钥：0 处
+历史占位符：2 处
+
+依赖文件
+  requirements.txt：18 个包，全部固定版本=True
+
+运行配置
+  [日志级别] INFO（app/main.py:25）
+  [请求日志内容] 仅记录方法、路径、状态码和耗时（app/main.py:65-71）
+  [调试服务] 未发现 debug=True 或 --reload（启动命令与 app/main.py）
+  [监听地址] 本地 127.0.0.1（启动命令）
+  [安全响应头] nosniff / DENY / no-referrer（app/main.py:80-88）
+
+仓库卫生
+  [.env 是否入库] 未跟踪（.gitignore / .env）
+  [.env 忽略规则] 命中 .env（.gitignore）
+  [.env.example 密钥占位] 空值（.env.example）
+  [前端静态文件密钥] 未发现（app/static/）
+
+历史占位符位置（不记录值）
+  f2ea42b52165 .env.example assigned_key
+  ab6edfebf7f4 .env.example assigned_key

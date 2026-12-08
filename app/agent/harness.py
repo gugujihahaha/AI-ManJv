@@ -20,6 +20,7 @@ from app.agent.tools import (TOOL_SPECS, ToolSpec, ToolValidationError, execute_
                              project_scope_ok, validate_arguments)
 from app.config import settings
 from app.database import initialize_database
+from app.security.redact import redact
 
 
 @dataclass
@@ -61,15 +62,15 @@ def _extract_json_object(text: str) -> dict | None:
 
 
 def _preview(value: Any, limit: int = 600) -> str:
-    text = json.dumps(value, ensure_ascii=False, default=str)
+    text = redact(json.dumps(value, ensure_ascii=False, default=str))
     return text if len(text) <= limit else text[:limit] + "…"
 
 
 def _summarize_args(args: dict) -> dict:
     summary: dict = {}
     for key, value in args.items():
-        if isinstance(value, str) and len(value) > 80:
-            summary[key] = value[:80] + "…"
+        if isinstance(value, str):
+            summary[key] = redact(value[:80] + ("…" if len(value) > 80 else ""))
         else:
             summary[key] = value
     return summary
@@ -316,7 +317,7 @@ class AgentHarness:
             "call_id": call.get("id", ""),
             "step": state["steps"],
             "name": name,
-            "arguments_raw": raw_args if isinstance(raw_args, str) else _preview(raw_args, 200),
+            "arguments_raw": redact(raw_args) if isinstance(raw_args, str) else _preview(raw_args, 200),
             "arguments": None,
             "status": "unknown",
             "error_type": "",
@@ -481,6 +482,8 @@ class AgentHarness:
         state["elapsed_ms"] = int((time.monotonic() - started) * 1000)
         state["context_chars"] = sum(len(str(item.get("content") or "")) for item in messages)
         state["message_count"] = len(messages)
+        state["task"] = redact(str(state.get("task", "")))
+        state["final_answer"] = redact(str(state.get("final_answer", "")))
         if state["status"] == "running":
             state["status"] = "failed"
             state["error"] = state["error"] or "UNKNOWN"

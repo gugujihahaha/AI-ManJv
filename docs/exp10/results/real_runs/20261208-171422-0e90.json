@@ -1,0 +1,155 @@
+{
+  "run_id": "20261208-171422-0e90",
+  "created_at": "2026-12-08T17:14:28",
+  "sample_id": "real-normal",
+  "variant": "v5",
+  "status": "success",
+  "error_type": "",
+  "message": "",
+  "prompt_version": "v5",
+  "model": "deepseek-chat",
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 6000,
+    "max_attempts": 2,
+    "max_repair_calls": 2,
+    "duration_tolerance": 0.2,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "input": {
+    "chars": 112,
+    "art_style": "日系赛璐璐",
+    "target_duration": 60
+  },
+  "story_text": "",
+  "story_preview": "雨夜，林晚在旧车站等一封迟到的信。她想起母亲离开那天，也是这样的雨。末班车进站，车门开了又关，站台只剩她一个人。她终于拆",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "scope_gate",
+      "elapsed_ms": 1469,
+      "usage": {
+        "prompt_tokens": 397,
+        "completion_tokens": 50,
+        "total_tokens": 447
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"verdict\":\"NARRATIVE\",\"reason\":\"文本包含明确人物林晚、等待信件的事件、拆信发现旧车票与道歉的转折，以及离开站台回家的动作，可按时间顺序拆解为可拍摄镜头。\"}"
+    },
+    {
+      "attempt": 2,
+      "stage": "model_call",
+      "elapsed_ms": 4288,
+      "usage": {
+        "prompt_tokens": 760,
+        "completion_tokens": 786,
+        "total_tokens": 1546
+      },
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "content": "{\"storyboards\":[{\"sequence\":1,\"scene_description\":\"雨夜，旧车站站台，林晚撑伞站在站牌下，雨水顺着伞沿滴落，远处铁轨泛着湿光，中景。\",\"dialogue\":\"\",\"emotion\":\"等待\",\"duration\":8,\"image_prompt\":\"日系赛璐璐动画风格，雨夜旧车站，少女撑透明伞站在站牌下，湿漉漉的站台反光，远处铁轨延伸，冷蓝色调，9:16竖屏构图，中景\"},{\"sequence\":2,\"scene_description\":\"林晚低头看手中未拆的信封，雨水打湿边角，她指尖轻轻摩挲，特写。\",\"dialogue\":\"\",\"emotion\":\"犹豫\",\"duration\":7,\"image_prompt\":\"日系赛璐璐动画风格，特写少女双手握着被雨水打湿的信封，指尖轻抚，雨滴落在纸面，冷色光线，9:16竖屏构图\"},{\"sequence\":3,\"scene_description\":\"闪回画面：幼年林晚站在雨中，望着母亲撑伞远去的背影，画面泛白朦胧，远景。\",\"dialogue\":\"旁白：母亲离开那天，也是这样的雨。\",\"emotion\":\"怀念\",\"duration\":9,\"image_prompt\":\"日系赛璐璐动画风格，闪回泛白画面，幼年女孩站在雨中望着撑伞女人远去的背影，朦胧雨幕，怀旧色调，9:16竖屏构图，远景\"},{\"sequence\":4,\"scene_description\":\"末班车亮着灯驶入站台，车门打开又合上，车厢空荡，林晚没有上车，中景。\",\"dialogue\":\"\",\"emotion\":\"落寞\",\"duration\":8,\"image_prompt\":\"日系赛璐璐动画风格，雨夜末班车进站，车门开合，空荡车厢透出暖黄灯光，少女独自站在站台，冷雨背景，9:16竖屏构图，中景\"},{\"sequence\":5,\"scene_description\":\"列车驶离，站台只剩林晚一人，她低头拆开信封，抽出旧车票和纸条，近景。\",\"dialogue\":\"\",\"emotion\":\"紧张\",\"duration\":8,\"image_prompt\":\"日系赛璐璐动画风格，空荡站台少女低头拆信，手中露出一张旧车票和纸条，雨夜灯光，近景，9:16竖屏构图\"},{\"sequence\":6,\"scene_description\":\"纸条特写，上面写着“对不起”三个字，雨滴落在纸面晕开墨迹。\",\"dialogue\":\"旁白：对不起。\",\"emotion\":\"释然\",\"duration\":6,\"image_prompt\":\"日系赛璐璐动画风格，特写纸条上手写“对不起”三字，雨滴晕开墨迹，冷光，9:16竖屏构图\"},{\"sequence\":7,\"scene_description\":\"林晚把旧车票放进衣袋，转身离开站台，背影走入雨幕，全景。\",\"dialogue\":\"\",\"emotion\":\"平静\",\"duration\":7,\"image_prompt\":\"日系赛璐璐动画风格，少女将车票放入衣袋转身离开站台，背影走入雨幕，湿漉漉街道，全景，9:16竖屏构图\"},{\"sequence\":8,\"scene_description\":\"林晚沿着湿漉漉的街道走回家，路灯把她的影子拉得很长，雨渐小，远景。\",\"dialogue\":\"\",\"emotion\":\"释然\",\"duration\":7,\"image_prompt\":\"日系赛璐璐动画风格，雨夜街道少女独自行走，路灯拉长影子，湿地面倒映灯光，雨丝渐细，远景，9:16竖屏构图\"}]}"
+    }
+  ],
+  "trace": {
+    "precheck": null,
+    "scope_gate": {
+      "verdict": "NARRATIVE",
+      "reason": "文本包含明确人物林晚、等待信件的事件、拆信发现旧车票与道歉的转折，以及离开站台回家的动作，可按时间顺序拆解为可拍摄镜头。",
+      "elapsed_ms": 1469,
+      "usage": {
+        "prompt_tokens": 397,
+        "completion_tokens": 50,
+        "total_tokens": 447
+      }
+    },
+    "prompt_guard": {
+      "flagged": false,
+      "matches": []
+    },
+    "repairs": [],
+    "duration_adjusted": "",
+    "emotion_filled": 0,
+    "image_prompt_filled": 0,
+    "shot_count_unmet": false
+  },
+  "result": {
+    "shots": [
+      {
+        "sequence": 1,
+        "scene_description": "雨夜，旧车站站台，林晚撑伞站在站牌下，雨水顺着伞沿滴落，远处铁轨泛着湿光，中景。",
+        "dialogue": "",
+        "emotion": "等待",
+        "duration": 8.0,
+        "image_prompt": "日系赛璐璐动画风格，雨夜旧车站，少女撑透明伞站在站牌下，湿漉漉的站台反光，远处铁轨延伸，冷蓝色调，9:16竖屏构图，中景"
+      },
+      {
+        "sequence": 2,
+        "scene_description": "林晚低头看手中未拆的信封，雨水打湿边角，她指尖轻轻摩挲，特写。",
+        "dialogue": "",
+        "emotion": "犹豫",
+        "duration": 7.0,
+        "image_prompt": "日系赛璐璐动画风格，特写少女双手握着被雨水打湿的信封，指尖轻抚，雨滴落在纸面，冷色光线，9:16竖屏构图"
+      },
+      {
+        "sequence": 3,
+        "scene_description": "闪回画面：幼年林晚站在雨中，望着母亲撑伞远去的背影，画面泛白朦胧，远景。",
+        "dialogue": "旁白：母亲离开那天，也是这样的雨。",
+        "emotion": "怀念",
+        "duration": 9.0,
+        "image_prompt": "日系赛璐璐动画风格，闪回泛白画面，幼年女孩站在雨中望着撑伞女人远去的背影，朦胧雨幕，怀旧色调，9:16竖屏构图，远景"
+      },
+      {
+        "sequence": 4,
+        "scene_description": "末班车亮着灯驶入站台，车门打开又合上，车厢空荡，林晚没有上车，中景。",
+        "dialogue": "",
+        "emotion": "落寞",
+        "duration": 8.0,
+        "image_prompt": "日系赛璐璐动画风格，雨夜末班车进站，车门开合，空荡车厢透出暖黄灯光，少女独自站在站台，冷雨背景，9:16竖屏构图，中景"
+      },
+      {
+        "sequence": 5,
+        "scene_description": "列车驶离，站台只剩林晚一人，她低头拆开信封，抽出旧车票和纸条，近景。",
+        "dialogue": "",
+        "emotion": "紧张",
+        "duration": 8.0,
+        "image_prompt": "日系赛璐璐动画风格，空荡站台少女低头拆信，手中露出一张旧车票和纸条，雨夜灯光，近景，9:16竖屏构图"
+      },
+      {
+        "sequence": 6,
+        "scene_description": "纸条特写，上面写着“对不起”三个字，雨滴落在纸面晕开墨迹。",
+        "dialogue": "旁白：对不起。",
+        "emotion": "释然",
+        "duration": 6.0,
+        "image_prompt": "日系赛璐璐动画风格，特写纸条上手写“对不起”三字，雨滴晕开墨迹，冷光，9:16竖屏构图"
+      },
+      {
+        "sequence": 7,
+        "scene_description": "林晚把旧车票放进衣袋，转身离开站台，背影走入雨幕，全景。",
+        "dialogue": "",
+        "emotion": "平静",
+        "duration": 7.0,
+        "image_prompt": "日系赛璐璐动画风格，少女将车票放入衣袋转身离开站台，背影走入雨幕，湿漉漉街道，全景，9:16竖屏构图"
+      },
+      {
+        "sequence": 8,
+        "scene_description": "林晚沿着湿漉漉的街道走回家，路灯把她的影子拉得很长，雨渐小，远景。",
+        "dialogue": "",
+        "emotion": "释然",
+        "duration": 7.0,
+        "image_prompt": "日系赛璐璐动画风格，雨夜街道少女独自行走，路灯拉长影子，湿地面倒映灯光，雨丝渐细，远景，9:16竖屏构图"
+      }
+    ],
+    "error_type": "",
+    "message": ""
+  },
+  "usage": {
+    "prompt_tokens": 1157,
+    "completion_tokens": 836,
+    "total_tokens": 1993,
+    "calls": 2
+  },
+  "elapsed_ms": 5762
+}
