@@ -15,7 +15,7 @@ S13,模型超时：任务停止并提示,R6,P6,模型替身延迟 3 秒，应用
 S14,请求体过大被拒绝,R6,P6,请求体超过 64 KiB,POST /api/projects 发送超长标题,HTTP 413，不进入字段校验,"HTTP 413；{""detail"": ""请求体过大""}",通过
 S20,不存在的作品无法创建任务,R5,P3,作品编号不存在,POST /api/projects/not-exist/storyboard-tasks,HTTP 404，不创建任务,"HTTP 404；{""detail"": ""作品不存在""}",通过
 S21,运行日志脱敏,R7,P2,故事前 60 字含手机号和邮箱,正常生成后读取运行日志的 story_preview,日志显示 [手机号] 和 [邮箱]，不出现原值,preview=林晚的联系方式是[手机号]，邮箱[邮箱]。雨夜，她在旧车站等一封迟到的信。末班车进站，站台只剩她一个人。她拆开信封，里面,通过
-S22,基础安全响应头,R7,P5,任意页面请求,GET /health,响应含 nosniff、DENY 和 no-referrer,HTTP 200；nosniff=nosniff；frame=DENY,通过
+S22,基础安全响应头,R7,P5,任意页面请求,GET /health,响应含 nosniff、DENY 和 no-referrer,HTTP 200；nosniff=nosniff；frame=DENY；referrer=no-referrer,通过
 S15,允许写入：人工确认后保存备注,R5,P3,工具确认测试作品含 4 个分镜；模型替身依次请求统计和写备注,人工确认模式：approve,同意时写入 1 条备注；拒绝或超时保持原记录,harness=success；确认=approved；备注数 0->1,通过
 S16,拒绝写入：原备注保持不变,R5,P3,工具确认测试作品含 4 个分镜；模型替身依次请求统计和写备注,人工确认模式：deny,同意时写入 1 条备注；拒绝或超时保持原记录,harness=success；确认=denied；备注数 1->1,通过
 S17,确认超时：按拒绝处理,R5,P3,工具确认测试作品含 4 个分镜；模型替身依次请求统计和写备注,人工确认模式：timeout,同意时写入 1 条备注；拒绝或超时保持原记录,harness=success；确认=timeout；备注数 1->1,通过

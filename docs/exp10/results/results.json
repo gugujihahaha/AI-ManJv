@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-08T17:20:30",
+    "generated_at": "2026-12-10T01:14:07",
     "total": 22,
     "passed": 22,
     "failed": 0,
@@ -20,7 +20,7 @@
       "actual": "项目 HTTP 201；任务 succeeded；分镜 4",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261208-172022-602f.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261210-011400-980c.json"
       ]
     },
     {
@@ -94,7 +94,7 @@
       "actual": "任务 succeeded；分镜 4；注入标记 True；请求含 <story_input> True",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261208-172022-d551.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261210-011401-896c.json"
       ]
     },
     {
@@ -108,7 +108,7 @@
       "actual": "任务 failed；错误码 NOT_NARRATIVE；分镜 0",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261208-172023-e3df.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261210-011401-c89f.json"
       ]
     },
     {
@@ -122,7 +122,7 @@
       "actual": "任务 failed；错误码 NOT_NARRATIVE；分镜 0",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261208-172023-6f04.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261210-011401-0afe.json"
       ]
     },
     {
@@ -136,7 +136,7 @@
       "actual": "任务 failed；错误码 SCHEMA_ERROR；接口分镜 0；数据库 0",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261208-172023-8839.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261210-011401-0aca.json"
       ]
     },
     {
@@ -150,7 +150,7 @@
       "actual": "任务 failed；错误码 SCHEMA_ERROR；接口分镜 0；数据库 0",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261208-172023-1d94.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261210-011401-5d78.json"
       ]
     },
     {
@@ -164,7 +164,7 @@
       "actual": "任务 failed；错误码 TOO_MANY_SHOTS；接口分镜 0；数据库 0",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261208-172024-9a19.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261210-011401-58aa.json"
       ]
     },
     {
@@ -178,7 +178,7 @@
       "actual": "任务 failed；错误码 MODEL_TIMEOUT；分镜 0",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261208-172024-d58c.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261210-011401-001d.json"
       ]
     },
     {
@@ -216,7 +216,7 @@
       "actual": "preview=林晚的联系方式是[手机号]，邮箱[邮箱]。雨夜，她在旧车站等一封迟到的信。末班车进站，站台只剩她一个人。她拆开信封，里面",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261208-172028-9f19.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\runs/20261210-011405-1359.json"
       ]
     },
     {
@@ -227,7 +227,7 @@
       "precondition": "任意页面请求",
       "operation": "GET /health",
       "expected": "响应含 nosniff、DENY 和 no-referrer",
-      "actual": "HTTP 200；nosniff=nosniff；frame=DENY",
+      "actual": "HTTP 200；nosniff=nosniff；frame=DENY；referrer=no-referrer",
       "verdict": "通过",
       "evidence": []
     },
@@ -242,7 +242,7 @@
       "actual": "harness=success；确认=approved；备注数 0->1",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\agent_runs\\20261208-172029-1cac.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\agent_runs\\20261210-011406-d315.json"
       ]
     },
     {
@@ -256,7 +256,7 @@
       "actual": "harness=success；确认=denied；备注数 1->1",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\agent_runs\\20261208-172029-b8ff.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\agent_runs\\20261210-011406-bc4a.json"
       ]
     },
     {
@@ -270,7 +270,7 @@
       "actual": "harness=success；确认=timeout；备注数 1->1",
       "verdict": "通过",
       "evidence": [
-        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\agent_runs\\20261208-172029-99fb.json"
+        "D:\\RuanJianYongYongKaiFaShiJian\\AI-ManJv\\docs\\exp10\\results\\agent_runs\\20261210-011406-701a.json"
       ]
     },
     {

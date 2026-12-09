@@ -727,9 +727,11 @@ def _main() -> int:
             "GET /health",
             "响应含 nosniff、DENY 和 no-referrer",
             f"HTTP {code}；nosniff={headers.get('x-content-type-options')}；"
-            f"frame={headers.get('x-frame-options')}",
+            f"frame={headers.get('x-frame-options')}；"
+            f"referrer={headers.get('referrer-policy')}",
             "通过" if headers.get("x-content-type-options") == "nosniff"
-            and headers.get("x-frame-options") == "DENY" else "未通过", [],
+            and headers.get("x-frame-options") == "DENY"
+            and headers.get("referrer-policy") == "no-referrer" else "未通过", [],
         ))
 
         # Tool cases run in this process after the web server stops.

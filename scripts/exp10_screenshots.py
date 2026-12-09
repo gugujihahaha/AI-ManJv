@@ -192,9 +192,7 @@ def main() -> int:
             page.click('[data-action="new"]')
             page.wait_for_selector("#create-form")
             page.fill('input[name="title"]', "新故事样例")
-            page.fill('textarea[name="story_text"]',
-                      "雨夜，林晚在旧车站等一封迟到的信。她想起母亲离开那天，也是这样的雨。"
-                      "末班车进站，站台只剩她一个人。她拆开信封，里面是一张旧车票。")
+            page.fill('textarea[name="story_text"]', LONG_STORY)
             page.wait_for_timeout(300)
             page.screenshot(path=str(SHOTS / "exp10-create.png"), full_page=False)
 
@@ -270,7 +268,9 @@ def main() -> int:
                     body: JSON.stringify({
                         title: '   ',
                         story_text: '雨夜，林晚在旧车站等一封迟到的信。她想起母亲离开那天，也是这样的雨。'
-                            + '末班车进站，站台只剩她一个人。她拆开信封，里面是一张旧车票。',
+                            + '末班车进站，车门开了又关，站台只剩她一个人。她终于拆开信封，'
+                            + '里面是一张旧车票和一句“对不起”。她把车票放进衣袋，沿着湿漉漉的街道走回家，'
+                            + '路灯把影子拉得很长。',
                         art_style: '日系赛璐璐', voice: '青年女声', target_duration: 60
                     })
                 });
