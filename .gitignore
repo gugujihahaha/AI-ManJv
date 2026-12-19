@@ -30,3 +30,9 @@ docs/exp7/runs/
 storage/exp7_runs/
 
 *.log
+
+# 本地运行数据与交付材料（不纳入版本库）
+storage/
+作品输出/
+课程设计交付/
+最终个人软件提交说明.md
