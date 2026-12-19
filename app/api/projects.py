@@ -48,6 +48,10 @@ def project_detail(project_id: str) -> dict:
 
 @router.delete("/projects/{project_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_project(project_id: str) -> Response:
+    from app.services.production import status as production_status
+    _project_or_404(project_id)
+    if production_status(project_id)['status'] == 'running':
+        raise HTTPException(status_code=409, detail='制作过程中不能删除作品')
     if not repository.delete_project(project_id):
         raise HTTPException(status_code=404, detail="作品不存在")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
@@ -151,3 +155,11 @@ def confirm(project_id: str) -> dict:
     if not project:
         raise HTTPException(status_code=409, detail="至少需要 3 个分镜才能确认")
     return project
+
+@router.get("/projects/{project_id}/animatic", response_class=Response)
+def animatic(project_id: str) -> Response:
+    from app.services.animatic import render_animatic
+    project = _project_or_404(project_id)
+    if project["status"] != "storyboard_confirmed":
+        raise HTTPException(status_code=409, detail="请先检查并确认分镜，再播放作品")
+    return Response(render_animatic(project), media_type="text/html")

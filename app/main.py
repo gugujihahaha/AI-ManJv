@@ -62,7 +62,10 @@ async def limit_request_size(request: Request, call_next):
             length = int(raw_length)
         except ValueError:
             return JSONResponse(status_code=400, content={"detail": "Content-Length 无效"})
-        if length > settings.max_request_bytes:
+        upload = request.method == 'PUT' and '/media/' in request.url.path
+        motion_upload = request.method == 'PUT' and '/motion/' in request.url.path
+        limit = 80 * 1024 * 1024 if motion_upload else 12 * 1024 * 1024 if upload else settings.max_request_bytes
+        if length > limit:
             logger.warning("请求体过大 %s %s %d bytes", request.method, request.url.path, length)
             return JSONResponse(status_code=413, content={"detail": "请求体过大"})
     return await call_next(request)
@@ -105,3 +108,5 @@ def index() -> FileResponse:
 @app.get("/health", summary="健康检查")
 def health() -> dict[str, str]:
     return {"status": "ok", "version": app.version}
+from app.api.production import router as production_router
+app.include_router(production_router)

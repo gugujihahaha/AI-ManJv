@@ -55,3 +55,79 @@ document.addEventListener('input',e=>{if(e.target.name==='story_text'){const len
 document.addEventListener('change',e=>{if(e.target.id==='project-filter'){state.filter=e.target.value;renderList()}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='create-form')return;e.preventDefault();const form=new FormData(e.target),body=Object.fromEntries(form);body.target_duration=Number(body.target_duration);if(body.story_text.trim().length<100)return toast('剧情文本至少 100 字',true);const submit=e.target.querySelector('[type=submit]');submit.disabled=true;try{state.project=await api('/api/projects',{method:'POST',body:JSON.stringify(body)});state.task=null;stopTaskPolling();renderDetail();toast('作品已保存')}catch(err){toast(err.message,true);submit.disabled=false}});
 (async()=>{await loadList();const id=new URLSearchParams(location.search).get('project');if(id)await openProject(id)})();
+
+// Confirmed projects can be opened as portable storyboard animatics.
+const animaticObserver = new MutationObserver(() => {
+  if (!state.project || state.project.status !== 'storyboard_confirmed' || document.querySelector('#animatic-link')) return;
+  const link = document.createElement('a');
+  link.id = 'animatic-link';
+  link.className = 'primary';
+  link.textContent = '播放 / 导出动态分镜';
+  link.href = `/api/projects/${state.project.id}/animatic`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  root.prepend(link);
+});
+animaticObserver.observe(root, {childList:true, subtree:true});
+const productionRoot = document.querySelector('#app');
+let productionTimer=null, productionPid=null;
+async function refreshProduction(){
+  const panel=document.querySelector('#production-panel');
+  if(!panel||!state.project)return;
+  const pid=state.project.id;
+  try{
+    const data=await api(`/api/projects/${pid}/production`);
+    if(!document.querySelector('#production-panel')||state.project?.id!==pid)return;
+    panel.querySelector('[data-production-status]').textContent=`${data.status} · ${data.stage||''} ${data.error||''}`;
+    panel.querySelector('[data-image-config]').textContent=data.image_configured?'已配置绘图服务':'尚未配置绘图服务：可先逐镜上传图片，再继续制作';
+    panel.querySelectorAll('[data-make],[data-rerun],[data-upload-image]').forEach(x=>x.disabled=data.status==='running');
+    const assets=panel.querySelector('[data-assets]'); assets.replaceChildren();
+    for(const shot of state.project.storyboards){
+      const row=data.shots[shot.id]||{};const box=document.createElement('div');box.style='display:inline-block;vertical-align:top;width:180px;padding:10px';
+      const label=document.createElement('p');label.textContent=`镜头 ${shot.sequence} · ${row.image_source||'待出图'}`;box.append(label);
+      if(row.image){const img=document.createElement('img');img.src=`/api/projects/${pid}/media/${row.image}?v=${Date.now()}`;img.style='width:120px;border-radius:8px';box.append(img)}
+      const button=document.createElement('button');button.textContent='重跑这一格并合成';button.dataset.rerun=shot.id;button.disabled=data.status==='running';box.append(button);
+      const input=document.createElement('input');input.type='file';input.accept='image/png,image/jpeg,image/webp';input.dataset.uploadImage=shot.id;input.disabled=data.status==='running';box.append(input);const motion=document.createElement('input');motion.type='file';motion.accept='video/mp4,video/webm';motion.dataset.uploadMotion=shot.id;motion.disabled=data.status==='running';motion.title='导入该镜头的动作视频（最多80MB）';box.append(motion);for(const [action,label] of [['submit','AI动作 · 约1.5元/5秒'],['query','查询AI动作任务']]){const btn=document.createElement('button');btn.textContent=label;btn.dataset.happywanAction=action;btn.dataset.shotId=shot.id;btn.disabled=data.status==='running';box.append(btn)}if(row.happywan){const t=document.createElement('p');t.textContent='视频任务：'+row.happywan.status;box.append(t);if(row.happywan.video_url){const a=document.createElement('a');a.textContent='打开生成视频（下载后导入本镜头）';a.href=row.happywan.video_url;a.target='_blank';a.rel='noopener noreferrer';if(a.protocol==='https:')box.append(a);const imp=document.createElement('button');imp.textContent='自动下载并导入动作';imp.dataset.importHappywan=shot.id;box.append(imp)}}if(row.motion){const label=document.createElement('p');label.textContent='已接入动作视频';box.append(label)}assets.append(box);
+    }
+    const outputs=panel.querySelector('[data-outputs]');outputs.replaceChildren();
+    if(data.status==='succeeded'){
+      const video=document.createElement('video');video.controls=true;video.src=`/api/projects/${pid}/media/movie.mp4`;video.style='max-height:560px;max-width:100%';outputs.append(video);
+      for(const [file,label] of [['movie.mp4','下载 MP4'],['editable.zip','下载素材与时间线'],['jianying.zip','下载剪映草稿']]){const a=document.createElement('a');a.href=`/api/projects/${pid}/media/${file}`;a.textContent=label;a.download=file;a.style='display:inline-block;margin:15px';outputs.append(a)}
+    }
+  }catch(e){panel.querySelector('[data-production-status]').textContent=e.message}
+}
+function mountProduction(){
+  if(!state.project||state.project.status!=='storyboard_confirmed'){clearInterval(productionTimer);productionPid=null;return}
+  if(document.querySelector('#production-panel'))return;
+  const panel=document.createElement('section');panel.id='production-panel';panel.className='task-panel';
+  panel.innerHTML='<h2>画面、配音与成片</h2><p data-image-config></p><p>按镜头台词生成中文配音；男主：/女主：前缀可切换音色。空台词保留静音。</p><label><input type="checkbox" id="production-muted">静音降级（不调用配音）</label> <label><input type="checkbox" id="production-bgm">添加轻声氛围音</label><p><button data-make>继续制作 / 重试失败环节</button></p><p data-production-status></p><div data-assets></div><div data-outputs></div>';
+  productionRoot.append(panel);productionPid=state.project.id;clearInterval(productionTimer);productionTimer=setInterval(refreshProduction,5000);refreshProduction();
+}
+new MutationObserver(mountProduction).observe(productionRoot,{childList:true});
+document.addEventListener('click',async event=>{
+  const button=event.target.closest('[data-make],[data-rerun]');if(!button)return;
+  button.disabled=true;
+  try{await api(`/api/projects/${state.project.id}/production`,{method:'POST',body:JSON.stringify({shot_id:button.dataset.rerun||null,muted:document.querySelector('#production-muted').checked,bgm:document.querySelector('#production-bgm').checked})});await refreshProduction()}catch(e){toast(e.message,true);button.disabled=false}
+});
+document.addEventListener('change',async event=>{
+  const input=event.target;if(!input.matches('[data-upload-image]')||!input.files[0])return;
+  try{const response=await fetch(`/api/projects/${state.project.id}/media/${input.dataset.uploadImage}`,{method:'PUT',body:input.files[0]});if(!response.ok){const data=await response.json();throw Error(data.detail)}toast('图片已保存，点击继续制作');await refreshProduction()}catch(e){toast(e.message,true)}
+});
+
+document.addEventListener('change',async event=>{
+ const input=event.target;if(!input.matches('[data-upload-motion]')||!input.files[0])return;
+ try{const r=await fetch(`/api/projects/${state.project.id}/motion/${input.dataset.uploadMotion}`,{method:'PUT',body:input.files[0]});if(!r.ok){const d=await r.json();throw Error(d.detail)}toast('动作视频已保存，请继续制作');await refreshProduction()}catch(e){toast(e.message,true)}
+});
+
+document.addEventListener('click',async event=>{
+ const button=event.target.closest('[data-happywan-action]');if(!button)return;
+ const submit=button.dataset.happywanAction==='submit';
+ if(submit&&!confirm('将该镜头参考图与动作描述发送至阿里云，生成480P、5秒动作视频。预计输出费用1.5元，实际以供应商账单为准。是否提交？'))return;
+ button.disabled=true;
+ try{const url=`/api/projects/${state.project.id}/happywan/${button.dataset.shotId}`;const result=await api(url,submit?{method:'POST',body:JSON.stringify({accept_estimated_cost:true})}:{});toast(submit?'已提交，稍后查询任务':`任务状态：${result.status}`);await refreshProduction()}catch(e){toast(e.message,true)}finally{button.disabled=false}
+});
+
+document.addEventListener('click',async event=>{
+ const b=event.target.closest('[data-import-happywan]');if(!b)return;b.disabled=true;
+ try{await api(`/api/projects/${state.project.id}/happywan/${b.dataset.importHappywan}/import`,{method:'POST'});toast('动作已导入，点击继续制作合成视频');await refreshProduction()}catch(e){toast(e.message,true)}finally{b.disabled=false}
+});
