@@ -1,6 +1,6 @@
 # 实验7：分镜生成原型
 
-本目录保存“剧情文本 → 结构化分镜脚本”的固定测试集、运行记录和评测结果。原型代码在 `app/exp7/`，命令行入口为 `python -m app.exp7.cli`。
+本目录保存"剧情文本 → 结构化分镜脚本"的固定测试集；`results/` 是运行评测脚本后在本地生成的过程产物，已被 `.gitignore` 忽略、不纳入版本库。原型代码在 `app/exp7/`，命令行入口为 `python -m app.exp7.cli`。
 
 ## 1. 能力与输入输出
 
@@ -59,7 +59,7 @@ v2 的修正次数上限为 2 次（解析 1 次 + 结构 1 次），不会无�
 .\.venv\Scripts\python.exe -m app.exp7.cli generate --sample E7-08 --variant v2
 ```
 
-每次运行会写：
+每次运行会在本地 `results/<variant>/` 写入下列文件（过程产物，不纳入版本库）：
 
 - `docs/exp7/results/<variant>/runs/<run_id>.json`：本次输入、Prompt 版本、模型参数、每次模型返回、错误、Token、耗时和修正轨迹。
 - `docs/exp7/results/<variant>/results.json`：12 条样例的自动检查与分镜结果。

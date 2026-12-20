@@ -1,6 +1,6 @@
 # 实验9：Harness 可靠性与迭代优化
 
-本目录保存实验9的固定测试集、评测脚本的运行结果、三个版本的逐例记录和稳定性复测。评测对象是“漫剧工厂”的核心 AI 功能：**剧情文本 → 结构化分镜**。评测调用的是实验8接入后的真实路径：FastAPI 路由 → SQLite 任务表 → 后台工作线程 → 实验7分镜流水线 → DeepSeek。
+本目录保存实验9的固定测试集与评测脚本说明；`results/` 是运行评测脚本后在本地生成的过程产物，已被 `.gitignore` 忽略、不纳入版本库。评测对象是“漫剧工厂”的核心 AI 功能：**剧情文本 → 结构化分镜**。评测调用的是实验8接入后的真实路径：FastAPI 路由 → SQLite 任务表 → 后台工作线程 → 实验7分镜流水线 → DeepSeek。
 
 ## 1. 质量目标
 
@@ -122,18 +122,25 @@
 
 ## 6. 文件说明
 
+纳入版本库的文件：
+
 ```
 docs/exp9/
 ├── README.md                 本文件
 ├── testset.json              18 条固定测试集（含质量目标）
 ├── testset.csv               扁平用例表
-├── configs/variants.json     v1—v4 配置、Prompt 哈希
-└── results/
-    ├── baseline/             基线 v2：results.json、summary.json、cases.csv、review.md、runs/
-    ├── round1/               第一轮 v3
-    ├── round2/               第二轮 v4
-    ├── stability_baseline/   基线 3 次重复
-    └── stability_final/      最终版 3 次重复
+└── configs/variants.json     v1—v4 配置、Prompt 哈希
+```
+
+`results/` 为评测脚本运行后在本地生成的过程产物，不纳入版本库，目录结构如下：
+
+```
+results/
+├── baseline/             基线 v2：results.json、summary.json、cases.csv、review.md、runs/
+├── round1/               第一轮 v3
+├── round2/               第二轮 v4
+├── stability_baseline/   基线 3 次重复
+└── stability_final/      最终版 3 次重复
 ```
 
 每个 `results/<label>/` 中包含：
