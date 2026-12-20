@@ -31,6 +31,16 @@ storage/exp7_runs/
 
 *.log
 
+# 前端依赖
+node_modules/
+
+# 评测过程产物：结果记录、截图与历史报告（testset/configs/samples 等输入资源保留）
+docs/exp7/results/
+docs/exp9/results/
+docs/exp10/results/
+docs/exp10/screenshots/
+docs/report/
+
 # 本地运行数据与交付材料（不纳入版本库）
 storage/
 作品输出/
