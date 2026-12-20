@@ -44,18 +44,17 @@ AI-ManJv/
 ├── tests/                 # 代码回归测试（74 项）
 ├── docs/
 │   ├── rag/kb/            # 本地知识库 Markdown 与分块索引 knowledge_chunks.json
-│   ├── rag/samples/       # RAG 评测样例与失败测试输入
-│   ├── agent/samples/     # Agent 正常/边界/工具探测用例样例
+│   ├── rag/samples/       # RAG 失败测试输入 failure_test.txt
 │   ├── exp7/              # 固定测试集 testset.json
 │   ├── exp9/              # 固定测试集 testset.json/.csv 与配置快照 variants.json
-│   └── stories/           # 主展示故事《最后一班公交》导演方案、正文与分镜草案
+│   └── stories/           # 主展示故事《最后一班公交》导演方案（正文与分镜本地生成）
 ├── .env.example           # 环境变量模板（真实密钥放 .env，不提交）
 ├── .gitignore
 ├── requirements.txt       # 依赖版本锁定
 └── README.md
 ```
 
-> 以下为本地运行产物，已在 `.gitignore` 中忽略、不纳入版本库：`storage/`（数据库、生成素材、运行日志）、各实验目录的 `results/` 与 `screenshots/`、`__pycache__/`、`.venv/`、`node_modules/`。
+> 以下为本地运行产物，已在 `.gitignore` 中忽略、不纳入版本库：`storage/`（数据库、生成素材、运行日志）、各实验目录的 `results/` 与 `screenshots/`、`docs/rag/samples/` 与 `docs/agent/samples/` 下的历史评测结果、`__pycache__/`、`.venv/`、`node_modules/`。
 
 ## 快速开始
 
