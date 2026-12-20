@@ -41,6 +41,19 @@ docs/exp10/results/
 docs/exp10/screenshots/
 docs/report/
 
+# 过程文档与设计材料（需求/方案/调研/原型图/实验说明，不纳入源码版本库；程序所需的知识库、测试集与样例资源保留）
+docs/design/
+docs/evidence/
+docs/项目方案.md
+docs/需求说明V1.md
+docs/final_acceptance.md
+docs/exp7/README.md
+docs/exp9/README.md
+docs/exp10/README.md
+docs/agent/README.md
+docs/agent/samples/*.md
+docs/stories/最后一班公交/分镜与动作草案.md
+
 # 本地运行数据与交付材料（不纳入版本库）
 storage/
 作品输出/

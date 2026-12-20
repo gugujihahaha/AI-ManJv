@@ -43,15 +43,12 @@ AI-ManJv/
 ├── scripts/               # 评测脚本、测试集构建、媒体冒烟与成片构建脚本
 ├── tests/                 # 代码回归测试（74 项）
 ├── docs/
-│   ├── stories/           # 主展示故事《最后一班公交》正文、导演方案与分镜草案
-│   ├── rag/kb/            # 本地知识库与分块索引 knowledge_chunks.json
+│   ├── rag/kb/            # 本地知识库 Markdown 与分块索引 knowledge_chunks.json
+│   ├── rag/samples/       # RAG 评测样例与失败测试输入
 │   ├── agent/samples/     # Agent 正常/边界/工具探测用例样例
-│   ├── design/            # 原型设计图
-│   ├── evidence/          # 调研材料汇总、统计与截图清单
-│   ├── exp7/ exp9/ exp10/ # 评测说明、固定测试集与配置快照
-│   ├── 项目方案.md
-│   ├── 需求说明V1.md
-│   └── final_acceptance.md
+│   ├── exp7/              # 固定测试集 testset.json
+│   ├── exp9/              # 固定测试集 testset.json/.csv 与配置快照 variants.json
+│   └── stories/           # 主展示故事《最后一班公交》导演方案、正文与分镜草案
 ├── .env.example           # 环境变量模板（真实密钥放 .env，不提交）
 ├── .gitignore
 ├── requirements.txt       # 依赖版本锁定
@@ -146,7 +143,7 @@ python -m scripts.production_smoke
 
 ## 主展示故事
 
-主案例为《最后一班公交》，故事、角色连续性设定与 12 镜 90 秒人工分镜见 [故事与导演方案](docs/stories/最后一班公交/故事与导演方案.md) 与 [分镜动作草案](docs/stories/最后一班公交/分镜与动作草案.md)。运行 `python -m scripts.prepare_last_bus_story` 可建立待确认作品，不产生模型调用费用，也不会自动冻结分镜。
+主案例为《最后一班公交》，故事与角色连续性设定见 [故事与导演方案](docs/stories/最后一班公交/故事与导演方案.md)。运行 `python -m scripts.prepare_last_bus_story` 可建立待确认作品，不产生模型调用费用，也不会自动冻结分镜。
 
 ## 仓库地址
 
