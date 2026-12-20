@@ -21,3 +21,10 @@ imageio-ffmpeg==0.8.2
 edge-tts>=7.2,<8
 httpx>=0.28,<1
 pyJianYingDraft==0.3.1
+comtypes==1.5.0
+
+# 可选实验/媒体脚本依赖（主程序启动与回归测试不需要，仅运行对应脚本时安装）：
+# numpy==2.5.5        # scripts/exp10_figures.py、scripts/finish_last_bus_film.py
+# matplotlib          # scripts/exp10_figures.py 出图
+# playwright          # scripts/exp10_screenshots.py 浏览器截图
+# openai              # scripts/test_deepseek.py 独立测试
